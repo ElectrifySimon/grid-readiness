@@ -1,0 +1,5 @@
+build/
+gated/
+data/raw/
+data.js
+node_modules/

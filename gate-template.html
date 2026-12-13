@@ -1,0 +1,342 @@
+<!doctype html>
+<html class="staticrypt-html" lang="en" data-theme="dark">
+    <head>
+        <meta charset="utf-8" />
+        <title>/*[|template_title|]*/0</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="color-scheme" content="dark light" />
+
+        <!-- do not cache this page -->
+        <meta http-equiv="cache-control" content="max-age=0" />
+        <meta http-equiv="cache-control" content="no-cache" />
+        <meta http-equiv="expires" content="0" />
+        <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT" />
+        <meta http-equiv="pragma" content="no-cache" />
+
+        <style>
+            @font-face{font-family:"Instrument Sans";src:url(vendor/fonts/instrument-sans.woff2) format("woff2");
+              font-weight:400 700;font-style:normal;font-display:swap}
+            @font-face{font-family:"Bricolage Grotesque";src:url(vendor/fonts/bricolage-grotesque.woff2) format("woff2");
+              font-weight:400 800;font-style:normal;font-display:swap}
+
+            :root{
+              color-scheme:dark;
+              --bg:#0a1220; --surface:#111c2c; --surface2:#18253a; --line:#2f4460;
+              --ink:#edf3fc; --muted:#9db0c9; --accent:#4a8cff; --accent-fill:#2f6fe0;
+              --accent-ink:#f4f8ff; --bad:#ff8f8f;
+              --wash:radial-gradient(1200px 520px at 50% -14%, rgba(74,140,255,.16), transparent 68%);
+              --card-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 2px 6px rgba(0,0,0,.35), 0 24px 60px rgba(0,0,0,.45);
+              --field:#0c1626; --field-line:#2b3f5c; --cb-line:#54718f;
+            }
+            :root[data-theme="light"]{
+              color-scheme:light;
+              --bg:#f2f5fa; --surface:#ffffff; --surface2:#e6ecf5; --line:#d3dce9;
+              --ink:#0a1421; --muted:#4b5b71; --accent:#1b4fd0; --accent-fill:#1546bd;
+              --accent-ink:#ffffff; --bad:#c0262c;
+              --wash:radial-gradient(1200px 520px at 50% -14%, rgba(27,79,208,.12), transparent 68%);
+              --card-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 2px 6px rgba(16,24,32,.06), 0 24px 56px rgba(16,24,32,.10);
+              --field:#ffffff; --field-line:#c7d3e2; --cb-line:#93a5ba;
+            }
+
+            *{box-sizing:border-box}
+            html,body{height:100%;margin:0}
+            html{background:var(--bg)}
+            body{
+              min-height:100vh; min-height:100dvh;
+              background-color:var(--bg); background-image:var(--wash);
+              background-repeat:no-repeat; background-attachment:fixed;
+              color:var(--ink);
+              font-family:"Instrument Sans",Figtree,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+              font-size:16px; line-height:1.5;
+              -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+              display:flex; align-items:center; justify-content:center;
+              padding:32px 24px;
+            }
+
+            .gate{width:100%; max-width:432px}
+            .gate-card{
+              background:var(--surface); border:1px solid color-mix(in srgb,var(--line) 72%, transparent);
+              border-radius:18px; padding:38px 38px 30px; box-shadow:var(--card-shadow);
+            }
+            .gate-card.is-error{border-color:color-mix(in srgb,var(--bad) 42%, var(--line))}
+            .gate-card.is-error{animation:shake .26s ease-in-out 1}
+            .gate-card.is-error .staticrypt-password-container{
+              border-color:var(--bad);
+              box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 20%, transparent);
+            }
+            .gate-card.is-error .field-label{color:var(--bad)}
+            @keyframes shake{
+              0%,100%{transform:translateX(0)}
+              25%{transform:translateX(-4px)}
+              75%{transform:translateX(4px)}
+            }
+
+            .lockup{display:flex; align-items:center; gap:13px; margin:0 0 18px}
+            .mark{
+              flex:0 0 auto; width:42px; height:42px; border-radius:12px;
+              background:var(--accent); color:var(--accent-ink);
+              display:grid; place-items:center;
+              font-family:"Bricolage Grotesque","Instrument Sans",sans-serif;
+              font-size:15px; font-weight:700; letter-spacing:.02em;
+              box-shadow:inset 0 1px 0 rgba(255,255,255,.22);
+            }
+            .gate-title{
+              margin:0; font-family:"Bricolage Grotesque","Instrument Sans",sans-serif;
+              font-size:27px; line-height:1.15; font-weight:600; letter-spacing:-.02em;
+            }
+            .gate-lede{margin:0 0 26px; font-size:15px; line-height:1.5; color:var(--muted)}
+
+            .staticrypt-form{margin:0}
+            .field-label{
+              display:block; margin:0 0 8px; font-size:12.5px; font-weight:600;
+              letter-spacing:.09em; text-transform:uppercase; color:var(--muted);
+            }
+            .staticrypt-password-container{
+              position:relative; background:var(--field);
+              border:1px solid var(--field-line); border-radius:12px;
+              margin:0 0 16px; transition:border-color .15s ease, box-shadow .15s ease;
+            }
+            .staticrypt-password-container:focus-within{
+              border-color:var(--accent);
+              box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%, transparent);
+            }
+            .staticrypt-password-container input{
+              width:100%; height:52px; border:0; outline:0; background:transparent;
+              font-family:inherit; font-size:16px; color:var(--ink);
+              padding:0 52px 0 15px; border-radius:12px;
+            }
+            .staticrypt-password-container input::placeholder{color:color-mix(in srgb,var(--muted) 92%, transparent)}
+            .staticrypt-password-container input::-ms-reveal{display:none}
+            .reveal{
+              position:absolute; right:6px; top:50%; transform:translateY(-50%);
+              width:40px; height:40px; padding:0; display:grid; place-items:center;
+              background:transparent; border:0; border-radius:9px; cursor:pointer;
+              color:var(--muted); font-family:inherit;
+            }
+            .reveal:hover{color:var(--ink); background:color-mix(in srgb,var(--ink) 6%, transparent)}
+            .reveal:focus-visible{outline:2px solid var(--accent); outline-offset:1px}
+            .reveal svg{width:19px; height:19px; display:block}
+
+            .staticrypt-remember{
+              display:flex; align-items:center; gap:9px; margin:0 0 20px;
+              font-size:14px; color:var(--muted); cursor:pointer; user-select:none;
+            }
+            .staticrypt-remember input[type="checkbox"]{
+              appearance:none; -webkit-appearance:none; margin:0; flex:0 0 auto;
+              width:19px; height:19px; border:1.5px solid var(--cb-line); border-radius:5px;
+              background:var(--field); cursor:pointer; position:relative;
+            }
+            .staticrypt-remember input[type="checkbox"]:checked{
+              background:var(--accent); border-color:var(--accent);
+            }
+            .staticrypt-remember input[type="checkbox"]:checked::after{
+              content:""; position:absolute; left:5px; top:1px; width:6px; height:11px;
+              border:solid var(--accent-ink); border-width:0 2px 2px 0; transform:rotate(42deg);
+            }
+            .staticrypt-remember input[type="checkbox"]:focus-visible{
+              outline:2px solid var(--accent); outline-offset:2px;
+            }
+
+            .gate-error{
+              margin:0 0 14px; font-size:13.5px; line-height:1.45; color:var(--bad);
+              display:flex; gap:8px; align-items:flex-start;
+            }
+            .gate-error[hidden]{display:none}
+            .gate-error svg{flex:0 0 auto; width:16px; height:16px; margin-top:2px}
+
+            .staticrypt-decrypt-button{
+              display:block; width:100%; min-height:50px; border:0; border-radius:12px;
+              background:var(--accent); color:var(--accent-ink);
+              font-family:inherit; font-size:15.5px; font-weight:600; letter-spacing:.01em;
+              cursor:pointer; transition:background .15s ease, transform .08s ease;
+            }
+            .staticrypt-decrypt-button:hover{background:var(--accent-fill)}
+            .staticrypt-decrypt-button:active{transform:translateY(1px)}
+            .staticrypt-decrypt-button:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+            .staticrypt-decrypt-button[disabled]{opacity:.72; cursor:progress}
+
+            .gate-note{margin:20px 0 0; font-size:12.5px; line-height:1.5; color:var(--muted)}
+
+            .staticrypt-spinner-container{display:flex; align-items:center; justify-content:center; min-height:100vh}
+            .staticrypt-spinner{
+              width:26px; height:26px; border-radius:50%;
+              border:2.5px solid color-mix(in srgb,var(--line) 60%, transparent);
+              border-right-color:var(--accent); animation:spin .8s linear infinite;
+            }
+            @keyframes spin{to{transform:rotate(360deg)}}
+            .hidden{display:none !important}
+
+            @media (max-width:560px){
+              body{align-items:center; padding:26px 18px 30px}
+              .gate{max-width:100%}
+              .gate-card{padding:30px 22px 24px; border-radius:16px}
+              .mark{width:38px; height:38px; border-radius:11px; font-size:14px}
+              .gate-title{font-size:23px}
+              .gate-lede{font-size:14.5px; margin-bottom:22px}
+            }
+            @media (max-height:620px){
+              body{align-items:flex-start; padding-top:22px}
+            }
+            @media (prefers-reduced-motion:reduce){
+              *{animation:none !important; transition:none !important}
+            }
+        </style>
+    </head>
+
+    <body>
+        <div id="staticrypt_loading" class="staticrypt-spinner-container">
+            <div class="staticrypt-spinner"></div>
+        </div>
+
+        <div id="staticrypt_content" class="hidden gate">
+            <main class="gate-card" id="gate-card">
+                <div class="lockup">
+                    <span class="mark" aria-hidden="true">DE</span>
+                    <h1 class="gate-title">/*[|template_title|]*/0</h1>
+                </div>
+                <p class="gate-lede">/*[|template_instructions|]*/0</p>
+
+                <form id="staticrypt-form" class="staticrypt-form" action="#" method="post" novalidate>
+                    <label class="field-label" for="staticrypt-password">Passphrase</label>
+                    <div class="staticrypt-password-container">
+                        <input
+                            id="staticrypt-password"
+                            type="password"
+                            name="password"
+                            placeholder="/*[|template_placeholder|]*/0"
+                            autocomplete="current-password"
+                            autocapitalize="off"
+                            autocorrect="off"
+                            spellcheck="false"
+                            autofocus
+                        />
+                        <button type="button" class="reveal" id="reveal" aria-label="Show passphrase" aria-pressed="false">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z"/>
+                                <circle cx="12" cy="12" r="3.2"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <p class="gate-error" id="gate-error" role="alert" hidden>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.6v.1"/>
+                        </svg>
+                        <span>/*[|template_error|]*/0</span>
+                    </p>
+
+                    <label id="staticrypt-remember-label" class="staticrypt-remember hidden">
+                        <input id="staticrypt-remember" type="checkbox" name="remember" />
+                        <span>/*[|template_remember|]*/0</span>
+                    </label>
+
+                    <input type="submit" class="staticrypt-decrypt-button" value="/*[|template_button|]*/0" />
+                </form>
+
+                <p class="gate-note">
+                    Decrypted in the browser. The passphrase is checked locally and is not sent anywhere.
+                </p>
+            </main>
+        </div>
+
+        <script>
+            // these variables will be filled when generating the file - the template format is '/*[|variable_name|]*/0'
+            const staticryptInitiator = /*[|js_staticrypt|]*/ 0;
+            const templateError = "/*[|template_error|]*/0",
+                isRememberEnabled = /*[|is_remember_enabled|]*/ 0,
+                staticryptConfig = /*[|staticrypt_config|]*/ 0;
+
+            // theme, same rule as the dashboard: a stored choice wins, otherwise the device decides
+            (function () {
+                try {
+                    var saved = localStorage.getItem("de-theme");
+                    var dark = saved ? saved === "dark" : !(window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches);
+                    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+                } catch (e) {
+                    document.documentElement.setAttribute("data-theme", "dark");
+                }
+            })();
+
+            const templateConfig = {
+                rememberExpirationKey: "staticrypt_expiration",
+                rememberPassphraseKey: "staticrypt_passphrase",
+                replaceHtmlCallback: null,
+                clearLocalStorageCallback: null,
+            };
+
+            const staticrypt = staticryptInitiator.init(staticryptConfig, templateConfig);
+
+            window.onload = async function () {
+                const { isSuccessful } = await staticrypt.handleDecryptOnLoad();
+                if (!isSuccessful) {
+                    document.getElementById("staticrypt_loading").classList.add("hidden");
+                    document.getElementById("staticrypt_content").classList.remove("hidden");
+                    document.getElementById("staticrypt-password").focus();
+                    if (isRememberEnabled) {
+                        document.getElementById("staticrypt-remember-label").classList.remove("hidden");
+                    }
+                }
+            };
+
+            // reveal toggle
+            const revealBtn = document.getElementById("reveal");
+            const eyeOpen = revealBtn.innerHTML;
+            const eyeOff = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20"/><path d="M6.6 6.6C3.7 8.4 1.5 12 1.5 12S5.5 19 12 19c2 0 3.8-.6 5.3-1.5"/><path d="M9.9 5.2A10.6 10.6 0 0 1 12 5c6.5 0 10.5 7 10.5 7a19 19 0 0 1-3.2 4"/><path d="M9.9 9.9a3.2 3.2 0 0 0 4.3 4.3"/></svg>';
+            revealBtn.addEventListener("click", function () {
+                const input = document.getElementById("staticrypt-password");
+                const showing = input.type === "text";
+                input.type = showing ? "password" : "text";
+                revealBtn.innerHTML = showing ? eyeOpen : eyeOff;
+                revealBtn.setAttribute("aria-pressed", showing ? "false" : "true");
+                revealBtn.setAttribute("aria-label", showing ? "Show passphrase" : "Hide passphrase");
+                input.focus();
+            });
+
+            // submit
+            document.getElementById("staticrypt-form").addEventListener("submit", async function (e) {
+                e.preventDefault();
+
+                const card = document.getElementById("gate-card");
+                const errBox = document.getElementById("gate-error");
+                const btn = document.querySelector(".staticrypt-decrypt-button");
+                const input = document.getElementById("staticrypt-password");
+                const password = input.value,
+                    isRememberChecked = document.getElementById("staticrypt-remember").checked;
+
+                if (!password) {
+                    input.focus();
+                    return;
+                }
+
+                errBox.hidden = true;
+                card.classList.remove("is-error");
+                btn.disabled = true;
+                input.readOnly = true;
+
+                const { isSuccessful } = await staticrypt.handleDecryptionOfPage(password, isRememberChecked);
+
+                if (!isSuccessful) {
+                    btn.disabled = false;
+                    input.readOnly = false;
+                    errBox.hidden = false;
+                    card.classList.add("is-error");
+                    input.setAttribute("aria-invalid", "true");
+                    input.setAttribute("aria-describedby", "gate-error");
+                    input.value = "";
+                    input.focus();
+                }
+            });
+
+            // typing clears the failed state, so the red edge does not linger
+            document.getElementById("staticrypt-password").addEventListener("input", function () {
+                const card = document.getElementById("gate-card");
+                if (!card.classList.contains("is-error")) return;
+                card.classList.remove("is-error");
+                this.removeAttribute("aria-invalid");
+                document.getElementById("gate-error").hidden = true;
+            });
+        </script>
+    </body>
+</html>

@@ -1,0 +1,1248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+/* Theme before first paint: a stored choice wins, otherwise the device decides. */
+(function(){
+  try {
+    var saved = localStorage.getItem("de-theme");
+    var dark = saved ? saved === "dark" : !(window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches);
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+  } catch (e) { document.documentElement.setAttribute("data-theme", "dark"); }
+})();
+</script>
+<title>Grid Readiness - regulation and network capacity in 165 countries</title>
+<meta name="description" content="Regulatory framework scores, grid losses, electricity access and consumption for 165 countries, and the four ways regulators allow non-firm grid connections.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234a8cff'/%3E%3Ctext x='16' y='22' font-family='system-ui,sans-serif' font-size='14' font-weight='700' fill='%23070b13' text-anchor='middle'%3EDE%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DashElectrify">
+<meta property="og:title" content="Grid Readiness: 165 countries, regulation and network">
+<meta property="og:description" content="87 governments have signed the COP31 electrification pledge, covering 2.1bn people and 25.4% of the world population.">
+<meta property="og:url" content="https://electrifysimon.github.io/dashelectrify/">
+<meta property="og:image" content="https://electrifysimon.github.io/dashelectrify/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DashElectrify social card: 87 governments have signed the pledge, 2.1bn people covered.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Grid Readiness: 165 countries, regulation and network">
+<meta name="twitter:description" content="87 governments have signed the COP31 electrification pledge, covering 2.1bn people and 25.4% of the world population.">
+<meta name="twitter:image" content="https://electrifysimon.github.io/dashelectrify/social-preview.png">
+<style>
+
+@font-face{font-family:"Instrument Sans";src:url(vendor/fonts/instrument-sans.woff2) format("woff2");
+  font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url(vendor/fonts/bricolage-grotesque.woff2) format("woff2");
+  font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:Figtree;src:url(vendor/fonts/figtree-latin-400-normal.woff2) format("woff2");
+  font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:Figtree;src:url(vendor/fonts/figtree-latin-500-normal.woff2) format("woff2");
+  font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:Figtree;src:url(vendor/fonts/figtree-latin-600-normal.woff2) format("woff2");
+  font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:Figtree;src:url(vendor/fonts/figtree-latin-700-normal.woff2) format("woff2");
+  font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+
+/* Astryx neutral theme tokens (MIT, @astryxdesign/theme-neutral 0.7.17).
+   Values copied from the package theme.css; the DashDist shell consumes them. */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0a1220; --surface:#111c2c; --surface2:#18253a; --line:#2f4460;
+  --ink:#edf3fc; --muted:#9db0c9;
+  --land:#22314b; --sea:#0a1220;
+  --accent:#4a8cff; --accent-fill:#2f6fe0; --accent-ink:#f4f8ff;
+  --accent2:#f0b45a;
+  --warn:#f0b45a; --bad:#ff8f8f;
+  --hi:rgba(255,255,255,.07); --wash-top:rgba(255,255,255,.055); --dot:rgba(255,255,255,.075);
+  --e1:inset 0 1px 0 var(--hi),0 1px 2px rgba(0,0,0,.40);
+  --e2:inset 0 1px 0 var(--hi),0 2px 4px rgba(0,0,0,.35),0 14px 34px rgba(0,0,0,.40);
+  --e3:inset 0 1px 0 var(--hi),0 10px 20px rgba(0,0,0,.40),0 30px 70px rgba(0,0,0,.55);
+  --shadow:var(--e2);
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f2f5fa; --surface:#ffffff; --surface2:#e6ecf5; --line:#d3dce9;
+  --ink:#0a1421; --muted:#4b5b71;
+  --accent:#1b4fd0; --accent-fill:#1b4fd0; --accent-ink:#ffffff;
+  --accent2:#a26a12;
+  --warn:#8a5b00; --bad:#c0262c;
+  --hi:rgba(255,255,255,.90); --wash-top:rgba(255,255,255,.65); --dot:rgba(20,30,40,.10);
+  --e1:inset 0 1px 0 var(--hi),0 1px 2px rgba(16,24,32,.08);
+  --e2:inset 0 1px 0 var(--hi),0 2px 4px rgba(16,24,32,.06),0 14px 34px rgba(16,24,32,.10);
+  --e3:inset 0 1px 0 var(--hi),0 10px 20px rgba(16,24,32,.10),0 30px 70px rgba(16,24,32,.16);
+  --shadow:var(--e2);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(1100px 460px at 18% -12%, color-mix(in srgb,var(--accent) 12%, transparent), transparent 72%)}
+.wrap{position:relative;z-index:1}
+body{background-color:var(--bg);background-image:radial-gradient(1200px 620px at 50% -12%,var(--wash-top),transparent 65%);background-attachment:fixed;color:var(--ink);
+  font-family:"Instrument Sans",Figtree,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  transition:background var(--d-ui) var(--e-out),color var(--d-ui) var(--e-out)}
+.wrap{max-width:1440px;margin:0 auto;padding:clamp(16px,3vw,32px) clamp(12px,3vw,24px) 64px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* masthead */
+.masthead{display:grid;grid-template-columns:1fr auto;gap:12px 24px;align-items:start;padding-bottom:20px}
+.brand{display:flex;align-items:flex-start;gap:12px}
+.brand-text{display:flex;flex-direction:column;gap:4px}
+.brand-text h1{line-height:1.15}
+.subtitle{margin:0;font-size:13px;line-height:1.45;color:var(--muted);max-width:62ch}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--accent-ink);
+  display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:.5px}
+h1{margin:0;font-size:clamp(21px,2.2vw,27px);font-weight:600;letter-spacing:-.02em;font-family:"Bricolage Grotesque","Instrument Sans",sans-serif}
+.lede{margin:8px 0 0;grid-column:1/-1;max-width:70ch;color:var(--muted);font-size:14.5px}
+.footmeta{display:flex;flex-wrap:wrap;gap:4px 20px;color:var(--muted);font-size:12px;margin:0 0 16px;
+  padding-bottom:14px;border-bottom:1px solid var(--line)}
+.footmeta b{color:var(--ink);font-weight:600}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+.meta b{color:var(--ink);font-weight:600}
+.themebtn{grid-row:1;grid-column:2;justify-self:end;display:inline-flex;align-items:center;gap:8px;
+  background:var(--surface);border:0;box-shadow:var(--e1);color:var(--ink);border-radius:10px;
+  padding:0 14px;min-height:44px;font-size:13px;cursor:pointer}
+.themebtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px;margin:24px 0}
+.kpi{background:var(--surface);background-image:linear-gradient(180deg,var(--hi),transparent 55%);border:0;border-radius:14px;
+  padding:16px 16px 16px;position:relative;box-shadow:var(--e2);transition:transform var(--d-ui) var(--e-out),box-shadow var(--d-ui) var(--e-out)}
+.kpi .u{font-size:.62em;font-weight:600;color:var(--muted);margin-left:1px}
+.spark{display:block;width:100%;height:26px;margin-top:11px;color:var(--accent);opacity:.62}
+.kpi .n{font-size:clamp(21px,2.3vw,26px);font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;
+  font-feature-settings:"tnum" 1,"cv05" 1}
+.kpi .l{font-size:12px;color:var(--muted);margin-top:5px}
+
+/* map */
+.mapblock{margin-top:10px;position:relative}
+.mapbar{position:absolute;top:14px;left:14px;z-index:3;display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  margin:0;padding:7px;border-radius:14px;border:1px solid color-mix(in srgb,var(--line) 45%, transparent);
+  background:color-mix(in srgb,var(--surface) 76%, transparent);
+  -webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);
+  box-shadow:var(--e3);max-width:calc(100% - 24px)}
+.seg{display:flex;gap:2px;padding:2px;border-radius:10px;background:color-mix(in srgb,var(--ink) 4%, transparent)}
+.seg button{background:transparent;box-shadow:none;border:0;border-radius:8px;color:var(--muted);padding:0 12px;min-height:32px;font-size:12.5px;cursor:pointer;transition:color var(--d-feedback) var(--e-out),background var(--d-feedback) var(--e-out)}
+.seg button.on{background:var(--accent);color:var(--accent-ink);font-weight:650}
+select,input[type=search],.btn{background:var(--surface);border:0;box-shadow:var(--e1);color:var(--ink);
+  border-radius:10px;padding:0 14px;font-size:14px;min-height:44px;outline:none;font-family:inherit}
+select{cursor:pointer;max-width:100%}
+.btn{cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);font-weight:600;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.35)}
+.btn.primary:hover{filter:brightness(1.05);color:var(--accent-ink)}
+#map{height:clamp(420px,64vh,720px);border:1px solid color-mix(in srgb,var(--line) 55%, transparent);
+  border-radius:16px;overflow:hidden;position:relative;background:var(--surface);box-shadow:var(--e2)}
+.mapnote,.legend{position:absolute;z-index:2;background:color-mix(in srgb,var(--surface) 80%, transparent);
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+  border:1px solid color-mix(in srgb,var(--line) 45%, transparent);border-radius:12px;
+  padding:10px 12px;font-size:12px;color:var(--muted);box-shadow:var(--e2);
+  max-width:min(58ch,72%)}
+.mapnote{left:12px;bottom:12px}
+.legend{right:12px;bottom:12px;min-width:190px}
+.legend .lg-t{color:var(--ink);font-weight:600;font-size:12px;margin-bottom:6px}
+.legend .lg-bar{height:8px;border-radius:5px;margin:0 0 4px}
+.legend .lg-r{display:flex;justify-content:space-between;font-size:11px;font-variant-numeric:tabular-nums}
+.legend .lg-k i.hatchL{background:repeating-linear-gradient(35deg,#24508f 0 3px,#6b9ede 3px 5px)}
+.lg-k i.hatchC{background:repeating-linear-gradient(35deg,#3d4657 0 3px,#8b98ab 3px 5px)}
+.lg-k b{color:var(--ink);font-weight:600;margin-left:6px;font-variant-numeric:tabular-nums}
+.lg-k{display:flex;align-items:center;gap:7px;margin-top:7px;font-size:11px}
+.legend .lg-k i{width:16px;height:3px;border-radius:2px;display:inline-block}
+#panel{position:absolute;top:12px;right:12px;z-index:3;width:min(280px,calc(100% - 24px));
+  background:var(--surface);border:0;
+  border-radius:12px;padding:16px;font-size:13px;display:none;box-shadow:var(--e3)}
+#panel h3{margin:0 0 10px;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+#panel .x{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:16px;line-height:1;padding:4px}
+#panel .row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--line)}
+#panel .row:last-child{border:0}
+#panel .k{color:var(--muted)}
+#panel .v{font-variant-numeric:tabular-nums;font-weight:550}
+
+/* filters + tabs */
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 14px;align-items:center}
+input[type=search]{flex:1 1 220px;min-width:0}
+input[type=search]:focus,select:focus{border-color:var(--accent)}
+.count{color:var(--muted);font-size:12.5px;margin-left:auto;white-space:nowrap}
+.tabs{display:flex;gap:26px;margin:0 0 18px;overflow-x:auto;scrollbar-width:none;
+  border-bottom:1px solid var(--line)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .tab{border-radius:0}
+.tab{background:none;box-shadow:none;border:0;border-bottom:2px solid transparent;border-radius:0;
+  color:var(--muted);white-space:nowrap;margin-bottom:-1px;
+  padding:0 15px;min-height:44px;display:inline-flex;align-items:center;border-radius:10px;font-size:13px;cursor:pointer;
+  transition:background var(--d-feedback) var(--e-out),color var(--d-feedback) var(--e-out),border-color var(--d-feedback) var(--e-out),transform 90ms var(--e-out)}
+.tab[aria-selected="true"]{background:none;color:var(--ink);font-weight:600;
+  border-bottom-color:var(--accent);box-shadow:none}
+.tab:hover{color:var(--ink)}
+.tab:active{transform:scale(.97)}
+
+/* icons */
+.ic{width:16px;height:16px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.75;
+  stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px}
+.tab svg.ic{width:15px;height:15px;margin-right:7px;opacity:.9}
+.themebtn{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:0;
+  box-shadow:var(--e1);color:var(--ink);border-radius:10px;padding:0 14px;min-height:44px;
+  font-size:13px;cursor:pointer;font-family:inherit}
+.themebtn:hover{color:var(--accent)}
+.disclaimer{margin:14px 0 18px;max-width:96ch;color:color-mix(in srgb,var(--ink) 58%,var(--muted));font-size:12px;line-height:1.55}
+
+/* table */
+.tblwrap{background:var(--surface);border:0;border-radius:12px;overflow:auto;
+  box-shadow:var(--e2);max-height:min(68vh,760px)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;white-space:nowrap}
+caption{text-align:left;padding:14px 16px 4px;color:var(--muted);font-size:12.5px}
+th,td{padding:10px 14px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+thead th{position:sticky;top:0;z-index:1;background:var(--surface2);color:var(--muted);font-weight:600;
+  font-size:11.5px;letter-spacing:0;cursor:pointer;user-select:none}
+thead th:hover{color:var(--ink)}
+thead th .ar{opacity:.45;font-size:9px;margin-left:5px}
+thead th[aria-sort] .ar{opacity:1;color:var(--accent)}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:var(--surface2)}
+tbody tr:hover td:first-child{box-shadow:inset 2px 0 0 var(--accent)}
+td.name{font-weight:550}
+td:first-child{position:sticky;left:0;background:var(--surface);z-index:1}
+tbody tr:hover td:first-child{background:var(--surface2)}
+.na{color:var(--muted);font-weight:400}
+.bad{color:var(--bad);font-weight:600}
+.warn{color:var(--warn);font-weight:600}
+
+/* charts */
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin:4px 0 8px}
+.card{background:var(--surface);background-image:linear-gradient(180deg,var(--hi),transparent 60%);
+  border:1px solid color-mix(in srgb,var(--line) 45%, transparent);border-radius:14px;
+  padding:16px 16px 10px;box-shadow:var(--e2)}
+.card h3{margin:0;font-size:13.5px;font-weight:600;letter-spacing:.01em;display:flex;align-items:center;gap:8px}
+.card h3::before{content:"";width:3px;height:12px;border-radius:2px;background:var(--accent);flex:none}
+.card p{margin:3px 0 10px;font-size:12px;color:var(--muted)}
+.card .plot{width:100%;height:300px}
+.card.wide{grid-column:1/-1}
+.card.wide .plot{height:420px}
+.card .note{font-size:11.5px;color:var(--muted);margin:6px 0 2px;min-height:16px}
+
+/* footer */
+.foot{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.65}
+.footgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr .9fr;gap:32px}
+.footgrid section{min-width:0}
+@media(max-width:980px){.footgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.footgrid{grid-template-columns:1fr;gap:20px}}
+.foot h2{font-size:12px;font-weight:600;margin:0 0 8px;color:var(--ink);letter-spacing:0}
+.foot p{margin:0 0 8px}
+.foot ul{margin:0 0 10px;padding-left:18px}
+.foot li{margin:2px 0}
+.foot a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.foot a:hover{text-decoration-thickness:2px}
+
+/* gate */
+#lock{max-width:370px;margin:16vh auto;background:var(--surface);border:0;
+  border-radius:12px;padding:28px;box-shadow:var(--shadow)}
+#lock h2{margin:0 0 6px;font-size:19px}
+#lock p{margin:0 0 16px;color:var(--muted);font-size:13px}
+#lock input{width:100%;margin-bottom:10px;background:var(--bg);border:1px solid var(--line);
+  color:var(--ink);border-radius:10px;padding:12px;font-size:16px}
+#lock button{width:100%;background:var(--accent);border:0;color:var(--accent-ink);font-weight:650;
+  padding:12px;border-radius:10px;font-size:15px;cursor:pointer;min-height:44px}
+#err{color:var(--bad);font-size:12px;min-height:16px;margin-top:8px}
+
+/* motion */
+:root{--e-out:cubic-bezier(.16,1,.3,1);--e-in:cubic-bezier(.7,0,.84,0);--e-io:cubic-bezier(.65,0,.35,1);
+  --d-feedback:120ms;--d-ui:220ms;--d-panel:320ms}
+.kpi{animation:kpi-in 420ms var(--e-out) both;transition:transform var(--d-ui) var(--e-out),border-color var(--d-ui) var(--e-out)}
+.kpi:hover{transform:translateY(-2px);box-shadow:var(--e3)}
+.kpi:nth-child(2){animation-delay:40ms}.kpi:nth-child(3){animation-delay:80ms}
+.kpi:nth-child(4){animation-delay:120ms}.kpi:nth-child(5){animation-delay:160ms}
+@keyframes kpi-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.btn,.tab,.seg button,.themebtn{transition:background var(--d-feedback) var(--e-out),color var(--d-feedback) var(--e-out),
+  border-color var(--d-feedback) var(--e-out),transform 90ms var(--e-out)}
+.btn:active,.tab:active,.seg button:active,.themebtn:active{transform:scale(.97);box-shadow:var(--e1)}
+.card{animation:card-in var(--d-panel) var(--e-out) both}
+@keyframes card-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#panel{animation:panel-in var(--d-panel) var(--e-out) both}
+@keyframes panel-in{from{opacity:0;transform:scale(.97) translateY(-4px)}to{opacity:1;transform:none}}
+#tbody.enter tr{animation:rows-in 260ms var(--e-out) both}
+#tbody.enter tr:nth-child(-n+8){animation-delay:calc(var(--i,0)*28ms)}
+@keyframes rows-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+#lock.shake{animation:shake 300ms var(--e-io)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}
+  60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.masthead{animation:rise var(--d-panel) var(--e-out) both}
+.kpi{animation:rise var(--d-ui) var(--e-out) both;animation-delay:calc(var(--i,0) * 30ms)}
+#map{animation:rise 380ms var(--e-out) 140ms both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+svg.ic{width:16px;height:16px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.75;
+  stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px}
+.tab svg.ic,.btn svg.ic{margin-right:7px}
+.tab svg.ic{width:15px;height:15px;opacity:.9}
+.kpi .l svg.ic{width:14px;height:14px;margin-right:6px;vertical-align:-2px;opacity:.85}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(circle at 1px 1px,var(--dot) 1px,transparent 1.6px);
+  background-size:24px 24px;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,.25) 55%,transparent 88%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,.25) 55%,transparent 88%)}
+.wrap{position:relative;z-index:1}
+input[type=search]::placeholder{color:var(--muted);opacity:1}
+[hidden]{display:none!important}
+
+@media(max-width:820px){
+  .masthead{grid-template-columns:1fr auto}
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+  .card .plot{height:260px}
+  .card.wide .plot{height:340px}
+  .mapnote{max-width:calc(100% - 24px);bottom:12px}
+  .legend{right:12px;top:12px;bottom:auto;min-width:160px}
+  #panel{top:auto;bottom:12px;right:12px}
+}
+@media(max-width:560px){
+  body{font-size:14px}
+  .wrap{padding:14px 10px 48px}
+  .kpi{padding:14px 12px}
+  .count{margin-left:0;flex:1 1 100%}
+  .tabs{gap:6px}
+  .seg button{padding:0 12px}
+}
+
+/* ---- v2 surface: graphite and mint. Overrides only; structure untouched. ---- */
+:root[data-theme="dark"]{
+  --bg:#070b13; --surface:#0d1522; --surface2:#131d2c; --line:#26364b;
+  --ink:#eef3fa; --muted:#93a4bc;
+  --accent:#4a8cff; --accent-fill:#2f6fe0; --accent-ink:#f4f8ff;
+  --accent2:#f0b45a;
+  --warn:#f0b45a; --bad:#ff8f8f;
+  --wash-top:rgba(255,255,255,.03); --dot:rgba(255,255,255,.05);
+  --e1:0 1px 2px rgba(0,0,0,.55);
+  --e2:0 10px 30px -8px rgba(0,0,0,.65);
+  --e3:0 24px 60px -14px rgba(0,0,0,.8);
+}
+:root[data-theme="light"]{
+  --bg:#f2f5fa; --surface:#ffffff; --surface2:#e8eef7; --line:#d5deea;
+  --ink:#0a1421; --muted:#4b5b71;
+  --accent:#1b4fd0; --accent-fill:#1b4fd0; --accent-ink:#ffffff;
+  --accent2:#a26a12;
+  --wash-top:rgba(255,255,255,.7); --dot:rgba(16,26,24,.07);
+  --e1:0 1px 2px rgba(16,26,24,.07);
+  --e2:0 10px 26px -12px rgba(16,26,24,.20);
+  --e3:0 24px 60px -18px rgba(16,26,24,.28);
+}
+body::after{content:"";position:fixed;top:0;left:0;right:0;height:2px;z-index:5;
+  background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 35%,transparent) 55%,transparent)}
+body{font-size:15px}
+.wrap{padding-top:clamp(20px,3.2vw,36px)}
+.brand-text h1{font-size:clamp(26px,3.1vw,34px);font-weight:700;letter-spacing:-.022em}
+.subtitle{font-size:13.5px;color:var(--muted);max-width:66ch}
+.mark{width:38px;height:38px;border-radius:12px;font-size:14px;letter-spacing:.02em}
+.masthead{padding-bottom:22px}
+.kpi{background:var(--surface);border:1px solid color-mix(in srgb,var(--line) 85%,transparent);
+  border-radius:16px;padding:18px 18px 16px;box-shadow:none}
+.kpi:hover{box-shadow:var(--e2)}
+.kpi .n{font-size:clamp(28px,3vw,36px);font-weight:650;letter-spacing:-.03em;line-height:1.05;
+  font-variant-numeric:tabular-nums}
+.kpi .l{font-size:12.5px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid color-mix(in srgb,var(--line) 85%,transparent);
+  border-radius:16px;padding:18px 18px 12px;box-shadow:none}
+.card h3{font-size:14px;letter-spacing:-.01em}
+.tabs{gap:30px;margin:0;border-bottom:0}
+.tab{font-size:13.5px;padding:0 1px 12px;min-height:42px}
+#map{border-radius:18px}
+.mapbar{border-radius:14px}
+thead th{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+tbody td{font-variant-numeric:tabular-nums}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+
+
+.legend{padding:12px 13px;min-width:210px}
+.lg-t{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:9px;font-weight:600}
+.lg-bar{height:8px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
+.lg-r{display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.lg-k{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted);margin-top:8px}
+.lg-k i{width:8px;height:8px;border-radius:2px;flex:none}
+.lg-k:first-of-type{margin-top:12px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.mapnote{font-size:11px;max-width:min(46ch,58%);opacity:.9}
+.maplibregl-ctrl-attrib{background:transparent!important;font-size:10px!important;opacity:.55}
+.maplibregl-ctrl-attrib a{color:var(--muted)!important}
+
+.mapbar{background:rgba(10,12,13,.72);border:1px solid rgba(255,255,255,.07);box-shadow:var(--e3)}
+:root[data-theme="light"] .mapbar{background:rgba(255,255,255,.78);border-color:rgba(16,26,24,.10)}
+.seg button.on{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 28%,transparent)}
+:root[data-theme="light"] .seg button.on{background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent)}
+.kpi .l{font-size:13.5px;color:color-mix(in srgb,var(--ink) 74%,transparent);gap:8px}
+.legend{bottom:14px;right:14px}
+.mapnote{left:14px;bottom:14px}
+
+.legend{background:rgba(12,15,17,.93);border:1px solid rgba(255,255,255,.12);box-shadow:var(--e3)}
+:root[data-theme="light"] .legend{background:rgba(255,255,255,.95);border-color:rgba(16,26,24,.14)}
+.lg-t{color:color-mix(in srgb,var(--ink) 82%,transparent)}
+
+#c-map{height:clamp(420px,62vh,700px);padding:10px;box-sizing:border-box;border:1px solid color-mix(in srgb,var(--line) 55%,transparent);border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:var(--e2)}
+#bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.9;
+  -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.96) 0%,rgba(0,0,0,.72) 46%,rgba(0,0,0,0) 88%);
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,.96) 0%,rgba(0,0,0,.72) 46%,rgba(0,0,0,0) 88%)}
+#glow{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(820px 460px at 16% -10%,rgba(74,140,255,.20),transparent 72%),
+             radial-gradient(620px 380px at 88% 4%,rgba(142,197,255,.10),transparent 76%)}
+:root[data-theme="light"] #glow{background:radial-gradient(760px 420px at 16% -10%,rgba(47,111,224,.14),transparent 72%)}
+#grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.045;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.55'/></svg>");
+  background-size:160px 160px}
+:root[data-theme="light"] #grain{opacity:.085;mix-blend-mode:multiply}
+@media(prefers-reduced-motion:reduce){#bgfx{opacity:.75}}
+
+/* ---- DashElectrify additions ---- */
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi .sub2{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.35}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:6px 10px;border-radius:99px;
+  border:1px solid color-mix(in srgb,var(--line) 80%,transparent);background:transparent;color:var(--muted);cursor:pointer}
+.chip[aria-pressed="true"]{color:var(--ink);border-color:color-mix(in srgb,var(--accent) 55%,transparent);
+  background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.chip i{width:8px;height:8px;border-radius:2px}
+.maptip{position:absolute;z-index:4;pointer-events:none;padding:10px 12px;border-radius:12px;
+  background:rgba(12,15,17,.95);border:1px solid rgba(255,255,255,.12);box-shadow:var(--e3);
+  font-size:12.5px;line-height:1.5;color:#e9efec;min-width:170px;display:none}
+.maptip b{font-size:13.5px;display:block;margin-bottom:4px}
+.maptip .r{display:flex;justify-content:space-between;gap:14px;color:#9fb0ac}
+.maptip .r span:last-child{color:#e9efec;font-variant-numeric:tabular-nums}
+.chartgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:980px){.chartgrid{grid-template-columns:1fr}}
+.card .cv{width:100%;height:320px}
+.card .cv.tall{height:380px}
+.card p.note{font-size:12px;color:var(--muted);margin:2px 0 8px}
+
+#c-map svg{width:100%;height:100%;display:block}
+#c-map .cty{transition:opacity .18s ease,filter .18s ease;cursor:pointer}
+#c-map .cty:hover{filter:brightness(1.25)}
+#c-map .cty.dim{opacity:.18}
+#c-map .dot{pointer-events:all}
+.mapwrap{position:relative;border-radius:16px;overflow:hidden;box-shadow:var(--e2);background:#0a1220}
+#c-map svg{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+#c-map svg.drag{cursor:grabbing}
+.cty{transition:fill .18s var(--e-out),stroke .18s var(--e-out)}
+.cty.lit{filter:drop-shadow(0 1px 0 rgba(255,255,255,.10))}
+.cty:hover{stroke:var(--ink);stroke-width:1.2}
+.cty.dim{opacity:.26}
+.mapwrap .legend{left:16px;right:auto;bottom:16px;background:rgba(10,14,22,.92);border:1px solid rgba(255,255,255,.12);
+  border-radius:12px;padding:10px 12px;backdrop-filter:blur(8px)}
+:root[data-theme="light"] .mapwrap .legend{background:rgba(255,255,255,.95);border-color:rgba(12,24,40,.12)}
+.mapwrap .mapnote{right:16px;left:auto;bottom:16px;max-width:320px;text-align:right;font-size:11.5px;opacity:.9}
+.lg-k{display:flex;align-items:center;gap:7px;margin-top:5px;font-size:12px;color:var(--ink)}
+.lg-k i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.lg-t{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.mapwrap .legend .lg-k i{width:11px;height:11px;border-radius:3px}
+.mapwrap .legend .lg-k{font-size:12px;color:var(--ink);margin-top:6px}
+.mapwrap .legend .lg-t{color:var(--muted);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+
+/* ---- country tab ---- */
+#plans table{white-space:nowrap}
+#plans td:nth-child(3){white-space:normal;min-width:300px;max-width:520px}
+#plans td:nth-child(7){white-space:normal;max-width:200px}
+#plans td.pledge{font-weight:600}
+#plans td.pledge.yes{color:var(--accent)}
+#plans td.pledge.maybe{color:var(--accent2)}
+#plans td.pledge.no{color:var(--muted)}
+#plans th, #plans td{padding-left:14px;padding-right:14px}
+#country.charts{grid-template-columns:1fr}
+.ctrybar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 16px}
+.ctrybar label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ctrybar input,.ctrybar select{background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px;min-width:240px}
+.ctrybar .badge{font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.ctrybar .badge.signed{color:var(--accent);border-color:var(--accent)}
+.ctrybar .badge.eu{color:var(--accent2);border-color:var(--accent2)}
+.ctrybar .sub{font-size:12px;color:var(--muted)}
+.kv{display:flex;flex-direction:column;gap:2px}
+#plans th,#plans td{text-align:left}
+.tabrow{display:flex;align-items:center;gap:18px;border-bottom:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
+.tabrow .tabs{border-bottom:0;margin:0;flex:1 1 auto}
+.btn-dl{display:inline-flex;align-items:center;gap:8px;background:var(--accent-fill);color:var(--accent-ink);
+  border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:10px;padding:0 15px;height:38px;
+  font-family:inherit;font-size:12.5px;font-weight:600;letter-spacing:.01em;white-space:nowrap;cursor:pointer;
+  box-shadow:var(--e1);transition:transform .16s var(--e-out),box-shadow .16s var(--e-out),filter .16s var(--e-out)}
+.btn-dl:hover{transform:translateY(-1px);box-shadow:var(--e2);filter:brightness(1.06)}
+.btn-dl:active{transform:translateY(0)}
+.btn-dl .ic{width:15px;height:15px;stroke-width:1.9}
+.kvrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.kvrow:last-child{border-bottom:0}
+.kvrow span{font-size:12.5px;color:var(--muted)}
+.kvrow b{font-size:14px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.kvrow b.good{color:var(--accent)}
+.kvrow b.warn{color:var(--accent2)}
+.card.wide{grid-column:1 / -1}
+.plan{padding:10px 0;border-bottom:1px solid var(--line)}
+.plan:last-child{border-bottom:0}
+.plan .ptitle{font-size:13.5px;color:var(--ink)}
+.plan .pmeta{font-size:11.5px;color:var(--muted);margin-top:3px}
+.plan a{color:var(--accent);text-decoration:none}
+.plan a:hover{text-decoration:underline}
+.planlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+@media(max-width:980px){.planlist{grid-template-columns:1fr}}
+
+/* ---- phone layout: navigation first, nothing hidden behind an overlay ---- */
+.tabrow{position:sticky;top:0;z-index:40;padding:10px 0 0;margin:0 0 8px;
+  background:var(--bg)}
+.tabrow .tabs{flex:1 1 auto;min-width:0;overscroll-behavior-x:contain}
+#overview{margin-top:12px}
+.tabsel{display:none;appearance:none;background:var(--surface2);color:var(--ink);border:1px solid var(--line);
+  border-radius:10px;height:40px;padding:0 34px 0 12px;font:600 13px/1 "Instrument Sans",system-ui,sans-serif;
+  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 17px) 17px,calc(100% - 12px) 17px;background-size:5px 5px;background-repeat:no-repeat}
+.tblwrap,.charts,#overview{scroll-margin-top:64px}
+.btn-dl[hidden]{display:none}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);z-index:80;opacity:0;pointer-events:none;
+  background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 16px;
+  font-size:13px;box-shadow:var(--e3);transition:opacity .2s var(--e-out),transform .2s var(--e-out)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.scrollhint{display:none;margin:0 0 8px;font-size:11.5px;color:var(--muted)}
+
+@media(max-width:760px){
+  body{overflow-x:clip}
+  .tabrow{flex-wrap:wrap}
+  .tabrow .tabs{flex:1 1 100%;flex-wrap:wrap;gap:0 16px;overflow:visible}
+  .tab{font-size:12px;padding:0 1px 7px;min-height:30px}
+  .tab svg.ic{width:13px;height:13px;margin-right:4px}
+  .btn-dl{flex:0 0 auto;width:40px;height:40px;padding:0;justify-content:center;margin:2px 0 0 auto}
+  .btn-dl .lbl{display:none}
+  #toast{bottom:auto;top:72px}
+
+  .mapwrap{display:flex;flex-direction:column}
+  .mapwrap .mapbar{position:static;order:1;margin:0 0 8px;max-width:none;width:auto}
+  #c-map{order:2;aspect-ratio:2/1;height:auto;max-height:min(56vh,340px);padding:6px}
+  .mapwrap .legend{position:static;order:3;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;
+    left:auto;right:auto;top:auto;bottom:auto;min-width:0;width:auto;max-width:none;margin:10px 0 0;
+    padding:10px 12px;background:var(--surface)!important;border:1px solid var(--line)!important;
+    box-shadow:none;border-radius:12px}
+  .mapwrap .legend .lg-k i{border:1px solid color-mix(in srgb,var(--ink) 24%,transparent)}
+  .mapwrap .legend .lg-t{flex:1 1 100%;margin:0 0 2px}
+  .mapwrap .legend .lg-k{margin:0}
+  .mapwrap .legend .lg-k:first-of-type{padding-top:0;border-top:0}
+  .mapwrap .mapnote{position:static;order:4;max-width:none;text-align:left;margin:8px 0 0;font-size:11.5px}
+
+  .tblwrap{position:relative}
+  table{min-width:720px}
+  #plans table{min-width:940px}
+  /* one scroller at phone width: the frozen column would cover its neighbours */
+  thead th{z-index:5}
+  tbody td:first-child{position:static!important;background:transparent!important;box-shadow:none!important}
+  tbody tr:hover td:first-child{background:var(--surface2)!important}
+  .scrollhint{display:block}
+  .ctrybar select{min-width:0;width:100%}
+  .charts,.chartgrid{grid-template-columns:1fr}
+  .card p,.card .note{white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-width:560px){
+  .tabrow{flex-wrap:nowrap;align-items:center;gap:8px;padding-top:8px}
+  .tabrow .tabs{display:none}
+  .tabsel{display:block;flex:1 1 auto;min-width:0}
+  .btn-dl{margin:0}
+  #plans table{min-width:560px}
+  #plans td,#plans th{white-space:normal;overflow-wrap:anywhere}
+  #plans th:nth-child(2),#plans td:nth-child(2){min-width:220px}
+}
+/* one plan per card at phone width: eight columns never fit a 392 px screen */
+@media(max-width:560px){
+  #plans{overflow-x:visible}
+  #plans table{display:block;min-width:0;width:100%}
+  #plans thead{display:none}
+  #plans tbody{display:block}
+  #plans tbody tr{display:block;border:1px solid var(--line);border-radius:12px;background:var(--surface);
+    padding:10px 12px;margin:0 0 10px}
+  #plans tbody td{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;align-items:baseline;
+    padding:4px 0;border:0;text-align:left!important;overflow-wrap:anywhere}
+  #plans caption{display:block;white-space:normal;width:100%;max-width:none;padding:12px 2px 10px;font-size:12.5px}
+  #plans table,#plans tbody,#plans tbody tr{width:100%;max-width:100%;min-width:0}
+  #plans tbody td::before{content:attr(data-label);color:var(--muted);font-size:10.5px;
+    letter-spacing:.05em;text-transform:uppercase}
+  #plans tbody td:first-child{font-weight:600;position:static!important;background:none!important}
+  #plans tbody td:first-child::before{content:"";display:none}
+}
+@media(max-width:400px){
+  .kpi .n{font-size:clamp(21px,6.6vw,27px)}
+  .tab{font-size:12px}
+  #theme-t{display:none}
+}
+
+.claim{margin:14px 0 6px;padding:6px 0 6px 14px;border-left:3px solid var(--accent);font-size:16px;line-height:1.45;color:var(--ink);max-width:none}
+.regtable{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+.regtable th{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);padding:8px 10px}
+.regtable td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top}
+.regtable td.l,.regtable th.l{text-align:left}
+@media(max-width:560px){.claim{font-size:15px}}
+
+#legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:10px 14px 2px}
+#legend .lg-t{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+#legend .lg{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink);white-space:nowrap}
+#legend .lg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+#c-map svg{width:100%;height:100%;display:block}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-table-2" viewBox="0 0 24 24"><path d="M3 9h18" /> <path d="M9 3v18" /> <rect x="3" y="3" width="18" height="18" rx="2" /></symbol><symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></symbol><symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1" /> <rect x="2" y="16" width="6" height="6" rx="1" /> <rect x="9" y="2" width="6" height="6" rx="1" /> <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /> <path d="M12 12V8" /></symbol><symbol id="i-calendar-check" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="m9 15 2 2 4-4" /></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><path d="M12 20v2" /> <path d="M12 2v2" /> <path d="M17 20v2" /> <path d="M17 2v2" /> <path d="M2 12h2" /> <path d="M2 17h2" /> <path d="M2 7h2" /> <path d="M20 12h2" /> <path d="M20 17h2" /> <path d="M20 7h2" /> <path d="M7 20v2" /> <path d="M7 2v2" /> <rect x="4" y="4" width="16" height="16" rx="2" /> <rect x="8" y="8" width="8" height="8" rx="1" /></symbol><symbol id="i-globe-2" viewBox="0 0 24 24"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54" /> <path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17" /> <path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05" /> <circle cx="12" cy="12" r="10" /></symbol><symbol id="i-plug-zap" viewBox="0 0 24 24"><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z" /> <path d="m2 22 3-3" /> <path d="M7.5 13.5 10 11" /> <path d="M10.5 16.5 13 14" /> <path d="m18 3-4 4h6l-4 4" /></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol><symbol id="i-trending-down" viewBox="0 0 24 24"><path d="M16 17h6v-6" /> <path d="m22 17-8.5-8.5-5 5L2 7" /></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol><symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></symbol></svg>
+  <header class="masthead">
+    <div class="brand"><span class="mark" aria-hidden="true">GR</span>
+      <div class="brand-text">
+        <h1>Grid Readiness</h1>
+        <p class="subtitle">How far each country's regulation and network can absorb new generation, measured across 165 countries</p>
+      </div>
+    </div>
+    <button class="themebtn" id="theme" aria-label="Switch theme">
+      <span id="theme-i" aria-hidden="true"><svg class="ic"><use href="#i-moon"></use></svg></span><span id="theme-t">Dark</span>
+    </button>
+  </header>
+
+  <div class="tabrow">
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button class="tab on" id="tab-table" role="tab" aria-selected="true" aria-controls="tblwrap"><svg class="ic" aria-hidden="true"><use href="#i-table-2"></use></svg>Table</button>
+    <button class="tab" id="tab-country" role="tab" aria-selected="false" aria-controls="country"><svg class="ic" aria-hidden="true"><use href="#i-globe-2"></use></svg>Country</button>
+    <button class="tab" id="tab-rules" role="tab" aria-selected="false" aria-controls="rules"><svg class="ic" aria-hidden="true"><use href="#i-calendar-check"></use></svg>Regulation</button>
+    <button class="tab" id="tab-grid" role="tab" aria-selected="false" aria-controls="grid"><svg class="ic" aria-hidden="true"><use href="#i-plug-zap"></use></svg>Grid</button>
+    <button class="tab" id="tab-models" role="tab" aria-selected="false" aria-controls="models"><svg class="ic" aria-hidden="true"><use href="#i-network"></use></svg>Connection models</button>
+  </nav>
+  <select class="tabsel" id="tabsel" aria-label="Choose a view">
+    <option value="table">Table</option>
+    <option value="country">Country</option>
+    <option value="rules">Regulation</option>
+    <option value="grid">Grid</option>
+    <option value="models">Connection models</option>
+  </select>
+  <button class="btn-dl" id="dl" title="Download the table as CSV" aria-label="Download the table as CSV"><svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg><span class="lbl">Download data</span></button>
+</div>
+
+  <div id="overview">
+  <section class="kpis" id="kpis" aria-label="Headline numbers"></section>
+
+  <section class="mapwrap" aria-label="World map of the renewable energy framework score">
+    <div id="c-map"></div>
+    <div class="mapbar" role="toolbar" aria-label="Map filters">
+      <div class="seg" role="group" aria-label="Framework score">
+        <button data-f="all" class="on">All</button>
+        <button data-f="scored">Scored</button>
+        <button data-f="high">60 or above</button>
+        <button data-f="low">Below 60</button>
+      </div>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="maptip" id="maptip"></div>
+    <div class="mapnote" id="mapnote">Select a country to display its indicators. Ctrl and wheel zooms; double-click restores the view.</div>
+  </section>
+
+  <p class="disclaimer">The designations employed and the presentation of materials herein do not imply the expression of any opinion concerning the legal status of any region, country, territory, city or area or of its authorities, or concerning the delimitation of frontiers or boundaries.</p>
+  </div>
+
+  <p class="claim" id="claim"></p>
+
+  <section id="country" class="charts" role="tabpanel" aria-labelledby="tab-country" tabindex="0" hidden>
+    <div class="ctrybar">
+      <label for="ctrysel">Country</label>
+      <select id="ctrysel"></select>
+      <span class="badge" id="ctrybadge"></span>
+      <span class="sub" id="ctrymeta"></span>
+    </div>
+    <div class="chartgrid">
+      <div class="card wide"><h3>Framework score since 2010</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy, renewable energy pillar, out of 100.</p><div class="cv" id="c-ctry-trend"></div></div>
+      <div class="card"><h3>Regulatory pillars</h3><div class="kv" id="k-rules"></div></div>
+      <div class="card"><h3>Grid and customers</h3><div class="kv" id="k-grid"></div></div>
+    </div>
+  </section>
+
+  <section id="rules" class="charts" role="tabpanel" aria-labelledby="tab-rules" tabindex="0" hidden>
+    <div class="chartgrid">
+      <div class="card wide"><h3>Which pillar each region regulates best</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), median score by region, out of 100.</p><div class="cv" id="c-pillar-region"></div></div>
+      <div class="card"><h3>How the scores are distributed</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), renewable energy pillar.</p><div class="cv" id="c-score-dist"></div></div>
+      <div class="card"><h3>Score against grid losses</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023) and World Development Indicators (2025). Bubble area is population.</p><div class="cv" id="c-score-loss"></div></div>
+      <div class="card wide"><h3>Twelve strongest and twelve weakest frameworks</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), renewable energy pillar.</p><div class="cv tall" id="c-topbottom"></div></div>
+    </div>
+  </section>
+
+  <section id="grid" class="charts" role="tabpanel" aria-labelledby="tab-grid" tabindex="0" hidden>
+    <div class="chartgrid">
+      <div class="card"><h3>Highest losses in the network</h3><p class="note">Source: World Bank, World Development Indicators (2025), electric power transmission and distribution losses as a share of output.</p><div class="cv tall" id="c-loss-rank"></div></div>
+      <div class="card"><h3>Losses by region</h3><p class="note">Source: World Bank, World Development Indicators (2025), median by region with the world median marked.</p><div class="cv tall" id="c-loss-region"></div></div>
+      <div class="card"><h3>Losses against consumption</h3><p class="note">Source: World Bank, World Development Indicators (2025). The horizontal axis is logarithmic.</p><div class="cv" id="c-loss-use"></div></div>
+      <div class="card"><h3>Access band by strength of framework</h3><p class="note">Source: World Bank, World Development Indicators (2024) and Regulatory Indicators for Sustainable Energy (2023).</p><div class="cv" id="c-access-bands"></div></div>
+    </div>
+  </section>
+
+  <section id="models" class="charts" role="tabpanel" aria-labelledby="tab-models" tabindex="0" hidden>
+    <div class="chartgrid">
+      <div class="card wide">
+        <h3>Four ways to connect without firm access</h3>
+        <p class="note">Source: Monterde, Alvarez and Valarezo (2025), Non-Firm Grid Connections: A Review of Access Types, Mechanisms and Regulatory Frameworks, Current Sustainable and Renewable Energy Reports.</p>
+        <table class="regtable" id="mtbl">
+          <thead><tr><th class="l">Model</th><th class="l">What it does</th><th class="l">Written into rules in</th></tr></thead>
+          <tbody id="mtbody"></tbody>
+        </table>
+      </div>
+      <div class="card wide">
+        <h3>What the four models change</h3>
+        <div class="kv">
+          <div class="kvrow"><span class="k">Connection cost</span><span class="v">up to 80% lower</span><span class="s">reported range</span></div>
+          <div class="kvrow"><span class="k">Lead time</span><span class="v">roughly half</span><span class="s">reported range</span></div>
+          <div class="kvrow"><span class="k">Unresolved</span><span class="v">curtailment predictability</span><span class="s">compensation and market platform alignment</span></div>
+        </div>
+        <p class="note">Source: Monterde, Alvarez and Valarezo (2025), summary of review findings.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="tblwrap" id="tblwrap" role="tabpanel" aria-labelledby="tab-table" tabindex="0">
+    <table id="tbl">
+      <thead id="thead"></thead><tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <p class="scrollhint">Swipe the table sideways for the remaining columns.</p>
+
+  <footer class="foot" id="foot">
+    <p>Regulatory scores: World Bank, Regulatory Indicators for Sustainable Energy, 2023. Grid and customer series: World Bank, World Development Indicators, latest year per country. Connection models: Monterde, Alvarez and Valarezo, 2025.</p>
+  </footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="vendor/echarts.min.js"></script>
+<script src="data.js"></script>
+<script>
+const DATA = window.GRIDRULES || {meta:{}, countries:[], series:{}};
+const ROWS = DATA.countries || [];
+const META = DATA.meta || {};
+const SER = DATA.series || {};
+const PILLARS = DATA.pillars || {};
+const byIso = Object.fromEntries(ROWS.map(r => [r.iso, r]));
+const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $ = s => document.querySelector(s);
+
+const fmtInt = n => n == null ? "-" : new Intl.NumberFormat("en-GB", {maximumFractionDigits: 0}).format(n);
+const fmt1 = n => n == null ? "-" : (Math.round(n * 10) / 10).toString();
+const fmtMil = n => { if (n == null) return "-"; const a = Math.abs(n);
+  if (a >= 1e9) return (n / 1e9).toFixed(1).replace(/\.0$/, "") + " billion";
+  if (a >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, "") + " million";
+  return fmtInt(n); };
+const median = a => { const v = a.filter(x => x != null && isFinite(x)); if (!v.length) return null;
+  const s = [...v].sort((x, y) => x - y), m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+
+const ACCENT = () => cssVar("--accent");
+const INK = () => cssVar("--ink");
+const MUTED = () => cssVar("--muted");
+const LINE = () => cssVar("--line");
+const FONT = () => getComputedStyle(document.body).fontFamily.split(",")[0].replace(/["']/g, "").trim();
+
+/* ------------------------------------------------------------- score bands */
+const BANDS = [
+  {min: 80, label: "80 to 100", tone: 5},
+  {min: 60, label: "60 to 79", tone: 4},
+  {min: 40, label: "40 to 59", tone: 3},
+  {min: 20, label: "20 to 39", tone: 2},
+  {min: 0,  label: "Below 20", tone: 1},
+];
+const bandOf = v => v == null ? null : BANDS.find(b => v >= b.min);
+const rampHue = tone => {
+  const light = document.documentElement.dataset.theme === "light";
+  const stops = light
+    ? ["#dbe6f5", "#a9c6ec", "#6f9fdd", "#3f78c4", "#23529c"]
+    : ["#1d2b41", "#26456e", "#2f6398", "#3f8cc9", "#7fc0f2"];
+  return stops[tone - 1];
+};
+
+/* ------------------------------------------------------------------ KPIs */
+function buildKpis() {
+  const withRise = ROWS.filter(r => r.rise_re_all != null);
+  const high = withRise.filter(r => r.rise_re_all >= 80).length;
+  const losses = ROWS.filter(r => r.losses_pct != null);
+  const medLoss = median(losses.map(r => r.losses_pct));
+  const weak = withRise.filter(r => r.rise_re_all < 40);
+  const weakPop = weak.reduce((s, r) => s + (r.pop || 0), 0);
+  const cards = [
+    ["Countries", fmtInt(ROWS.length), `${withRise.length} scored on the renewable energy framework`],
+    ["Median framework score", fmt1(median(withRise.map(r => r.rise_re_all))), "out of 100, " + META.rise_year],
+    ["Scoring 80 or above", fmtInt(high), `of ${withRise.length} scored countries`],
+    ["Median grid losses", fmt1(medLoss) + "%", `transmission and distribution, ${META.losses_year}`],
+    ["People in weak frameworks", fmtMil(weakPop), `in the ${weak.length} countries scoring below 40`],
+  ];
+  $("#kpis").innerHTML = cards.map(([l, n, s]) =>
+    `<div class="kpi"><div class="l">${l}</div><div class="n">${n}</div><div class="sub2">${s}</div></div>`).join("");
+}
+
+/* ------------------------------------------------------------------- map */
+let FILTER = "all";
+const MAPID = "c-map";
+const MW = 1000, MH = 500, LAT_TOP = 84, LAT_BOT = -58;
+const px = lon => (lon + 180) / 360 * MW;
+const py = lat => (LAT_TOP - Math.max(LAT_BOT, Math.min(LAT_TOP, lat))) / (LAT_TOP - LAT_BOT) * MH;
+
+function ringPath(ring) {
+  return ring.map((c, i) => (i ? "L" : "M") + px(c[0]).toFixed(1) + " " + py(c[1]).toFixed(1)).join(" ") + "Z";
+}
+function geoPath(geom) {
+  if (!geom) return "";
+  if (geom.type === "Polygon") return geom.coordinates.map(ringPath).join(" ");
+  if (geom.type === "MultiPolygon") return geom.coordinates.map(p => p.map(ringPath).join(" ")).join(" ");
+  return "";
+}
+
+function drawMap() {
+  const host = document.getElementById(MAPID);
+  if (!host) return;
+  const parts = [];
+  for (const f of window.__GEO__.features) {
+    const iso = (f.properties.iso || "").toUpperCase();
+    const v = byIso[iso];
+    const score = v ? v.rise_re_all : null;
+    const band = bandOf(score);
+    const fill = band ? rampHue(band.tone) : "url(#landFill)";
+    const dim = FILTER === "all" ? false
+      : FILTER === "scored" ? score == null
+      : FILTER === "high" ? !(score != null && score >= 60)
+      : !(score == null || score >= 60);
+    parts.push(`<path class="cty${dim ? " dim" : ""}${band ? " lit" : ""}" data-iso="${iso}"
+      data-v="${score == null ? "" : score.toFixed(1)}" d="${geoPath(f.geometry)}"
+      fill="${fill}" stroke="${document.documentElement.dataset.theme === "light" ? "#ffffff" : "#0a1220"}"
+      stroke-width=".55" stroke-linejoin="round"></path>`);
+  }
+  const dots = ROWS.filter(v => v.dot && v.rise_re_all != null)
+    .map(v => `<circle class="dot" data-iso="${v.iso}" cx="${px(v.dot[0]).toFixed(1)}" cy="${py(v.dot[1]).toFixed(1)}"
+      r="2.6" fill="${ACCENT()}" stroke="#0a1220" stroke-width=".8"></circle>`).join("");
+  const grat = [];
+  for (let lon = -180; lon <= 180; lon += 30) grat.push(`<line x1="${px(lon).toFixed(1)}" y1="0" x2="${px(lon).toFixed(1)}" y2="${MH}"/>`);
+  for (let lat = -60; lat <= 80; lat += 30) grat.push(`<line x1="0" y1="${py(lat).toFixed(1)}" x2="${MW}" y2="${py(lat).toFixed(1)}"/>`);
+  const light = document.documentElement.dataset.theme === "light";
+  host.innerHTML = `<svg viewBox="0 0 ${MW} ${MH}" preserveAspectRatio="xMidYMid meet" role="img"
+      aria-label="World map of the renewable energy framework score">
+    <defs>
+      <radialGradient id="seaGlow" cx="52%" cy="44%" r="64%">
+        <stop offset="0%" stop-color="${light ? "#eaf1f9" : "#17273e"}"/><stop offset="52%" stop-color="${light ? "#dfe9f4" : "#0f1c2e"}"/><stop offset="100%" stop-color="${light ? "#d3dfec" : "#0a1220"}"/>
+      </radialGradient>
+      <linearGradient id="landFill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${light ? "#e7ebf1" : "#2a3d59"}"/><stop offset="100%" stop-color="${light ? "#dbe0e8" : "#1d2b41"}"/>
+      </linearGradient>
+      <radialGradient id="vig" cx="50%" cy="48%" r="58%">
+        <stop offset="62%" stop-color="rgba(0,0,0,0)"/><stop offset="100%" stop-color="${light ? "rgba(20,40,70,.12)" : "rgba(0,0,0,.55)"}"/>
+      </radialGradient>
+    </defs>
+    <rect width="${MW}" height="${MH}" fill="url(#seaGlow)"/>
+    <g stroke="${light ? "#9fb3cc" : "#4a6591"}" stroke-opacity=".16" stroke-width=".6">${grat.join("")}</g>
+    <g>${parts.join("")}${dots}</g>
+    <rect width="${MW}" height="${MH}" fill="url(#vig)" pointer-events="none"/>
+  </svg>`;
+  host.querySelectorAll(".cty,.dot").forEach(el => {
+    el.addEventListener("mousemove", ev => showTip(ev, el.dataset.iso));
+    el.addEventListener("mouseleave", hideTip);
+  });
+  wireMapZoom(host.querySelector("svg"));
+  updateLegend();
+}
+
+function updateLegend() {
+  const el = document.getElementById("legend");
+  if (!el) return;
+  el.innerHTML = `<span class="lg-t">Framework score</span>` +
+    BANDS.map(b => `<span class="lg"><i style="background:${rampHue(b.tone)}"></i>${b.label}</span>`).join("") +
+    `<span class="lg"><i style="background:${document.documentElement.dataset.theme === "light" ? "#e2e7ee" : "#243349"}"></i>No score</span>`;
+}
+
+function showTip(ev, iso) {
+  const tip = document.getElementById("maptip");
+  const v = byIso[iso];
+  if (!tip) return;
+  if (!v) { tip.style.display = "none"; return; }
+  tip.innerHTML = `<b>${v.name}</b><br>Framework ${fmt1(v.rise_re_all)}<br>Losses ${fmt1(v.losses_pct)}%<br>Access ${fmt1(v.access_pct)}%`;
+  tip.style.display = "block";
+  const host = document.getElementById(MAPID).getBoundingClientRect();
+  tip.style.left = Math.min(ev.clientX - host.left + 14, host.width - 170) + "px";
+  tip.style.top = Math.max(8, ev.clientY - host.top - 10) + "px";
+}
+const hideTip = () => { const t = document.getElementById("maptip"); if (t) t.style.display = "none"; };
+const toast = m => { const t = document.getElementById("toast"); if (!t) return; t.textContent = m; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 1600); };
+
+/* pan and zoom for the choropleth */
+function wireMapZoom(svg) {
+  if (!svg) return;
+  const VB = {x: 0, y: 0, w: MW, h: MH};
+  const MIN = MW / 9;
+  let drag = null;
+  const apply = () => svg.setAttribute("viewBox", `${VB.x} ${VB.y} ${VB.w} ${VB.h}`);
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const toLocal = ev => {
+    const r = svg.getBoundingClientRect();
+    return {x: VB.x + (ev.clientX - r.left) / r.width * VB.w,
+            y: VB.y + (ev.clientY - r.top) / r.height * VB.h};
+  };
+  const zoomAt = (cx, cy, k) => {
+    const nw = clamp(VB.w * k, MIN, MW);
+    const nh = nw * (MH / MW);
+    VB.x = clamp(cx - (cx - VB.x) * (nw / VB.w), 0, MW - nw);
+    VB.y = clamp(cy - (cy - VB.y) * (nh / VB.h), 0, MH - nh);
+    VB.w = nw; VB.h = nh; apply();
+  };
+  svg.addEventListener("wheel", ev => {
+    if (!ev.ctrlKey && !ev.metaKey) return;
+    ev.preventDefault();
+    const p = toLocal(ev);
+    zoomAt(p.x, p.y, Math.exp(ev.deltaY * 0.0011));
+  }, {passive: false});
+  svg.addEventListener("pointerdown", ev => {
+    if (ev.button !== 0) return;
+    drag = {cx: ev.clientX, cy: ev.clientY, x: VB.x, y: VB.y};
+    svg.classList.add("drag"); svg.setPointerCapture(ev.pointerId);
+  });
+  svg.addEventListener("pointermove", ev => {
+    if (!drag) return;
+    const r = svg.getBoundingClientRect();
+    VB.x = clamp(drag.x - (ev.clientX - drag.cx) / r.width * VB.w, 0, MW - VB.w);
+    VB.y = clamp(drag.y - (ev.clientY - drag.cy) / r.height * VB.h, 0, MH - VB.h);
+    apply();
+  });
+  const end = () => { drag = null; svg.classList.remove("drag"); };
+  svg.addEventListener("pointerup", end); svg.addEventListener("pointercancel", end);
+  svg.addEventListener("dblclick", () => { VB.x = 0; VB.y = 0; VB.w = MW; VB.h = MH; apply(); });
+}
+
+/* ----------------------------------------------------------------- charts */
+function baseOpt(extra) {
+  const o = {
+    animationDuration: 420,
+    textStyle: {fontFamily: FONT(), color: INK()},
+    grid: {left: 56, right: 20, top: 30, bottom: 44, containLabel: true},
+    tooltip: {backgroundColor: document.documentElement.dataset.theme === "light" ? "#ffffff" : "#101a2b",
+              borderColor: LINE(), textStyle: {color: INK(), fontFamily: FONT(), fontSize: 12}},
+    xAxis: {axisLine: {lineStyle: {color: LINE()}}, axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 11},
+            splitLine: {show: false}},
+    yAxis: {axisLine: {show: false}, axisTick: {show: false}, axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 11},
+            splitLine: {lineStyle: {color: LINE(), opacity: .55}}},
+  };
+  return Object.assign(o, extra || {});
+}
+const CH = {};
+function chart(id, opt) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  let inst = echarts.getInstanceByDom(el);
+  if (!inst) inst = echarts.init(el, null, {renderer: "canvas"});
+  inst.setOption(opt, true);
+  CH[id] = inst;
+}
+
+const REGIONS = [...new Set(ROWS.map(r => (r.region || "").trim()).filter(Boolean))].sort();
+
+/* --------------------------------------------------- regulation tab panels */
+function drawPillarByRegion() {
+  const cats = REGIONS;
+  const pick = {re_all: "Renewable energy", ee_all: "Energy efficiency", ea_all: "Energy access", cc_all: "Clean cooking"};
+  const series = Object.entries(pick).map(([k, name], i) => ({
+    name, type: "bar", barMaxWidth: 12,
+    itemStyle: {color: ["#4a8cff", "#7fb2ff", "#2f6bd0", "#9dc7ff"][i], borderRadius: [3, 3, 0, 0]},
+    data: cats.map(rg => {
+      const m = median(ROWS.filter(r => (r.region || "").trim() === rg).map(r => r["rise_" + k]));
+      return m == null ? null : Math.round(m * 10) / 10;
+    }),
+  }));
+  chart("c-pillar-region", baseOpt({
+    legend: {top: 0, textStyle: {color: MUTED(), fontFamily: FONT(), fontSize: 11}},
+    grid: {left: 8, right: 16, top: 40, bottom: 34, containLabel: true},
+    xAxis: {type: "category", data: cats.map(c => c.replace("Middle East, North Africa, Afghanistan & Pakistan", "MENA and Pakistan").replace("Latin America & Caribbean", "Latin America")),
+            axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 10, interval: 0, rotate: 0, overflow: "break", width: 78}},
+    yAxis: {type: "value", max: 100, splitLine: {lineStyle: {color: LINE(), opacity: .5}}},
+    series,
+  }));
+}
+
+function drawScoreDist() {
+  const bins = Array.from({length: 10}, (_, i) => i * 10);
+  const d = bins.map(b => ROWS.filter(r => r.rise_re_all != null && r.rise_re_all >= b && r.rise_re_all < b + 10).length);
+  chart("c-score-dist", baseOpt({
+    grid: {left: 8, right: 18, top: 24, bottom: 30, containLabel: true},
+    xAxis: {type: "category", data: bins.map(b => b + " to " + (b + 9)),
+            axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 10, interval: 0}},
+    yAxis: {type: "value", name: "Countries", nameTextStyle: {color: MUTED(), fontSize: 11}},
+    series: [{type: "bar", barMaxWidth: 34, data: d,
+      itemStyle: {color: p => rampHue(bandOf(p.name.length ? 100 : 0)?.tone || 3), borderRadius: [3, 3, 0, 0]}}],
+  }));
+}
+
+function drawTopBottom() {
+  const scored = ROWS.filter(r => r.rise_re_all != null).sort((a, b) => b.rise_re_all - a.rise_re_all);
+  const pick = scored.slice(0, 12).concat(scored.slice(-12)).reverse();
+  chart("c-topbottom", baseOpt({
+    grid: {left: 8, right: 40, top: 16, bottom: 22, containLabel: true},
+    xAxis: {type: "value", max: 100, splitLine: {lineStyle: {color: LINE(), opacity: .5}}},
+    yAxis: {type: "category", data: pick.map(r => r.name),
+            axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 10}},
+    series: [{type: "bar", barMaxWidth: 11, data: pick.map(r => ({
+        value: Math.round(r.rise_re_all * 10) / 10,
+        itemStyle: {color: rampHue(bandOf(r.rise_re_all).tone), borderRadius: [0, 3, 3, 0]}}))}],
+  }));
+}
+
+function drawScoreVsLoss() {
+  const pts = ROWS.filter(r => r.rise_re_all != null && r.losses_pct != null)
+    .map(r => [Math.round(r.rise_re_all * 10) / 10, Math.round(r.losses_pct * 100) / 100, r.name, r.pop || 0]);
+  chart("c-score-loss", baseOpt({
+    grid: {left: 8, right: 20, top: 24, bottom: 30, containLabel: true},
+    tooltip: {trigger: "item", formatter: p => `${p.data[2]}<br>Framework ${p.data[0]}<br>Losses ${p.data[1]}%`},
+    xAxis: {type: "value", name: "Framework score", nameLocation: "middle", nameGap: 26,
+            nameTextStyle: {color: MUTED(), fontSize: 11}, min: 0, max: 100,
+            splitLine: {lineStyle: {color: LINE(), opacity: .5}}},
+    yAxis: {type: "value", name: "Losses (%)", nameTextStyle: {color: MUTED(), fontSize: 11}},
+    series: [{type: "scatter", data: pts, symbolSize: p => Math.max(5, Math.min(26, Math.sqrt(p[3] / 1e6) * 1.5)),
+      itemStyle: {color: ACCENT(), opacity: .55, borderColor: ACCENT(), borderWidth: .6}}],
+  }));
+}
+
+/* -------------------------------------------------------- grid tab panels */
+function drawLossRank() {
+  const top = ROWS.filter(r => r.losses_pct != null).sort((a, b) => b.losses_pct - a.losses_pct).slice(0, 20).reverse();
+  chart("c-loss-rank", baseOpt({
+    grid: {left: 8, right: 46, top: 16, bottom: 22, containLabel: true},
+    xAxis: {type: "value", splitLine: {lineStyle: {color: LINE(), opacity: .5}},
+            axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 10, formatter: "{value}%"}},
+    yAxis: {type: "category", data: top.map(r => r.name),
+            axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 10}},
+    series: [{type: "bar", barMaxWidth: 11, data: top.map(r => ({
+        value: Math.round(r.losses_pct * 100) / 100,
+        itemStyle: {color: r.losses_pct > 15 ? "#d9534f" : ACCENT(), borderRadius: [0, 3, 3, 0]}}))}],
+  }));
+}
+
+function drawLossRegion() {
+  const cats = REGIONS;
+  const med = cats.map(rg => median(ROWS.filter(r => (r.region || "").trim() === rg).map(r => r.losses_pct)));
+  const p25 = cats.map(rg => {
+    const v = ROWS.filter(r => (r.region || "").trim() === rg).map(r => r.losses_pct).filter(x => x != null).sort((a, b) => a - b);
+    return v.length ? v[Math.floor(v.length * .25)] : null;
+  });
+  const p75 = cats.map(rg => {
+    const v = ROWS.filter(r => (r.region || "").trim() === rg).map(r => r.losses_pct).filter(x => x != null).sort((a, b) => a - b);
+    return v.length ? v[Math.floor(v.length * .75)] : null;
+  });
+  chart("c-loss-region", baseOpt({
+    grid: {left: 8, right: 18, top: 24, bottom: 40, containLabel: true},
+    tooltip: {trigger: "axis", formatter: p => `${p[0].name}<br>Median ${fmt1(p[0].value)}%`},
+    xAxis: {type: "category", data: cats.map(c => c.replace("Middle East, North Africa, Afghanistan & Pakistan", "MENA and Pakistan").replace("Latin America & Caribbean", "Latin America")),
+            axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 10, interval: 0, overflow: "break", width: 78}},
+    yAxis: {type: "value", name: "Losses (%)", nameTextStyle: {color: MUTED(), fontSize: 11},
+            splitLine: {lineStyle: {color: LINE(), opacity: .5}}},
+    series: [{type: "bar", barMaxWidth: 26, data: med.map(v => v == null ? null : Math.round(v * 100) / 100),
+      itemStyle: {color: ACCENT(), borderRadius: [3, 3, 0, 0]},
+      markLine: {silent: true, symbol: "none", lineStyle: {color: MUTED(), type: "dashed", width: 1},
+        data: [{yAxis: median(ROWS.map(r => r.losses_pct)), label: {formatter: "median", color: MUTED(), fontSize: 10}}]}}],
+  }));
+}
+
+function drawLossVsUse() {
+  const pts = ROWS.filter(r => r.losses_pct != null && r.kwh_pc != null && r.kwh_pc > 0)
+    .map(r => [Math.round(r.kwh_pc), Math.round(r.losses_pct * 100) / 100, r.name]);
+  chart("c-loss-use", baseOpt({
+    grid: {left: 8, right: 20, top: 24, bottom: 30, containLabel: true},
+    tooltip: {trigger: "item", formatter: p => `${p.data[2]}<br>${fmtInt(p.data[0])} kWh per person<br>Losses ${p.data[1]}%`},
+    xAxis: {type: "log", name: "Consumption (kWh per person)", nameLocation: "middle", nameGap: 26,
+            nameTextStyle: {color: MUTED(), fontSize: 11},
+            axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 10},
+            splitLine: {lineStyle: {color: LINE(), opacity: .4}}},
+    yAxis: {type: "value", name: "Losses (%)", nameTextStyle: {color: MUTED(), fontSize: 11}},
+    series: [{type: "scatter", data: pts, symbolSize: 7,
+      itemStyle: {color: ACCENT(), opacity: .5, borderColor: ACCENT(), borderWidth: .5}}],
+  }));
+}
+
+function drawAccessBands() {
+  const bands = [[0, 25], [25, 50], [50, 75], [75, 95], [95, 101]];
+  const cat = bands.map(b => b[0] + " to " + (b[1] - 1) + "%");
+  const high = bands.map(b => ROWS.filter(r => r.access_pct != null && r.rise_re_all != null && r.access_pct >= b[0] && r.access_pct < b[1] && r.rise_re_all >= 60).length);
+  const low = bands.map(b => ROWS.filter(r => r.access_pct != null && r.rise_re_all != null && r.access_pct >= b[0] && r.access_pct < b[1] && r.rise_re_all < 60).length);
+  chart("c-access-bands", baseOpt({
+    legend: {top: 0, textStyle: {color: MUTED(), fontFamily: FONT(), fontSize: 11}},
+    grid: {left: 8, right: 18, top: 40, bottom: 30, containLabel: true},
+    xAxis: {type: "category", data: cat, axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 10, interval: 0}},
+    yAxis: {type: "value", name: "Countries", nameTextStyle: {color: MUTED(), fontSize: 11}},
+    series: [
+      {name: "Framework 60 or above", type: "bar", stack: "a", barMaxWidth: 40, data: high, itemStyle: {color: ACCENT()}},
+      {name: "Framework below 60", type: "bar", stack: "a", barMaxWidth: 40, data: low, itemStyle: {color: document.documentElement.dataset.theme === "light" ? "#c3d3ea" : "#2b4266"}},
+    ],
+  }));
+}
+
+/* ------------------------------------------------------------- country tab */
+function initCountryPicker() {
+  const sel = document.getElementById("ctrysel");
+  sel.innerHTML = ROWS.filter(r => r.rise_re_all != null).sort((a, b) => a.name.localeCompare(b.name))
+    .map(r => `<option value="${r.iso}">${r.name}</option>`).join("");
+  sel.addEventListener("change", () => drawCountry(sel.value));
+  drawCountry(sel.value);
+}
+function kv(host, rows) {
+  document.getElementById(host).innerHTML = rows.map(([k, v, s]) =>
+    `<div class="kvrow"><span class="k">${k}</span><span class="v">${v}</span>${s ? `<span class="s">${s}</span>` : ""}</div>`).join("");
+}
+function drawCountry(iso) {
+  const v = byIso[iso];
+  if (!v) return;
+  document.getElementById("ctrymeta").textContent = [v.region, v.income].filter(Boolean).join(" · ");
+  const band = bandOf(v.rise_re_all);
+  document.getElementById("ctrybadge").textContent = band ? band.label : "No score";
+  document.getElementById("ctrybadge").style.background = band ? rampHue(band.tone) : "transparent";
+  kv("k-rules", [
+    ["Renewable energy", fmt1(v.rise_re_all)],
+    ["Energy efficiency", fmt1(v.rise_ee_all)],
+    ["Energy access", fmt1(v.rise_ea_all)],
+    ["Clean cooking", fmt1(v.rise_cc_all)],
+  ]);
+  kv("k-grid", [
+    ["Losses", fmt1(v.losses_pct) + (v.losses_pct == null ? "" : "%")],
+    ["Access", fmt1(v.access_pct) + (v.access_pct == null ? "" : "%")],
+    ["Consumption", v.kwh_pc == null ? "-" : fmtInt(v.kwh_pc) + " kWh"],
+    ["Population", fmtMil(v.pop)],
+  ]);
+  const hist = (SER["WB_RISE_RE_ALL"] || {})[iso] || {};
+  const yrs = Object.keys(hist).map(Number).sort((a, b) => a - b);
+  chart("c-ctry-trend", baseOpt({
+    grid: {left: 8, right: 18, top: 24, bottom: 28, containLabel: true},
+    xAxis: {type: "category", data: yrs.map(String),
+            axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 10}},
+    yAxis: {type: "value", min: 0, max: 100, splitLine: {lineStyle: {color: LINE(), opacity: .5}}},
+    series: [{type: "line", smooth: true, data: yrs.map(y => hist[y]),
+      lineStyle: {color: ACCENT(), width: 2.4}, itemStyle: {color: ACCENT()},
+      areaStyle: {color: {type: "linear", x: 0, y: 0, x2: 0, y2: 1,
+        colorStops: [{offset: 0, color: ACCENT() + "55"}, {offset: 1, color: ACCENT() + "00"}]}}}],
+  }));
+}
+
+/* -------------------------------------------------------------- table tab */
+let SORT = {k: "rise_re_all", dir: -1};
+let CURRENT = "table";
+const COLS = [
+  ["name", "Country", "l"], ["region", "Region", "l"], ["income", "Income group", "l"],
+  ["rise_re_all", "Renewable framework", "n"], ["rise_ee_all", "Energy efficiency", "n"],
+  ["rise_ea_all", "Energy access", "n"], ["rise_cc_all", "Clean cooking", "n"],
+  ["losses_pct", "Losses (%)", "n"], ["access_pct", "Access (%)", "n"],
+  ["kwh_pc", "kWh per person", "n"], ["pop", "Population", "n"],
+];
+function buildTable() {
+  document.getElementById("thead").innerHTML = "<tr>" + COLS.map(([k, label, kind]) =>
+    `<th class="${kind}" data-k="${k}">${label}${SORT.k === k ? (SORT.dir < 0 ? " ▾" : " ▴") : ""}</th>`).join("") + "</tr>";
+  const rows = [...ROWS].sort((a, b) => {
+    const x = a[SORT.k], y = b[SORT.k];
+    if (x == null && y == null) return 0;
+    if (x == null) return 1;
+    if (y == null) return -1;
+    return (typeof x === "string" ? String(x).localeCompare(String(y)) : x - y) * SORT.dir;
+  });
+  document.getElementById("tbody").innerHTML = rows.map(r => "<tr>" + COLS.map(([k, , kind]) => {
+    let val = r[k];
+    if (k === "pop") val = fmtInt(val);
+    else if (kind === "n") val = val == null ? "-" : fmt1(val);
+    return `<td class="${kind}">${val == null ? "-" : val}</td>`;
+  }).join("") + "</tr>").join("");
+  document.querySelectorAll("#thead th").forEach(th => th.addEventListener("click", () => {
+    const k = th.dataset.k;
+    SORT = {k, dir: SORT.k === k ? -SORT.dir : (th.classList.contains("n") ? -1 : 1)};
+    buildTable();
+  }));
+}
+
+/* --------------------------------------------------------- model register */
+const MODELS = [
+  ["Capacity-limited", "The connection is firm up to an agreed capacity and constrained above it.", "United Kingdom, Australia, Spain"],
+  ["Time-limited", "Full access for part of the day or year, constrained outside those hours.", "United Kingdom, European Union"],
+  ["Dynamic operating envelope", "The export or import limit moves with real-time network conditions.", "Australia, United Kingdom"],
+  ["Fully flexible", "Access is curtailed whenever the network needs it, with no firm floor.", "United Kingdom, Spain"],
+];
+function buildModels() {
+  const el = document.getElementById("mtbody");
+  if (!el) return;
+  el.innerHTML = MODELS.map(([m, d, w]) => `<tr><td class="l">${m}</td><td class="l">${d}</td><td class="l">${w}</td></tr>`).join("");
+}
+
+/* ------------------------------------------------------------------- csv */
+function downloadCSV() {
+  const head = COLS.map(c => c[1]);
+  const body = [...ROWS].sort((a, b) => (b.rise_re_all || 0) - (a.rise_re_all || 0))
+    .map(r => COLS.map(([k]) => r[k] == null ? "" : String(r[k]).replace(/"/g, '""')).map(v => `"${v}"`).join(","));
+  const csv = "\ufeff" + head.join(",") + "\n" + body.join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv;charset=utf-8"}));
+  a.download = "grid-readiness.csv";
+  a.click();
+  toast("Downloaded");
+}
+
+/* ---------------------------------------------------------------- tabs */
+const TAB_CLAIM = {
+  table: "Every country with a regulatory score or grid loss figure, sortable by any column.",
+  country: "One country against the rest, with its framework score traced back to 2010.",
+  rules: "Four regulatory pillars scored out of 100, and how the regions compare.",
+  grid: "Losses are the clearest measure of how a network performs before new capacity arrives.",
+  models: "Four ways to connect a generator without firm access, and where each is written into rules.",
+};
+const PANELS = ["table", "country", "rules", "grid", "models"];
+function showTab(id) {
+  PANELS.forEach(p => {
+    const sec = document.getElementById(p);
+    const btn = document.getElementById("tab-" + p);
+    const on = p === id;
+    if (sec) sec.hidden = !on;
+    if (btn) { btn.classList.toggle("on", on); btn.setAttribute("aria-selected", on ? "true" : "false"); }
+    if (p === "table") { const w = document.getElementById("tblwrap"); if (w) w.hidden = !on; }
+  });
+  const sel = document.getElementById("tabsel");
+  if (sel) sel.value = id;
+  const claim = document.getElementById("claim");
+  if (claim) claim.textContent = TAB_CLAIM[id] || "";
+  CURRENT = id;
+  requestAnimationFrame(() => { paintPanel(id); resizeAll(); });
+}
+function resizeAll() { Object.values(CH).forEach(i => { try { i.resize(); } catch (e) {} }); }
+
+/* --------------------------------------------------------------- shell */
+function syncThemeButton() {
+  const dark = document.documentElement.dataset.theme === "dark";
+  const i = document.getElementById("theme-i"), t = document.getElementById("theme-t");
+  if (i) i.innerHTML = `<svg class="ic"><use href="#i-${dark ? "sun" : "moon"}"></use></svg>`;
+  if (t) t.textContent = dark ? "Light" : "Dark";
+}
+function applyTheme(mode) {
+  document.documentElement.dataset.theme = mode;
+  localStorage.setItem("gr-theme", mode);
+  syncThemeButton();
+  drawMap();
+  paintAll();
+}
+
+const PANEL_DRAW = {
+  country: () => { const s = document.getElementById("ctrysel"); if (s && s.value) drawCountry(s.value); },
+  rules:   () => { drawPillarByRegion(); drawScoreDist(); drawScoreVsLoss(); drawTopBottom(); },
+  grid:    () => { drawLossRank(); drawLossRegion(); drawLossVsUse(); drawAccessBands(); },
+  models:  () => {},
+  table:   () => {},
+};
+function paintPanel(id) { const f = PANEL_DRAW[id]; if (f) f(); }
+function paintAll() { buildKpis(); buildTable(); paintPanel(CURRENT); }
+
+function boot() {
+  document.documentElement.dataset.theme = localStorage.getItem("gr-theme") || "light";
+  syncThemeButton();
+  document.getElementById("theme").addEventListener("click", () =>
+    applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+  document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => showTab(b.id.replace("tab-", ""))));
+  const sel = document.getElementById("tabsel");
+  if (sel) sel.addEventListener("change", () => showTab(sel.value));
+  document.getElementById("dl").addEventListener("click", downloadCSV);
+  document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".seg button").forEach(x => x.classList.remove("on"));
+    b.classList.add("on"); FILTER = b.dataset.f; drawMap();
+  }));
+  buildKpis();
+  drawMap();
+  initCountryPicker();
+  buildModels();
+  buildTable();
+  showTab("table");
+  window.addEventListener("resize", resizeAll);
+  document.fonts.ready.then(() => { paintPanel(CURRENT); resizeAll(); });
+}
+
+document.addEventListener("DOMContentLoaded", boot);
+
+</script>
+</body>
+</html>
