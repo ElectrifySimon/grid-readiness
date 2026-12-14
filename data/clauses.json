@@ -394,5 +394,29 @@
   "date": "Grid Code 2020, cost methodology 2015",
   "source": "Elektromreza Srbije, connection to the transmission grid",
   "url": "https://ems.rs/en/connection-to-the-transmission-grid/"
+ },
+ {
+  "iso": "BGD",
+  "country": "Bangladesh",
+  "instrument": "Net Metering Guideline 2025, Sustainable and Renewable Energy Development Authority",
+  "kind": "Guideline issued by SREDA under the Power Division, Ministry of Power, Energy and Mineral Resources",
+  "changes": "Any single phase or three phase consumer may apply, but the AC output of the converter must not exceed the consumer's sanctioned load. For medium to extra high voltage consumers the system must stay within 80 per cent of the rated capacity of the transformer, or of the parallel transformers together. Anything above the contracted load needs a separate application, an opinion from the Grid Stability Committee and a decision by the Power Division. Settlement runs on a three month period, with credit units carried forward.",
+  "model": "Net metering capped at sanctioned load",
+  "status": "In force",
+  "date": "2025",
+  "source": "SREDA, Net Metering Guideline 2025",
+  "url": "https://nshd.sreda.gov.bd/uploads/p/1767673466.pdf"
+ },
+ {
+  "iso": "HRV",
+  "country": "Croatia",
+  "instrument": "Energy Act articles 32 onwards, with the Regulation on issuing the electricity assent and the Rules on connection to the transmission and distribution grids",
+  "kind": "Act and implementing regulation",
+  "changes": "Two routes with HEP ODS: simple connection and complex connection. The complex route starts with a request for a study of the optimal technical solution of the connection, then a grid connection agreement and the electricity assent, which fixes the individual technical conditions, then an agreement on grid use and a formal request to begin use. Renewable producers have priority access under the RES Act where system security is not affected.",
+  "model": "Study, assent, then grid use agreement",
+  "status": "In force",
+  "date": "Energy Act, connection rules in force",
+  "source": "Clean energy for EU islands, Croatia grid connection permit process",
+  "url": "https://clean-energy-islands.ec.europa.eu/countries/croatia/legal/res-permits-and-authorisation-processes/grid-connection-permit-process"
  }
 ]
