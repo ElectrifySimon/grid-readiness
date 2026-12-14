@@ -322,5 +322,41 @@
   "date": "11 December 2023",
   "source": "Journal Officiel de la Republique Tunisienne No. 143",
   "url": "https://www.energiemines.gov.tn/fileadmin/docs-u1/Arr%C3%AAt%C3%A92023_4414.pdf"
+ },
+ {
+  "iso": "SAU",
+  "country": "Saudi Arabia",
+  "instrument": "SERA framework for renewable generation for self-consumption, as updated in 2026",
+  "kind": "Regulator framework",
+  "changes": "Raises the capacity covered from 2 MW to 50 MW and splits grid connected systems into four bands: 1 to 11 kW, above 11 to 50 kW, above 50 kW to 2 MW, and above 2 MW to 50 MW. The top band needs a study permit and a generation licence from SERA, with a connection fee of SAR 16,500 for 2 to 4 MW and SAR 35,000 above 4 MW. Generation and consumption must happen at the same facility, and battery storage is permitted. The update also merges the two earlier self-consumption frameworks.",
+  "model": "Self-consumption with licence bands",
+  "status": "In force",
+  "date": "November 2026",
+  "source": "pv magazine, Saudi Arabia expands self-consumption rules to 50 MW, 23 November 2026",
+  "url": "https://pv-magazine.com/2026/11/23/saudi-arabia-expands-self-consumption-rules-to-50-mw"
+ },
+ {
+  "iso": "GHA",
+  "country": "Ghana",
+  "instrument": "Energy Commission Net Metering Code 2023 for connecting renewable generation to the distribution network",
+  "kind": "Regulator code under the Renewable Energy Act 2011 (Act 832), as amended by Act 1045 of 2020",
+  "changes": "Section 30A of the 2020 amendment settles the purpose: net metering is a billing mechanism, not an income generating one. The code applies to applicants connecting to the low voltage secondary distribution network below 1 kV, and leaves the maximum capacity a customer generator may install to the Energy Commission, decided in consultation with PURC and the distribution utilities. It sits on top of the National Electricity Distribution Code and its renewable sub-code.",
+  "model": "Net metering, capped and non revenue",
+  "status": "In force",
+  "date": "2023",
+  "source": "Energy Commission of Ghana, Net Metering Code",
+  "url": "https://www.energycom.gov.gh/index.php/regulation/renewable-energy-if?download=216%3Aenergy-commission-net-metering-"
+ },
+ {
+  "iso": "KAZ",
+  "country": "Kazakhstan",
+  "instrument": "Order of the Minister of Energy No. 327 of 23 September 2020 approving the Rules for technological connection to power grids of power transmitting organisations",
+  "kind": "Ministerial order",
+  "changes": "Sets the procedure for technological connection to the grids of power transmitting organisations, from application through technical conditions to connection. The preamble was reworded by Order No. 483 of 23 December 2024, which entered into force ten calendar days after first official publication.",
+  "model": "Regulated technological connection",
+  "status": "In force, amended 2024",
+  "date": "23 September 2020",
+  "source": "Adilet, legal information system, unofficial English translation",
+  "url": "https://old.adilet.zan.kz/eng/docs/V2000021269"
  }
 ]
