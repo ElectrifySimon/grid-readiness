@@ -1,9 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
-import {
-  Card, Badge, Button, Dialog, DialogContent,
-  Table, TableHeader, TableBody
-} from "@etherealui/react";
+import { Dialog, DialogContent } from "@etherealui/react";
 import "./index.css";
 
 const FLAGS = () => (window.GRIDRULES && window.GRIDRULES.flags) || {};
@@ -153,21 +150,21 @@ function Register() {
 
   const th = (label, k, cls = "") => (
     <th
-      className={`cursor-pointer select-none whitespace-normal px-3 py-2 text-left align-bottom text-[10.5px] font-semibold uppercase tracking-[0.05em] ${MUTED} ${cls}`}
+      scope="col"
+      className={`h-8 cursor-pointer select-none whitespace-nowrap px-3 text-left align-middle text-[10.5px] font-semibold uppercase tracking-[0.07em] ${MUTED} ${cls}`}
       onClick={() => setSort(s => ({ k, dir: s.k === k ? -s.dir : 1 }))}
     >
       {label}{sort.k === k ? (sort.dir === 1 ? " \u2191" : " \u2193") : ""}
     </th>
   );
 
-  return (
-    <Card className={`border ${LINE} ${SURF} rounded-[3px] p-4 md:p-5`}>
-      <h3 className={`text-[13.5px] font-semibold ${INK}`}>National connection rules by mechanism, 2026</h3>
-      <p className={`mt-1 mb-3 text-[11.5px] ${MUTED}`}>
-        35 instruments · 35 countries
-      </p>
+  const dot = on => on
+    ? <span className="inline-block h-[9px] w-[9px] align-middle rounded-full bg-[color:var(--accent)]" />
+    : null;
 
-      <div className="mb-3 flex flex-wrap gap-1.5 pb-1">
+  return (
+    <div className="w-full">
+      <div className="mb-2 flex flex-wrap gap-1.5">
         {[{ k: "all", label: "All", short: "All", n: rows.length },
           ...MECH.map(m => ({ k: m.k, label: m.label, short: m.short, n: counts[m.k] }))].map(m => (
           <button
@@ -175,38 +172,69 @@ function Register() {
             type="button"
             onClick={() => setFilter(m.k)}
             aria-pressed={filter === m.k}
-            className={`shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-[12px] ${filter === m.k
-              ? "border-[color:var(--accent)] bg-[color:var(--accent)] text-[#0b0f14]"
-              : "border-[color:var(--line)] bg-[color:var(--surface2)] text-[color:var(--ink)]"}`}
+            className={`shrink-0 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11.5px] ${
+              filter === m.k
+                ? "border-[color:var(--accent)] bg-[color:var(--accent)] text-[#0b0f14]"
+                : "border-[color:var(--line)] bg-transparent text-[color:var(--muted)]"}`}
           >
-            <span className="md:hidden">{m.short}</span><span className="hidden md:inline">{m.label}</span>
-            <span className={`ml-1.5 text-[11px] ${filter === m.k ? "opacity-80" : "opacity-70"}`}>{m.n}</span>
+            <span className="hidden md:inline">{m.label}</span><span className="md:hidden">{m.short}</span>
+            <span className={`ml-2 tabular-nums text-[10.5px] ${filter === m.k ? "opacity-75" : "opacity-55"}`}>{m.n}</span>
           </button>
         ))}
       </div>
 
-      <div className="mt-1 hidden md:block">
-        <div className="ui-table-flat">
-        <Table className={`w-full text-[12.5px] ${INK}`}>
-          <TableHeader>
-            <tr className={`border-b ${LINE}`}>
+      <div className="hidden overflow-hidden rounded-[2px] border border-[color:var(--line)] md:block">
+        <table className="w-full table-fixed border-collapse text-[12.5px]">
+          <colgroup>
+            <col style={{ width: "22%" }} />
+            <col style={{ width: "34%" }} />
+            {MECH.map(m => <col key={m.k} style={{ width: "7.6%" }} />)}
+            <col style={{ width: "6%" }} />
+          </colgroup>
+          <thead>
+            <tr className="border-b border-[color:var(--line)] bg-[color:var(--surface2)]">
               {th("Country", "country")}
               {th("Instrument", "instrument")}
               {MECH.map(m => (
-                <th key={m.k}
-                  className={`cursor-pointer whitespace-normal px-1 py-2 text-center align-bottom text-[10.5px] font-semibold uppercase tracking-[0.05em] ${MUTED}`}
+                <th key={m.k} scope="col"
+                  className={`h-8 w-[76px] cursor-pointer select-none px-2 text-center align-middle text-[10.5px] font-semibold uppercase tracking-[0.07em] ${MUTED}`}
                   onClick={() => setSort(s => ({ k: m.k, dir: s.k === m.k ? -s.dir : 1 }))}>
-                  {m.k === "dormant" ? "In force" : m.label}
+                  {m.k === "dormant" ? "In force" : m.label.split(" ")[0]}
                 </th>
               ))}
-              {th("Year", "year", "text-center")}
+              {th("Year", "year", "text-right")}
             </tr>
-          </TableHeader>
-          <TableBody>
-            {shown.map(r => <Row key={r.iso} r={r} onOpen={setOpen} />)}
-          </TableBody>
-        </Table>
-        </div>
+          </thead>
+          <tbody>
+            {shown.map(r => {
+              const f = r.flags || {};
+              return (
+                <tr key={r.iso} tabIndex={0}
+                  onClick={() => setOpen(r)}
+                  onKeyDown={e => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), setOpen(r))}
+                  className="group cursor-pointer border-b border-[color:var(--line)] last:border-0 hover:bg-[color:var(--surface)]">
+                  <td className="h-[52px] px-3 align-middle">
+                    <span className="flex items-center gap-2.5">
+                      {flagOf(r.iso) && <img src={flagOf(r.iso)} alt="" width="19" height="13" loading="lazy"
+                        className="h-[13px] w-[19px] shrink-0 rounded-[2px] object-cover" />}
+                      <span className={`truncate font-medium ${INK}`}>{r.country}</span>
+                    </span>
+                  </td>
+                  <td className="px-3 align-middle">
+                    <span className="block truncate text-[12.5px] text-[color:var(--ink)] opacity-85 group-hover:opacity-100">
+                      {r.short || r.instrument}
+                    </span>
+                    {r.kind && <span className={`mt-0.5 block truncate text-[11.5px] ${MUTED}`}>{r.kind}</span>}
+                  </td>
+                  {MECH.map(m => (
+                    <td key={m.k} className="px-2 text-center align-middle">{dot(f[m.k])}</td>
+                  ))}
+                  <td className={`px-3 text-right align-middle tabular-nums text-[11px] ${MUTED}`}>{r.year || "\u00b7"}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       </div>
 
       <div className="md:hidden">
@@ -214,7 +242,7 @@ function Register() {
       </div>
 
       <Detail r={open} onClose={() => setOpen(null)} />
-    </Card>
+    </div>
   );
 }
 

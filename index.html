@@ -1557,7 +1557,7 @@ function showTab(id) {
   const sel = document.getElementById("tabsel");
   if (sel) sel.value = id;
   const band = document.getElementById("claim");
-  if (band && TAB_CLAIM[id]) band.textContent = TAB_CLAIM[id];
+  if (band) { band.textContent = id === "clauses" ? "" : (TAB_CLAIM[id] || ""); band.style.display = id === "clauses" ? "none" : ""; }
 
   CURRENT = id;
   requestAnimationFrame(() => { paintPanel(id); resizeAll(); });
