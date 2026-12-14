@@ -214,5 +214,53 @@
   "date": "25 March 2024",
   "source": "Urzad Regulacji Energetyki, position of the President",
   "url": "https://ure.gov.pl/pl/urzad/informacje-ogolne/aktualnosci/11817,Przylaczanie-OZE-do-sieci-i-cable-pooling-stanowisko-Prezesa-Urzedu-Regulacji-Energe.html"
+ },
+ {
+  "iso": "PAK",
+  "country": "Pakistan",
+  "instrument": "NEPRA Open Access (Interconnection and Wheeling of Electric Power) Regulations, 2022",
+  "kind": "Regulator regulations under section 47 of the Regulation of Generation, Transmission and Distribution of Electric Power Act 1997",
+  "changes": "Sets the application route for open access to a distribution or transmission network licensee, defining the applicant, the network codes and the eligible customers. The regulations come into force only when the moratorium on sections 23A and 23B of the Act is lifted or expires, so the access right exists on paper but not yet in practice.",
+  "model": "Open access, dormant behind a statutory moratorium",
+  "status": "Made, commencement deferred",
+  "date": "2022",
+  "source": "NEPRA, S.R.O. 1994 dated 2 November 2022",
+  "url": "https://www.fesco.com.pk/documents/templatesForms/FESCO_1767607655_S.R.O%201994%20dated%2002-11-2022.pdf"
+ },
+ {
+  "iso": "ROU",
+  "country": "Romania",
+  "instrument": "ANRE Order 20 of 27 May 2025 amending the connection regulation (Order 59 of 2013)",
+  "kind": "Regulator order, Official Gazette 501 of 29 May 2025",
+  "changes": "Writes operational limitation into the technical connection approval. The approval may now cap the maximum power that can be exported in N-1 operating conditions, and may be modified to add that cap. Curtailment therefore moves from a dispatch event into the connection permit itself.",
+  "model": "Connection permit with N-1 export cap",
+  "status": "In force",
+  "date": "29 May 2025",
+  "source": "Portal Legislativ, Ordinul ANRE nr. 20/2025",
+  "url": "https://legislatie.just.ro/Public/DetaliiDocumentAfis/298436"
+ },
+ {
+  "iso": "PHL",
+  "country": "Philippines",
+  "instrument": "Distribution Services and Open Access Rules (DSOAR), ERC Case No. 2005-10RM",
+  "kind": "Regulator rules under the Electric Power Industry Reform Act 2001",
+  "changes": "Establishes the distribution wheeling service: a supplier or eligible customer moves power across a distribution utility's network for a regulated fee. Sets non-discrimination, connection asset and service standards, and the supplier of last resort arrangements that sit alongside open access.",
+  "model": "Regulated wheeling with open access",
+  "status": "In force",
+  "date": "18 January 2006",
+  "source": "Energy Regulatory Commission, DSOAR",
+  "url": "https://web.alecoinc.com.ph/docs/references/Distribution%20Services%20and%20Open%20Access%20Rules%20(DSOAR).pdf"
+ },
+ {
+  "iso": "GRC",
+  "country": "Greece",
+  "instrument": "Connection guarantees under Law 4951/2022 (arts. 6 and 89A) and Law 4685/2020 (art. 11A)",
+  "kind": "Law establishing financial guarantees on grid connection",
+  "changes": "Access to the network is priced through guarantees. A producer certificate carries EUR 35,000 per MW. The final connection offer carries EUR 42, 21, 14 and 7 per kW by tranche, with 30 per cent lodged since 31 October 2024, 15 per cent below 1 MW. Priority in the connection queue carries EUR 100,000 per MW, halved when the connection contract is signed and returned at operation. Guarantees are forfeited if the offer lapses.",
+  "model": "Guarantee-backed connection queue",
+  "status": "In force",
+  "date": "Guarantee tranches applied from 31 October 2024",
+  "source": "Ariadne Labs guide to Greek connection guarantees",
+  "url": "https://ariadnelabs.eu/guides/letters-of-guarantee-renewables-greece.html"
  }
 ]
