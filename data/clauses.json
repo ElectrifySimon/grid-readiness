@@ -298,5 +298,29 @@
   "date": "September 2024",
   "source": "EcoMENA, Jordan's solar surge, 14 May 2025",
   "url": "https://ecomena.org/jordans-solar-surge-policy-shifts-and-tech-innovations-fuel-distributed-pv-growth"
+ },
+ {
+  "iso": "ARG",
+  "country": "Argentina",
+  "instrument": "Resolucion 21/97 of the Secretariat of Energy and Ports, amending the three transmission regulations approved by Resolution 61/92",
+  "kind": "Secretariat resolution",
+  "changes": "The Argentine framework separates three things: access to existing capacity and system expansion, connection and use of the transmission system, and the dispatch and price calculation procedures. Resolution 21/97 of 15 January 1997 amended all three and set the procedure for international transmission concessions. Export and import need prior authorisation under Article 34 of Law 24.065.",
+  "model": "Separate access, connection and dispatch regimes",
+  "status": "In force",
+  "date": "15 January 1997",
+  "source": "Argentina.gob.ar, Resolucion 21/1997",
+  "url": "https://www.argentina.gob.ar/normativa/nacional/norma-41624/actualizacion"
+ },
+ {
+  "iso": "TUN",
+  "country": "Tunisia",
+  "instrument": "Arrete du Chef du Gouvernement of 8 December 2023 approving the standard contract for transmission and purchase of surplus from renewable self-producers",
+  "kind": "Government order approving a standard contract, JORT No. 143 of 11 December 2023",
+  "changes": "Gives renewable self-producers a standard contract with STEG both to transmit their output over the network and to sell the surplus to the utility. It rests on Article 7 of Law 2015-12 of 11 May 2015 as amended by Law 2019-47, and on Governmental Decree 2016-1123 as amended by Decree 2020-105, and was issued after consulting the Competition Council.",
+  "model": "Self-production with surplus purchase",
+  "status": "In force",
+  "date": "11 December 2023",
+  "source": "Journal Officiel de la Republique Tunisienne No. 143",
+  "url": "https://www.energiemines.gov.tn/fileadmin/docs-u1/Arr%C3%AAt%C3%A92023_4414.pdf"
  }
 ]
