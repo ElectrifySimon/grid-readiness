@@ -16,7 +16,9 @@
    "fee": false,
    "cap": false,
    "dormant": false
-  }
+  },
+  "short": "Connections Reform Package (TM04+)",
+  "year": "2025"
  },
  {
   "iso": "ESP",
@@ -35,7 +37,9 @@
    "fee": false,
    "cap": true,
    "dormant": false
-  }
+  },
+  "short": "Real Decreto 1183/2020",
+  "year": "2020"
  },
  {
   "iso": "AUS",
@@ -54,7 +58,9 @@
    "fee": false,
    "cap": false,
    "dormant": false
-  }
+  },
+  "short": "AER flexible export limits",
+  "year": "2023"
  },
  {
   "iso": "BRA",
@@ -73,7 +79,9 @@
    "fee": false,
    "cap": false,
    "dormant": false
-  }
+  },
+  "short": "ANEEL REN 1.059/2023",
+  "year": "2023"
  },
  {
   "iso": "IND",
@@ -92,7 +100,9 @@
    "fee": false,
    "cap": false,
    "dormant": false
-  }
+  },
+  "short": "CERC connectivity and open access",
+  "year": "2009"
  },
  {
   "iso": "KEN",
@@ -111,7 +121,9 @@
    "fee": false,
    "cap": false,
    "dormant": false
-  }
+  },
+  "short": "Open Access Regulations 2026",
+  "year": "2026"
  },
  {
   "iso": "ZAF",
@@ -130,7 +142,9 @@
    "fee": false,
    "cap": false,
    "dormant": false
-  }
+  },
+  "short": "Grid Connection Code for RPPs v3.1",
+  "year": "2022"
  },
  {
   "iso": "CHL",
@@ -149,7 +163,9 @@
    "fee": true,
    "cap": false,
    "dormant": false
-  }
+  },
+  "short": "Decreto 5/2024",
+  "year": "2024"
  },
  {
   "iso": "UKR",
@@ -168,7 +184,9 @@
    "fee": true,
    "cap": true,
    "dormant": false
-  }
+  },
+  "short": "Law 4213-IX",
+  "year": "2025"
  },
  {
   "iso": "NGA",
@@ -187,7 +205,9 @@
    "fee": false,
    "cap": false,
    "dormant": false
-  }
+  },
+  "short": "Eligible Customer Regulations 2024",
+  "year": "2024"
  },
  {
   "iso": "VNM",
@@ -206,7 +226,9 @@
    "fee": false,
    "cap": false,
    "dormant": false
-  }
+  },
+  "short": "Decree 80/2024/ND-CP",
+  "year": "2024"
  },
  {
   "iso": "IDN",
@@ -225,7 +247,9 @@
    "fee": false,
    "cap": true,
    "dormant": false
-  }
+  },
+  "short": "Permen ESDM 2/2024",
+  "year": "2024"
  },
  {
   "iso": "TUR",
@@ -244,7 +268,9 @@
    "fee": true,
    "cap": false,
    "dormant": false
-  }
+  },
+  "short": "Connection and System Usage Regulation",
+  "year": "2014"
  },
  {
   "iso": "MAR",
@@ -263,7 +289,9 @@
    "fee": false,
    "cap": true,
    "dormant": false
-  }
+  },
+  "short": "Law 13-09 and Law 58-15",
+  "year": "2010"
  },
  {
   "iso": "EGY",
@@ -282,7 +310,9 @@
    "fee": true,
    "cap": false,
    "dormant": false
-  }
+  },
+  "short": "Electricity Law and EgyptERA circulars",
+  "year": "2023"
  },
  {
   "iso": "COL",
@@ -301,7 +331,9 @@
    "fee": false,
    "cap": true,
    "dormant": false
-  }
+  },
+  "short": "CREG Resolution 75/2021",
+  "year": "2021"
  },
  {
   "iso": "MEX",
@@ -320,7 +352,9 @@
    "fee": false,
    "cap": false,
    "dormant": false
-  }
+  },
+  "short": "CENACE interconnection criteria",
+  "year": "2016"
  },
  {
   "iso": "POL",
@@ -339,7 +373,9 @@
    "fee": false,
    "cap": false,
    "dormant": false
-  }
+  },
+  "short": "URE position on connections",
+  "year": "2024"
  },
  {
   "iso": "PAK",
@@ -358,7 +394,9 @@
    "fee": false,
    "cap": false,
    "dormant": true
-  }
+  },
+  "short": "Open Access Regulations 2022",
+  "year": "2022"
  },
  {
   "iso": "ROU",
@@ -377,7 +415,9 @@
    "fee": false,
    "cap": true,
    "dormant": false
-  }
+  },
+  "short": "ANRE Order 20/2025",
+  "year": "2025"
  },
  {
   "iso": "PHL",
@@ -396,7 +436,9 @@
    "fee": false,
    "cap": false,
    "dormant": false
-  }
+  },
+  "short": "DSOAR",
+  "year": "2006"
  },
  {
   "iso": "GRC",
@@ -415,7 +457,9 @@
    "fee": true,
    "cap": false,
    "dormant": false
-  }
+  },
+  "short": "Connection guarantees, Law 4951/2022",
+  "year": "2024"
  },
  {
   "iso": "ITA",
@@ -434,7 +478,9 @@
    "fee": true,
    "cap": false,
    "dormant": false
-  }
+  },
+  "short": "ARERA TICA",
+  "year": "2008"
  },
  {
   "iso": "PER",
@@ -453,7 +499,9 @@
    "fee": false,
    "cap": false,
    "dormant": false
-  }
+  },
+  "short": "Osinergmin 091-2003",
+  "year": "2003"
  },
  {
   "iso": "JOR",
@@ -472,7 +520,9 @@
    "fee": true,
    "cap": true,
    "dormant": false
-  }
+  },
+  "short": "RE Law 12/2024 and Bylaw 58/2024",
+  "year": "2024"
  },
  {
   "iso": "ARG",
@@ -491,7 +541,9 @@
    "fee": false,
    "cap": false,
    "dormant": false
-  }
+  },
+  "short": "Resolution 21/97",
+  "year": "1997"
  },
  {
   "iso": "TUN",
@@ -510,7 +562,9 @@
    "fee": false,
    "cap": false,
    "dormant": false
-  }
+  },
+  "short": "Standard contract 2023",
+  "year": "2023"
  },
  {
   "iso": "SAU",
@@ -529,7 +583,9 @@
    "fee": true,
    "cap": true,
    "dormant": false
-  }
+  },
+  "short": "SERA self-consumption framework",
+  "year": "2026"
  },
  {
   "iso": "GHA",
@@ -548,7 +604,9 @@
    "fee": false,
    "cap": true,
    "dormant": false
-  }
+  },
+  "short": "Net Metering Code 2023",
+  "year": "2023"
  },
  {
   "iso": "KAZ",
@@ -567,7 +625,9 @@
    "fee": false,
    "cap": false,
    "dormant": false
-  }
+  },
+  "short": "Order 327/2020",
+  "year": "2020"
  },
  {
   "iso": "ARE",
@@ -586,7 +646,9 @@
    "fee": false,
    "cap": false,
    "dormant": false
-  }
+  },
+  "short": "Federal Decree by Law 17/2022",
+  "year": "2022"
  },
  {
   "iso": "PRT",
@@ -605,7 +667,9 @@
    "fee": false,
    "cap": false,
    "dormant": false
-  }
+  },
+  "short": "Decreto-Lei 15/2022",
+  "year": "2022"
  },
  {
   "iso": "SRB",
@@ -624,7 +688,9 @@
    "fee": true,
    "cap": false,
    "dormant": false
-  }
+  },
+  "short": "EMS connection procedure",
+  "year": "2020"
  },
  {
   "iso": "BGD",
@@ -643,7 +709,9 @@
    "fee": false,
    "cap": true,
    "dormant": false
-  }
+  },
+  "short": "Net Metering Guideline 2025",
+  "year": "2025"
  },
  {
   "iso": "HRV",
@@ -662,6 +730,8 @@
    "fee": false,
    "cap": false,
    "dormant": false
-  }
+  },
+  "short": "Energy Act and connection rules",
+  "year": ""
  }
 ]

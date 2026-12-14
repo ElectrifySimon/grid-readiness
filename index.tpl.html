@@ -13,12 +13,12 @@
   } catch (e) { document.documentElement.setAttribute("data-theme", "dark"); }
 })();
 </script>
-<title>Grid Readiness - 27 regulatory instruments across 217 countries</title>
-<meta name="description" content="Twenty seven regulatory instruments, grid losses, electricity access and governance for 217 countries, from the World Bank Regulatory Indicators for Sustainable Energy and World Development Indicators.">
+<title>Grid Readiness - access rules and grid performance in 217 countries</title>
+<meta name="description" content="Access rules in 35 countries against five connection mechanisms, with regulatory scores, grid losses, electricity access and governance for 217 countries, from national gazettes and the World Bank.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234a8cff'/%3E%3Ctext x='16' y='22' font-family='system-ui,sans-serif' font-size='14' font-weight='700' fill='%23070b13' text-anchor='middle'%3EDE%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DashElectrify">
-<meta property="og:title" content="Grid Readiness: 165 countries, regulation and network">
+<meta property="og:title" content="Grid Readiness: access rules in 217 countries">
 <meta property="og:description" content="87 governments have signed the COP31 electrification pledge, covering 2.1bn people and 25.4% of the world population.">
 <meta property="og:url" content="https://electrifysimon.github.io/dashelectrify/">
 <meta property="og:image" content="https://electrifysimon.github.io/dashelectrify/social-preview.png">
@@ -26,7 +26,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="DashElectrify social card: 87 governments have signed the pledge, 2.1bn people covered.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Grid Readiness: 165 countries, regulation and network">
+<meta name="twitter:title" content="Grid Readiness: access rules in 217 countries">
 <meta name="twitter:description" content="87 governments have signed the COP31 electrification pledge, covering 2.1bn people and 25.4% of the world population.">
 <meta name="twitter:image" content="https://electrifysimon.github.io/dashelectrify/social-preview.png">
 <style>
@@ -650,6 +650,41 @@ th.sortable.desc::after{content:" \2193";opacity:.8}
 #ctbl td{padding:8px 10px}
 #ctbl .s.clamp{line-height:1.42;max-height:2.84em;overflow:hidden}
 #ctbl .src{margin-top:4px}
+
+.prose p{margin:0 0 10px;font-size:13px;line-height:1.55;color:var(--ink);opacity:.9}
+.prose p:last-child{margin-bottom:4px}
+#ctbl tbody tr{cursor:pointer}
+#ctbl tbody tr:hover{background:rgba(255,255,255,.03)}
+#ctbl tbody tr:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#ctbl td.instr-cell{font-weight:600;color:var(--ink)}
+.modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(6,10,14,.72);backdrop-filter:blur(3px)}
+.modal[hidden]{display:none}
+.modal-card{position:relative;width:min(720px,100%);max-height:86vh;overflow-y:auto;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:26px 28px 22px}
+.modal-x{position:absolute;top:12px;right:12px;width:32px;height:32px;display:grid;place-items:center;background:transparent;border:1px solid var(--line);border-radius:2px;color:var(--muted);cursor:pointer}
+.modal-x:hover{color:var(--ink);border-color:var(--ink)}
+.modal-country{margin:0 0 4px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.modal-card h2{margin:0 0 6px;font-size:19px;line-height:1.3;font-weight:600;color:var(--ink);padding-right:36px}
+.modal-kind{margin:0 0 18px;font-size:12px;color:var(--muted)}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin:0 0 20px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.modal-grid dt{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.modal-grid dd{margin:0;font-size:13px;line-height:1.5;color:var(--ink)}
+.modal-card h3{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:600}
+.modal-flags{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
+.modal-flags li{font-size:12.5px;line-height:1.45;color:var(--ink);display:flex;gap:9px}
+.modal-flags .m-on{color:var(--accent);font-weight:700}
+.modal-flags .m-off{color:var(--muted);opacity:.6}
+.modal-src{margin:0;font-size:11.5px;line-height:1.5;color:var(--muted)}
+.modal-src a{color:var(--accent)}
+
+#ctbl .instr-short{display:inline}
+#ctbl .go{width:11px;height:11px;opacity:.35;margin-left:6px;vertical-align:-1px}
+#ctbl tbody tr:hover .go{opacity:.9;color:var(--accent)}
+#ctbl th:nth-child(1){width:13%}#ctbl th:nth-child(2){width:41%}#ctbl th:nth-child(8){width:9%}
+
+.modal-flags li{gap:10px;align-items:baseline}
+.modal-flags b{font-weight:600;color:var(--ink);flex:none;min-width:104px;font-size:12px}
+.modal-flags .m-on{color:var(--accent)}
+.modal-flags .m-off{color:var(--muted)}
 </style>
 </head>
 
@@ -661,7 +696,7 @@ th.sortable.desc::after{content:" \2193";opacity:.8}
     <div class="brand"><span class="mark" aria-hidden="true">GR</span>
       <div class="brand-text">
         <h1>Grid Readiness</h1>
-        <p class="subtitle">Access rules in 35 countries, regulatory scores and grid performance across 217</p>
+        <p class="subtitle">Access rules in 35 countries, regulatory scores and grid performance in 217</p>
       </div>
     </div>
     <button class="themebtn" id="theme" aria-label="Switch theme">
@@ -704,13 +739,13 @@ th.sortable.desc::after{content:" \2193";opacity:.8}
     </div>
     <div class="legend" id="legend"></div>
     <div class="maptip" id="maptip"></div>
-    <div class="mapnote" id="mapnote">Click a country to open its profile. Ctrl and wheel zooms; double-click restores the view.</div>
+    <div class="mapnote" id="mapnote">A click opens the country profile. Ctrl and wheel zooms, double-click resets.</div>
   </section>
 
   <p class="disclaimer">The designations employed and the presentation of materials herein do not imply the expression of any opinion concerning the legal status of any region, country, territory, city or area or of its authorities, or concerning the delimitation of frontiers or boundaries.</p>
   </div>
 
-  <p class="claim" id="claim"></p>
+  <p class="claim" id="claim">Nine of 35 national instruments charge for a connection, and one sets a deadline for the operator to answer.</p>
 
   <section id="country" class="charts" role="tabpanel" aria-labelledby="tab-country" tabindex="0" hidden>
     <div class="ctrybar">
@@ -720,47 +755,48 @@ th.sortable.desc::after{content:" \2193";opacity:.8}
       <span class="sub" id="ctrymeta"></span>
     </div>
     <div class="chartgrid">
-      <div class="card wide"><h3>Renewable energy score since 2010</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy, renewable energy pillar, out of 100.</p><div class="cv" id="c-ctry-trend"></div></div>
+      <div class="card wide"><h3>Renewable energy score, 2010 to 2023</h3><p class="unit">Score out of 100 · renewable energy pillar · 2010 to 2023</p><div class="cv" id="c-ctry-trend"></div><p class="src">Source: World Bank, Regulatory Indicators for Sustainable Energy, renewable energy pillar, out of 100.</p></div>
       <div class="card"><h3>Regulatory frameworks</h3><div class="kv" id="k-frameworks"></div></div>
       <div class="card"><h3>Grid and customers</h3><div class="kv" id="k-grid"></div></div>
       <div class="card"><h3>Economy and governance</h3><div class="kv" id="k-econ"></div></div>
-      <div class="card wide"><h3>Country against region and world</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), median of the peer group.</p><div class="cv" id="c-ctry-compare"></div></div>
+      <div class="card wide"><h3>Score against regional and world medians</h3><p class="unit">Score out of 100 · renewable energy pillar · 2023</p><div class="cv" id="c-ctry-compare"></div><p class="src">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), median of the peer group.</p></div>
     </div>
   </section>
 
   <section id="rise" class="charts" role="tabpanel" aria-labelledby="tab-rise" tabindex="0" hidden>
     <div class="chartgrid">
-      <div class="card wide"><h3>The 27 instruments, ranked by world median</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), median across the countries each instrument covers.</p><div class="cv tall2" id="c-instruments"></div></div>
-      <div class="card wide"><h3>Four pillars by region</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), median score by region, out of 100.</p><div class="cv" id="c-pillar-region"></div></div>
-      <div class="card"><h3>How the renewable scores are distributed</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023).</p><div class="cv" id="c-dist"></div></div>
-      <div class="card"><h3>Rules against enforcement capacity</h3><p class="note">Source: RISE (2023) and World Bank Worldwide Governance Indicators, regulatory quality, latest year. Bubble area is population.</p><div class="cv" id="c-governance"></div></div>
-      <div class="card wide"><h3>Twelve strongest and twelve weakest frameworks</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), renewable energy pillar.</p><div class="cv tall" id="c-topbottom"></div></div>
+      <div class="card wide"><h3>27 regulatory instruments by world median score</h3><p class="unit">Score out of 100 · world median · 2023</p><div class="cv tall2" id="c-instruments"></div><p class="src">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), median across the countries each instrument covers.</p></div>
+      <div class="card wide"><h3>Four pillars by world region</h3><p class="unit">Median score out of 100 · 2023</p><div class="cv" id="c-pillar-region"></div><p class="src">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), median score by region, out of 100.</p></div>
+      <div class="card"><h3>Distribution of renewable energy scores</h3><p class="unit">Countries · score out of 100 · 2023</p><div class="cv" id="c-dist"></div><p class="src">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023).</p></div>
+      <div class="card"><h3>Regulatory score against governance quality</h3><p class="unit">Score out of 100 against the regulatory quality index · bubble area is population</p><div class="cv" id="c-governance"></div><p class="src">Source: RISE (2023) and World Bank Worldwide Governance Indicators, regulatory quality, latest year. Bubble area is population.</p></div>
+      <div class="card wide"><h3>Twelve strongest and twelve weakest frameworks</h3><p class="unit">Score out of 100 · renewable energy pillar · 2023</p><div class="cv tall" id="c-topbottom"></div><p class="src">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), renewable energy pillar.</p></div>
     </div>
       <div class="card wide">
         <h3>The instrument register</h3>
-        <p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023). Coverage is the number of economies scored, median is the world median score, spread is the gap between the highest and lowest regional median, both out of 100.</p>
+        <p class="unit">Score out of 100 · economies scored, world median, regional spread · 2023</p>
         <table class="regtable" id="rtbl">
           <thead><tr><th class="l">Instrument</th><th class="n">Economies</th><th class="n">World median</th><th class="n">Regional spread</th><th class="l">Region range</th><th class="l">Code</th></tr></thead>
           <tbody id="rtbody"></tbody>
         </table>
+        <p class="src">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023).</p>
       </div>
     </div>
   </section>
 
   <section id="grid" class="charts" role="tabpanel" aria-labelledby="tab-grid" tabindex="0" hidden>
     <div class="chartgrid">
-      <div class="card"><h3>Highest losses in the network</h3><p class="note">Source: World Bank, World Development Indicators, electric power transmission and distribution losses as a share of output.</p><div class="cv tall" id="c-loss-rank"></div></div>
-      <div class="card"><h3>Losses by region</h3><p class="note">Source: World Bank, World Development Indicators, median by region with the world median marked.</p><div class="cv tall" id="c-loss-region"></div></div>
-      <div class="card"><h3>Losses against consumption</h3><p class="note">Source: World Bank, World Development Indicators. The horizontal axis is logarithmic.</p><div class="cv" id="c-loss-use"></div></div>
-      <div class="card"><h3>Access band by strength of framework</h3><p class="note">Source: World Bank, World Development Indicators and Regulatory Indicators for Sustainable Energy (2023).</p><div class="cv" id="c-access-bands"></div></div>
+      <div class="card"><h3>Highest transmission and distribution losses</h3><p class="unit">Losses as a share of output · per cent · latest year</p><div class="cv tall" id="c-loss-rank"></div><p class="src">Source: World Bank, World Development Indicators, electric power transmission and distribution losses as a share of output.</p></div>
+      <div class="card"><h3>Losses by world region</h3><p class="unit">Losses as a share of output · per cent · latest year</p><div class="cv tall" id="c-loss-region"></div><p class="src">Source: World Bank, World Development Indicators, median by region with the world median marked.</p></div>
+      <div class="card"><h3>Losses against electricity use per person</h3><p class="unit">Per cent against kWh per person · latest year · horizontal axis logarithmic</p><div class="cv" id="c-loss-use"></div><p class="src">Source: World Bank, World Development Indicators. The horizontal axis is logarithmic.</p></div>
+      <div class="card"><h3>Access rate by strength of framework</h3><p class="unit">Share of the population with access · per cent · 2023</p><div class="cv" id="c-access-bands"></div><p class="src">Source: World Bank, World Development Indicators and Regulatory Indicators for Sustainable Energy (2023).</p></div>
     </div>
   </section>
 
   <section id="govern" class="charts" role="tabpanel" aria-labelledby="tab-govern" tabindex="0" hidden>
     <div class="chartgrid">
-      <div class="card"><h3>Regulatory quality by region</h3><p class="note">Source: World Bank, Worldwide Governance Indicators, regulatory quality, median by region, scale of minus 2.5 to plus 2.5.</p><div class="cv" id="c-gov-region"></div></div>
-      <div class="card"><h3>Renewables in the grid against losses</h3><p class="note">Source: World Bank, World Development Indicators, latest year per country.</p><div class="cv" id="c-re-loss"></div></div>
-      <div class="card wide"><h3>Regulation against investment</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023) and World Development Indicators, gross capital formation as a share of GDP.</p><div class="cv" id="c-invest"></div></div>
+      <div class="card"><h3>Regulatory quality by world region</h3><p class="unit">Index from minus 2.5 to plus 2.5 · latest year</p><div class="cv" id="c-gov-region"></div><p class="src">Source: World Bank, Worldwide Governance Indicators, regulatory quality, median by region, scale of minus 2.5 to plus 2.5.</p></div>
+      <div class="card"><h3>Renewable share against network losses</h3><p class="unit">Per cent against per cent · latest year</p><div class="cv" id="c-re-loss"></div><p class="src">Source: World Bank, World Development Indicators, latest year per country.</p></div>
+      <div class="card wide"><h3>Regulatory score against gross capital formation</h3><p class="unit">Score out of 100 against per cent of GDP · latest year</p><div class="cv" id="c-invest"></div><p class="src">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023) and World Development Indicators, gross capital formation as a share of GDP.</p></div>
     </div>
   </section>
 
@@ -770,7 +806,7 @@ th.sortable.desc::after{content:" \2193";opacity:.8}
     <div class="chartgrid">
       <div class="card wide">
         <h3>Access rules against five indicators</h3>
-        <p class="note">Every row is a national instrument, read from the regulator or the official gazette that issued it. The five indicator columns are the mechanisms that decide who gets connected and how long it takes. Click a column heading to sort, or a filter to narrow the table.</p>
+        <p class="unit">35 national instruments · five connection mechanisms · read from the regulator or gazette that issued each</p>
         <div id="csum" class="csum"></div>
         <div class="cfilt" id="cfilt" role="group" aria-label="Filter rows">
           <button data-k="all" class="on">All</button>
@@ -781,20 +817,17 @@ th.sortable.desc::after{content:" \2193";opacity:.8}
           <button data-k="dormant">Not in force</button>
         </div>
         <table class="regtable" id="ctbl">
-          <thead><tr><th class="l sortable" data-s="country">Country</th><th class="l sortable" data-s="instrument">Instrument and what it changes</th><th class="c sortable" data-s="study">Study<br>step</th><th class="c sortable" data-s="clock">Dead<br>line</th><th class="c sortable" data-s="fee">Fee</th><th class="c sortable" data-s="cap">Cap</th><th class="c sortable" data-s="dormant">In<br>force</th><th class="l sortable" data-s="date">Date</th></tr></thead>
+          <thead><tr><th class="l sortable" data-s="country">Country</th><th class="l sortable" data-s="instrument">Instrument</th><th class="c sortable" data-s="study">Study<br>step</th><th class="c sortable" data-s="clock">Dead<br>line</th><th class="c sortable" data-s="fee">Fee</th><th class="c sortable" data-s="cap">Cap</th><th class="c sortable" data-s="dormant">In<br>force</th><th class="c sortable" data-s="date">Year</th></tr></thead>
           <tbody id="ctbody"></tbody>
         </table>
       </div>
       <div class="card wide">
-        <h3>How to read the register</h3>
-        <div class="kv">
-          <div class="kvrow"><span class="k">Unit of record</span><span class="v">one instrument, one row</span></div>
-          <div class="kvrow"><span class="k">Access model</span><span class="v">firm, capacity-limited, time-limited, dynamic envelope, or permit-based</span></div>
-          <div class="kvrow"><span class="k">Status</span><span class="v">proposed, decision taken, in force, amended, repealed</span></div>
-          <div class="kvrow"><span class="k">Next batch</span><span class="v">Tanzania, Bulgaria, Uzbekistan, Sri Lanka, Ecuador</span></div>
+        <h3>Five mechanisms decide who connects</h3>
+        <div class="prose">
+          <p>A study step names the technical work that comes before a place in the queue, and it gives the operator a defined answer to produce. A deadline fixes how long that answer may take. A fee or a guarantee puts money on the request, which prices the wait and punishes a request that goes nowhere. A cap or a quota limits how much capacity may connect, at the site, in the band, or across the country. Status records whether the right applies today or waits on a commencement order.</p>
+          <p>Nine of the 35 instruments charge for connection and one sets a deadline. Two name a study step. Ten cap capacity or impose a quota. Pakistan's open access rules wait on a moratorium.</p>
         </div>
-        <p class="note">Source: register design set for this page. Thirty five of 217 countries are covered so far, from primary documents only.</p>
-      </div>
+        <p class="src">Source: the instruments named in the table, thirty five of 217 countries.</p>      </div>
     </div>
   </section>
 
@@ -808,6 +841,25 @@ th.sortable.desc::after{content:" \2193";opacity:.8}
   <footer class="foot" id="foot">
     <p>Regulatory instruments: World Bank, Regulatory Indicators for Sustainable Energy, 2023, 27 indicators across 140 economies. Grid, customer and economy series: World Bank, World Development Indicators, latest year per country. Governance: World Bank, Worldwide Governance Indicators.</p>
   </footer>
+  <div class="modal" id="cmodal" role="dialog" aria-modal="true" aria-labelledby="cm-title" hidden>
+    <div class="modal-card" role="document">
+      <button class="modal-x" id="cm-x" aria-label="Close">
+        <svg class="ic" aria-hidden="true"><use href="#i-x"></use></svg>
+      </button>
+      <p class="modal-country" id="cm-country"></p>
+      <h2 id="cm-title"></h2>
+      <p class="modal-kind" id="cm-kind"></p>
+      <dl class="modal-grid">
+        <div><dt>What it changes</dt><dd id="cm-changes"></dd></div>
+        <div><dt>Access model</dt><dd id="cm-model"></dd></div>
+        <div><dt>Status</dt><dd id="cm-status"></dd></div>
+        <div><dt>Date</dt><dd id="cm-date"></dd></div>
+      </dl>
+      <h3>Five mechanisms</h3>
+      <ul class="modal-flags" id="cm-flags"></ul>
+      <p class="modal-src" id="cm-src"></p>
+    </div>
+  </div>
   <div id="toast" role="status" aria-live="polite"></div>
 </div>
 
@@ -1026,6 +1078,27 @@ const CH = {};
 function chart(id, opt) {
   const el = document.getElementById(id);
   if (!el) return;
+  // chart-system enforcement: no hand-written axis names, margins floored, bars on a zero baseline
+  const ax = a => (Array.isArray(a) ? a : [a]).filter(Boolean);
+  const both = ax(opt.xAxis).concat(ax(opt.yAxis));
+  both.forEach(a => { delete a.name; delete a.nameTextStyle; delete a.nameLocation; delete a.nameGap; });
+  const bars = (opt.series || []).some(s => s && s.type === "bar");
+  const valueAxis = both.find(a => a.type === "value");
+  if (bars && valueAxis) {
+    valueAxis.min = 0;
+    if (valueAxis === ax(opt.xAxis)[0]) valueAxis.splitLine = { show: false };
+  }
+  both.filter(a => a.type === "category").forEach(a => {
+    const al = Object.assign({}, a.axisLabel);
+    if (al.width == null) al.width = 168;
+    al.overflow = "break"; al.lineHeight = 11;
+    a.axisLabel = al;
+  });
+  const g = Object.assign({}, opt.grid || {});
+  opt.grid = Object.assign(g, {
+    top: Math.max(g.top || 0, 40), right: Math.max(g.right || 0, 28), bottom: Math.max(g.bottom || 0, 36),
+    left: g.left == null ? 8 : g.left, containLabel: true
+  });
   let i = echarts.getInstanceByDom(el);
   if (!i) i = echarts.init(el, null, {renderer: "canvas"});
   i.setOption(opt, true);
@@ -1124,7 +1197,7 @@ function drawLossRegion() {
     grid: {left: 8, right: 18, top: 26, bottom: 38, containLabel: true},
     tooltip: {trigger: "axis", formatter: p => `${p[0].name}<br>Median ${fmt1(p[0].value)}%`},
     xAxis: {type: "category", data: REGIONS.map(shortRegion),
-            axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 10, interval: 0, overflow: "break", width: 78}},
+            axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 9.5, interval: 0, overflow: "break", width: 58, lineHeight: 11}},
     yAxis: {type: "value", name: "Losses (%)", nameTextStyle: {color: MUTED(), fontSize: 11},
             splitLine: {lineStyle: {color: LINE(), opacity: .5}}},
     series: [{type: "bar", barMaxWidth: 24, data: meds.map(v => v == null ? null : Math.round(v * 100) / 100),
@@ -1277,8 +1350,28 @@ function drawCountry(iso) {
 }
 
 
+function cSortRows(rows) {
+  const g = r => {
+    if (CSORT === "country") return r.country;
+    if (CSORT === "instrument") return r.instrument;
+    if (CSORT === "date") return r.date;
+    return (r.flags && r.flags[CSORT]) ? 0 : 1;
+  };
+  return rows.slice().sort((a, b) => {
+    const x = g(a), y = g(b);
+    if (typeof x === "number") return (x - y) * CDIR;
+    return String(x).localeCompare(String(y)) * CDIR;
+  });
+}
 const CK = ["study","clock","fee","cap","dormant"];
 const CLAB = {study:"study step", clock:"deadline", fee:"fee or guarantee", cap:"cap or quota", dormant:"not yet in force"};
+const CMEAN = {
+  study:["Study step","a named study before the queue","none set in this instrument"],
+  clock:["Deadline","a fixed period for the operator's answer","none fixed"],
+  fee:["Fee or guarantee","money charged or held at connection","none charged"],
+  cap:["Cap or quota","capacity is capped or allocated","none set"],
+  dormant:["In force","no, waits on commencement","yes, in force today"]
+};
 let CFILT = "all", CSORT = "country", CDIR = 1;
 function cSortRows(rows) {
   const g = r => {
@@ -1293,6 +1386,28 @@ function cSortRows(rows) {
     return String(x).localeCompare(String(y)) * CDIR;
   });
 }
+function openClause(i) {
+  const all = (window.GRIDRULES && window.GRIDRULES.rules) || [];
+  const r = all[i]; if (!r) return;
+  const f = r.flags || {};
+  document.getElementById("cm-country").textContent = r.country;
+  document.getElementById("cm-title").textContent = r.instrument;
+  document.getElementById("cm-kind").textContent = r.kind;
+  document.getElementById("cm-changes").textContent = r.changes;
+  document.getElementById("cm-model").textContent = r.model;
+  document.getElementById("cm-status").textContent = r.status;
+  document.getElementById("cm-date").textContent = r.date;
+  document.getElementById("cm-flags").innerHTML = CK.map(k =>
+    `<li><b>${CMEAN[k][0]}</b><span class="${f[k] ? "m-on" : "m-off"}">${CMEAN[k][f[k] ? 1 : 2]}</span></li>`).join("");
+  document.getElementById("cm-src").innerHTML = `Source: <a href="${r.url}" target="_blank" rel="noopener">${r.source}</a>`;
+  const m = document.getElementById("cmodal");
+  m.hidden = false; document.body.style.overflow = "hidden";
+  document.getElementById("cm-x").focus();
+}
+function closeClause() {
+  const m = document.getElementById("cmodal");
+  m.hidden = true; document.body.style.overflow = "";
+}
 function buildClauses() {
   const tb = document.getElementById("ctbody");
   if (!tb) return;
@@ -1303,16 +1418,16 @@ function buildClauses() {
   const rows = cSortRows(CFILT === "all" ? all : all.filter(r => r.flags && r.flags[CFILT]));
   const tick = v => v ? `<span class="tick" aria-label="yes">&#10003;</span>` : `<span class="dash" aria-hidden="true">&#183;</span>`;
   tb.innerHTML = rows.map(r => {
-    const f = r.flags || {};
-    return `<tr>
+    const f = r.flags || {}, i = all.indexOf(r);
+    return `<tr tabindex="0" data-i="${i}" aria-label="${r.country}, ${r.instrument}">
     <td class="l"><b>${r.country}</b></td>
-    <td class="l"><a class="instr" href="${r.url}" target="_blank" rel="noopener">${r.instrument}</a><br><span class="s clamp">${r.changes}</span><br><span class="src">${r.source}</span></td>
+    <td class="l instr-cell"><span class="instr-short">${r.short || r.instrument}</span><svg class="ic go" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></td>
     <td class="c">${tick(f.study)}</td>
     <td class="c">${tick(f.clock)}</td>
     <td class="c">${tick(f.fee)}</td>
     <td class="c">${tick(f.cap)}</td>
     <td class="c">${f.dormant ? '<span class="no">no</span>' : '<span class="yes">yes</span>'}</td>
-    <td class="l">${r.date}</td></tr>`;
+    <td class="c">${r.year || '<span class="dash">&#183;</span>'}</td></tr>`;
   }).join("");
   const filt = document.getElementById("cfilt");
   if (filt && !filt.dataset.wired) {
@@ -1328,6 +1443,16 @@ function buildClauses() {
       th.classList.add(CDIR === 1 ? "asc" : "desc");
       buildClauses();
     }));
+    tb.addEventListener("click", e => {
+      const tr = e.target.closest("tr"); if (tr) openClause(+tr.dataset.i);
+    });
+    tb.addEventListener("keydown", e => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const tr = e.target.closest("tr"); if (tr) { e.preventDefault(); openClause(+tr.dataset.i); }
+    });
+    document.getElementById("cm-x").addEventListener("click", closeClause);
+    document.getElementById("cmodal").addEventListener("click", e => { if (e.target.id === "cmodal") closeClause(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeClause(); });
   }
 }
 
@@ -1429,8 +1554,8 @@ function showTab(id) {
   });
   const sel = document.getElementById("tabsel");
   if (sel) sel.value = id;
-  const claim = document.getElementById("claim");
-  if (claim) claim.textContent = TAB_CLAIM[id] || "";
+  // claim band carries one page-level finding, set in the markup
+
   CURRENT = id;
   requestAnimationFrame(() => { paintPanel(id); resizeAll(); });
 }
