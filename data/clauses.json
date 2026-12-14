@@ -142,5 +142,41 @@
   "date": "2024",
   "source": "Ministry of Energy and Mineral Resources, Permen ESDM 2/2024",
   "url": "https://jdih.esdm.go.id/common/dokumen-external/Permen%20ESDM%20Nomor%202%20Tahun%202024.pdf"
+ },
+ {
+  "iso": "TUR",
+  "country": "Turkiye",
+  "instrument": "Electricity Market Connection and System Usage Regulation (Elektrik Piyasasi Baglanti ve Sistem Kullanim Yonetmeligi)",
+  "kind": "Regulation issued by the Energy Market Regulatory Authority, published in the Official Gazette",
+  "changes": "Article 6 puts a forty five day clock on the transmission operator: an applicant for connection applies to TEIAS, which must give its reasoned opinion in writing within that period. Article 9 requires two months notice to leave the transmission system, and charges a reconnection fee if the user returns to the same point within a year. The operator must also increase its published capacities and number of connection points when the Ministry asks for supply security or the Authority for competition.",
+  "model": "Regulated connection with a decision deadline",
+  "status": "In force",
+  "date": "28 January 2014",
+  "source": "Resmi Gazete No. 28896, 28 January 2014",
+  "url": "https://resmigazete.gov.tr/eskiler/2014/01/20140128-30.htm"
+ },
+ {
+  "iso": "MAR",
+  "country": "Morocco",
+  "instrument": "Law 13-09 on renewable energy, as amended by Law 58-15, with ANRE as regulator",
+  "kind": "Law and amending law",
+  "changes": "Law 13-09 of 2010 ended ONEE's generation monopoly and let private developers generate, sell and export renewable electricity. Law 58-15 raised the hydropower threshold from 12 MW to 30 MW, allowed connection to low voltage networks, and gave producers the right to sell up to 20 per cent of annual surplus output into the high and extra high voltage grid. Law 48-15 created ANRE, which oversees network access.",
+  "model": "Third party access with a surplus sale right",
+  "status": "In force",
+  "date": "2010, amended 2015 to 2016",
+  "source": "Korte Law, Renewable energy and independent power production in Morocco",
+  "url": "https://korte-law.com/renewable-energy-independent-power-morocco"
+ },
+ {
+  "iso": "EGY",
+  "country": "Egypt",
+  "instrument": "Electricity Law and its Executive Regulations, with EgyptERA regulatory circulars",
+  "kind": "Law, executive regulations and regulator circulars",
+  "changes": "EgyptERA publishes the connection guidelines for medium and low voltage supply, alongside circulars covering the purchase of renewable power by the New and Renewable Energy Authority, photovoltaic generation for self consumption, and the integration fees charged on net metering and self consumption systems connected to the grid.",
+  "model": "Net metering with integration fees",
+  "status": "In force",
+  "date": "Circulars issued 2021 to 2023",
+  "source": "EgyptERA, documents for investors",
+  "url": "https://egyptera.org/en/download/Egyptera_website_important_docs_digitalization.pdf"
  }
 ]
