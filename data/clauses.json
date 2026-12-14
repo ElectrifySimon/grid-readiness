@@ -106,5 +106,41 @@
   "date": "14 January 2025",
   "source": "Asters, Law No. 4213-IX, CEE Legal Matters",
   "url": "https://ceelegalmatters.com/ukraine/28862-law-no-4213-ix-revolutionary-changes-in-grid-connection"
+ },
+ {
+  "iso": "NGA",
+  "country": "Nigeria",
+  "instrument": "Eligible Customer Regulations 2024, Regulation No. NERC-R-001-2024",
+  "kind": "Regulator regulations under section 11 of the Electricity Act 2023",
+  "changes": "Defines who may buy power directly from a generator rather than a distribution licensee. Chapter II sets the criteria and classes of eligible customer, Chapter IV the application and approval procedure, Chapter VII the switching rules, and Chapter VIII access to transmission and distribution networks. Chapter X creates a competition transition charge.",
+  "model": "Eligible customer open access",
+  "status": "In force",
+  "date": "2 April 2024",
+  "source": "NERC, Eligible Customer Regulations 2024",
+  "url": "https://nerc.gov.ng/wp-content/uploads/2024/04/2024-NERC-ELEIGIBLE-CUSTOMER-REGULATIONS.pdf"
+ },
+ {
+  "iso": "VNM",
+  "country": "Vietnam",
+  "instrument": "Decree 80/2024/ND-CP on direct power purchase between renewable generators and large users",
+  "kind": "Government decree",
+  "changes": "Creates two routes. Through dedicated connection lines, where the buyer consumes at least 200,000 kWh a month on average. Through the national grid, where wind or solar generators of 10 MW or more sell into the spot market while large users connected at 22 kV or above contract for their supply, with long-term contracts between generator and user.",
+  "model": "Direct power purchase with grid access",
+  "status": "In force",
+  "date": "2024",
+  "source": "VDB Loi, New Direct Power Purchase Decree issued in Vietnam",
+  "url": "https://www.vdb-loi.com/vn_publications/new-direct-power-purchase-decree-issued-in-vietnam/"
+ },
+ {
+  "iso": "IDN",
+  "country": "Indonesia",
+  "instrument": "Permen ESDM No. 2 of 2024 on rooftop solar PV connected to the grid of a public supply licence holder",
+  "kind": "Ministerial regulation",
+  "changes": "Replaces Permen ESDM 26/2021 and removes three things: the capacity limit, the export and import of electricity, and the capacity charge. In their place it introduces a development quota for rooftop solar. Household and business systems therefore connect for self-consumption inside a quota, without an export credit.",
+  "model": "Quota-based self-consumption",
+  "status": "In force",
+  "date": "2024",
+  "source": "Ministry of Energy and Mineral Resources, Permen ESDM 2/2024",
+  "url": "https://jdih.esdm.go.id/common/dokumen-external/Permen%20ESDM%20Nomor%202%20Tahun%202024.pdf"
  }
 ]
