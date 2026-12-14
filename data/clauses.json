@@ -178,5 +178,41 @@
   "date": "Circulars issued 2021 to 2023",
   "source": "EgyptERA, documents for investors",
   "url": "https://egyptera.org/en/download/Egyptera_website_important_docs_digitalization.pdf"
+ },
+ {
+  "iso": "COL",
+  "country": "Colombia",
+  "instrument": "CREG Resolucion 75 de 2021, allocation of transmission capacity in the National Interconnected System",
+  "kind": "Regulator resolution",
+  "changes": "Defines the rules and procedure for allocating transport capacity in the national system, built on Article 30 of Law 143 of 1994, which requires transmission and distribution network owners to allow connection and access to generators and users who request it. Published 16 June 2021, Diario Oficial 51.712 of 21 June 2021.",
+  "model": "Transmission capacity allocation",
+  "status": "In force",
+  "date": "16 June 2021",
+  "source": "CREG, Resolucion 75 de 2021",
+  "url": "https://gestornormativo.creg.gov.co/gestor/entorno/docs/resolucion_creg_0075_2021.htm"
+ },
+ {
+  "iso": "MEX",
+  "country": "Mexico",
+  "instrument": "CENACE criteria on the infrastructure required for the interconnection of generating plants and the connection of load centres",
+  "kind": "Regulator criteria, published in the Diario Oficial de la Federacion",
+  "changes": "Sets the specific infrastructure characteristics required to interconnect a generating plant or connect a load centre. CENACE is the body charged under the Electricity Industry Law with guaranteeing open and not unduly discriminatory access to the national transmission network and the general distribution networks.",
+  "model": "Open and non-discriminatory access",
+  "status": "In force",
+  "date": "CENACE criteria under the Electricity Industry Law",
+  "source": "Diario Oficial de la Federacion, CENACE interconnection criteria",
+  "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5394833"
+ },
+ {
+  "iso": "POL",
+  "country": "Poland",
+  "instrument": "Position of the President of URE on connecting renewables to the grid and cable pooling",
+  "kind": "Regulator guidance on the Energy Law and connection refusals",
+  "changes": "Limits when a network operator may refuse connection for lack of technical conditions: only where connection is impossible in the present and future state of the network, whatever the spending on expansion. Refusals driven by the absence of a project from the operator's development plan fall outside that ground. Also sets out the cable pooling route introduced in 2023.",
+  "model": "Refusal discipline and cable pooling",
+  "status": "Guidance in force",
+  "date": "25 March 2024",
+  "source": "Urzad Regulacji Energetyki, position of the President",
+  "url": "https://ure.gov.pl/pl/urzad/informacje-ogolne/aktualnosci/11817,Przylaczanie-OZE-do-sieci-i-cable-pooling-stanowisko-Prezesa-Urzedu-Regulacji-Energe.html"
  }
 ]
