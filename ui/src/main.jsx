@@ -44,40 +44,37 @@ function Row({ r, onOpen }) {
             : <span className="sr-only">no</span>}
         </td>
       ))}
-      <td className={`py-2.5 pr-3 text-center align-top ${MUTED}`}>{r.year || "\u00b7"}</td>
+      <td className={`py-2.5 pr-3 text-center align-top ${MUTED}`}>{r.year || "n.d."}</td>
     </tr>
   );
 }
 
 function MobileRow({ r, onOpen }) {
   const f = r.flags || {};
-  const on = MECH.filter(m => m.k !== "dormant" && f[m.k]);
+  const on = MECH.filter(m => m.k !== "dormant" && f[m.k]).map(m => m.label.toLowerCase());
   return (
     <button
-      className={`w-full border-0 border-b ${LINE} bg-transparent px-1 py-3 text-left`}
+      type="button"
       onClick={() => onOpen(r)}
+      className="flex w-full flex-col justify-center gap-1 border-0 border-b border-[color:var(--line)] bg-transparent px-4 py-2.5 text-left"
     >
-      <div className="flex items-baseline justify-between gap-2">
-        <span className={`flex items-center gap-2 text-[13.5px] font-semibold ${INK}`}>
-          {flagOf(r.iso) && <img src={flagOf(r.iso)} alt="" width="19" height="13" loading="lazy"
-            className="h-[13px] w-[19px] shrink-0 rounded-[2px] object-cover ring-1 ring-black/30" />}
-          {r.country}
-        </span>
-        <span className={`text-[11px] ${MUTED}`}>{r.year || "\u00b7"}</span>
-      </div>
-      <div className={`mt-0.5 text-[12.5px] leading-snug ${INK}`}>{r.short || r.instrument}</div>
-      <div className="mt-1.5 flex flex-wrap gap-1.5">
-        {on.map(m => (
-          <span key={m.k} className="rounded-full border border-[color:var(--accent)] px-2 py-[1.5px] text-[11px] text-[color:var(--accent)]">
-            {m.label}
-          </span>
-        ))}
-        {f.dormant && (
-          <span className="rounded-full border border-rose-400/70 px-2 py-[1.5px] text-[11px] text-rose-300">
-            not yet in force
-          </span>
+      <span className="flex items-baseline gap-2">
+        {flagOf(r.iso) && (
+          <img src={flagOf(r.iso)} alt="" width="20" height="14" loading="lazy"
+            className="h-[14px] w-[20px] shrink-0 self-center rounded-[2px] object-cover" />
         )}
-      </div>
+        <span className={`text-[14px] font-semibold leading-tight ${INK}`}>{r.country}</span>
+        <span className={`ml-auto shrink-0 text-[11px] tabular-nums ${MUTED}`}>{r.year || "\u00b7"}</span>
+      </span>
+      <span className={`block truncate pl-[28px] text-[12.5px] leading-snug ${MUTED}`}>{r.short || r.instrument}</span>
+      <span className="flex h-[17px] flex-nowrap gap-1 overflow-hidden pl-[28px]">
+          {on.map(t => (
+            <span key={t} className="rounded-full border border-[color:var(--accent)]/50 px-1.5 py-[1px] text-[10.5px] leading-[15px] text-[color:var(--accent)]">{t}</span>
+          ))}
+          {f.dormant && (
+            <span className="rounded-full border border-rose-400/40 px-1.5 py-[1px] text-[10.5px] leading-[15px] text-rose-300">not yet in force</span>
+          )}
+      </span>
     </button>
   );
 }
@@ -164,7 +161,7 @@ function Register() {
 
   return (
     <div className="w-full">
-      <div className="mb-2 flex flex-wrap gap-1.5">
+      <div className="chipscroll mb-1 flex gap-1.5 overflow-x-auto pb-1 md:mb-2 md:flex-wrap md:overflow-visible">
         {[{ k: "all", label: "All", short: "All", n: rows.length },
           ...MECH.map(m => ({ k: m.k, label: m.label, short: m.short, n: counts[m.k] }))].map(m => (
           <button
