@@ -1,6 +1,7 @@
 [
  {
-  "iso": "GBR", "country": "United Kingdom",
+  "iso": "GBR",
+  "country": "United Kingdom",
   "instrument": "Connections Reform Package (TM04+), Ofgem decision",
   "kind": "Regulator decision, code modifications CM095, CMP434 and CMP435",
   "changes": "Connection requests are judged against ready and needed criteria before a capacity offer is made, replacing first-come-first-served queueing at transmission level. Gate 2 Criteria Methodology decides which projects proceed.",
@@ -11,7 +12,8 @@
   "url": "https://www.ofgem.gov.uk/decision/decision-connections-reform-package-tm04"
  },
  {
-  "iso": "ESP", "country": "Spain",
+  "iso": "ESP",
+  "country": "Spain",
   "instrument": "Real Decreto 1183/2020 on access and connection to the transmission and distribution grids",
   "kind": "Royal decree",
   "changes": "Creates a single permit route for grid access and connection, with capacity allocated by public procedure. Brings Article 33 of the Electricity Sector Act into force, seven years after approval. Implementing detail left to a CNMC circular.",
@@ -22,7 +24,8 @@
   "url": "https://www.cliffordchance.com/briefings/2021/01/key-elements-of-the-spanish-royal-decree-on-access-and-connectio.html"
  },
  {
-  "iso": "AUS", "country": "Australia",
+  "iso": "AUS",
+  "country": "Australia",
   "instrument": "Flexible export limits, AER final response and proposed actions",
   "kind": "Regulator position, under the ESB Consumer Energy Resources Implementation Plan",
   "changes": "Sets the regulatory arrangements for flexible export limits, the dynamic operating envelope used for small-scale solar and storage in the National Electricity Market: connection agreements, capacity allocation, notification periods, the communication protocol and consumer protections.",
@@ -33,7 +36,8 @@
   "url": "https://www.aer.gov.au/system/files/Flexible%20Export%20limits%20Final%20Response%20-%20July%202023_1.pdf"
  },
  {
-  "iso": "BRA", "country": "Brazil",
+  "iso": "BRA",
+  "country": "Brazil",
   "instrument": "Resolucao Normativa ANEEL 1.059 of 7 February 2023",
   "kind": "Regulator resolution",
   "changes": "Aligns ANEEL rules with Law 14.300 of 7 January 2022 and consolidates the rules for micro and mini distributed generation and the shared generation compensation system into the general supply conditions, Resolucao Normativa 1.000/2021. Replaces the framework set by RN 687/2015 and RN 786/2017.",
@@ -44,7 +48,8 @@
   "url": "https://www.gov.br/aneel/pt-br/assuntos/geracao-distribuida"
  },
  {
-  "iso": "IND", "country": "India",
+  "iso": "IND",
+  "country": "India",
   "instrument": "CERC Grant of Connectivity, Long-term Access and Medium-term Open Access in inter-State transmission, Regulations",
   "kind": "Regulator regulations, subsequently amended",
   "changes": "Sets the procedure for applying for inter-state transmission connectivity and for long-term and medium-term access, including how applications are processed and the conditions attached to a grant. Later amendments build the general network access regime on top.",
@@ -53,5 +58,53 @@
   "date": "7 August 2009",
   "source": "India Transmission Portal, CERC Grant of Connectivity Regulations",
   "url": "https://indiatransmission.org/sub_modules/Regulatory/Grant%20of%20Connectivity%20Regulations"
+ },
+ {
+  "iso": "KEN",
+  "country": "Kenya",
+  "instrument": "The Energy (Electricity Market, Bulk Supply and Open Access) Regulations, 2026, Legal Notice 79 of 2026",
+  "kind": "Subsidiary legislation under the Energy Act",
+  "changes": "Part IV sets open access: principles (r.33), application to the network service provider (r.34), eligibility (r.35), categories of open access contracts (r.36), compliance with the Grid Code (r.41) and congestion management (r.42). Market participation sits in Part II and bulk supply in Part III.",
+  "model": "Open access with congestion management",
+  "status": "In force",
+  "date": "8 May 2026",
+  "source": "Kenya Law, Legal Notice 79 of 2026",
+  "url": "https://kenyalaw.org/akn/ke/act/ln/2026/79/eng@2026-05-08"
+ },
+ {
+  "iso": "ZAF",
+  "country": "South Africa",
+  "instrument": "Grid Connection Code for Renewable Power Plants connected to the Transmission or Distribution System, Version 3.1",
+  "kind": "Grid code approved by the regulator",
+  "changes": "Sets the technical conditions a renewable plant must meet at the point of connection, by size: Category B from 1 to 20 MVA, Category C above 20 MVA. Covers active power curtailment set-points, voltage and frequency operating ranges, testing and compliance monitoring, and reporting to NERSA.",
+  "model": "Firm connection with curtailment set-points",
+  "status": "In force",
+  "date": "January 2022",
+  "source": "NERSA, Grid Connection Code for RPPs, Version 3.1",
+  "url": "https://www.nersa.org.za/files/files/2022/01/SAGC-Requirements-for-Renewable-Power-Plants-Rev-3.1.pdf"
+ },
+ {
+  "iso": "CHL",
+  "country": "Chile",
+  "instrument": "Decreto 5 of 24 August 2024, Ministry of Energy",
+  "kind": "Decree fixing regulated tariffs",
+  "changes": "Fixes the tariffs for connection costs, studies and engineering analyses referred to in the fourth paragraph of Article 79 of the General Electricity Services Law. Connection studies are priced by regulation rather than negotiated case by case.",
+  "model": "Regulated connection charges",
+  "status": "In force",
+  "date": "24 August 2024",
+  "source": "Biblioteca del Congreso Nacional de Chile, Decreto 5",
+  "url": "https://www.bcn.cl/leychile/navegar?idNorma=1206109"
+ },
+ {
+  "iso": "UKR",
+  "country": "Ukraine",
+  "instrument": "Law No. 4213-IX of 14 January 2025, amending energy and heat supply laws",
+  "kind": "Law",
+  "changes": "Introduces capacity booking: wind projects of 20 MW or more can reserve connection scheme technical solutions for up to two years by paying EUR 5,000 per MW into the transmission operator's escrow account, credited against the connection cost. Technical conditions may be extended, capped at six years from the connection agreement. NEURC was to set the booking procedure within six months.",
+  "model": "Capacity booking",
+  "status": "In force, some provisions tied to martial law",
+  "date": "14 January 2025",
+  "source": "Asters, Law No. 4213-IX, CEE Legal Matters",
+  "url": "https://ceelegalmatters.com/ukraine/28862-law-no-4213-ix-revolutionary-changes-in-grid-connection"
  }
 ]

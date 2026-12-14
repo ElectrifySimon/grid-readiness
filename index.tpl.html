@@ -707,8 +707,8 @@ tbody td{font-variant-numeric:tabular-nums}
     <section id="clauses" class="charts" role="tabpanel" aria-labelledby="tab-clauses" tabindex="0" hidden>
     <div class="chartgrid">
       <div class="card wide">
-        <h3>What five regulators actually changed</h3>
-        <p class="note">Source: the instrument named in each row, as published by Ofgem, the Spanish government, the Australian Energy Regulator, ANEEL and CERC. Dates are the date of the decision or of entry into force, as stated in the source.</p>
+        <h3>What nine regulators actually changed</h3>
+        <p class="note">Source: the instrument named in each row, taken from the regulator or the official gazette that issued it. Dates are the decision date or the date of entry into force, as stated in the source.</p>
         <table class="regtable" id="ctbl">
           <thead><tr><th class="l">Country</th><th class="l">Instrument</th><th class="l">What it changes</th><th class="l">Access model</th><th class="l">Status</th><th class="l">Date</th><th class="l">Source</th></tr></thead>
           <tbody id="ctbody"></tbody>
@@ -720,9 +720,9 @@ tbody td{font-variant-numeric:tabular-nums}
           <div class="kvrow"><span class="k">Unit of record</span><span class="v">one instrument, one row</span></div>
           <div class="kvrow"><span class="k">Access model</span><span class="v">firm, capacity-limited, time-limited, dynamic envelope, or permit-based</span></div>
           <div class="kvrow"><span class="k">Status</span><span class="v">proposed, decision taken, in force, amended, repealed</span></div>
-          <div class="kvrow"><span class="k">Next batch</span><span class="v">Kenya, South Africa, Chile, Morocco, Ukraine</span></div>
+          <div class="kvrow"><span class="k">Next batch</span><span class="v">Morocco, Nigeria, Indonesia, Mexico, Vietnam</span></div>
         </div>
-        <p class="note">Source: register design set for this page. Five of 217 countries are covered so far, from primary documents only.</p>
+        <p class="note">Source: register design set for this page. Nine of 217 countries are covered so far, from primary documents only.</p>
       </div>
     </div>
   </section>
@@ -1138,7 +1138,6 @@ function initCountryPicker() {
   const opts = ROWS.filter(r => Object.keys(r.rise || {}).length).sort((a, b) => a.name.localeCompare(b.name));
   sel.innerHTML = opts.map(r => `<option value="${r.iso}">${r.name}</option>`).join("");
   sel.addEventListener("change", () => drawCountry(sel.value));
-  drawCountry(sel.value);
 }
 function kv(host, rows) {
   const el = document.getElementById(host);
@@ -1305,7 +1304,7 @@ const TAB_CLAIM = {
   grid: "Losses are the clearest measure of how a network performs before new capacity arrives.",
   govern: "A country can write good rules and still fail to enforce them. These are the two measured side by side.",
   register: "The instrument list itself: coverage, world median, and how far the regions diverge.",
-  clauses: "What five regulators actually wrote: the instrument, what it changes, and the access model it creates.",
+  clauses: "What nine regulators actually wrote: the instrument, what it changes, and the access model it creates.",
 };
 const PANELS = ["table", "country", "rules", "grid", "govern", "register", "clauses"];
 let CURRENT = "table";
