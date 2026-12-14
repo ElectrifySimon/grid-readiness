@@ -697,7 +697,6 @@ th.sortable.desc::after{content:" \2193";opacity:.8}
     <div class="brand"><span class="mark" aria-hidden="true">GR</span>
       <div class="brand-text">
         <h1>Grid Readiness</h1>
-        <p class="subtitle">Access rules in 35 countries, regulatory scores and grid performance in 217</p>
       </div>
     </div>
     <button class="themebtn" id="theme" aria-label="Switch theme">
@@ -711,8 +710,8 @@ th.sortable.desc::after{content:" \2193";opacity:.8}
     <button class="tab" id="tab-country" role="tab" aria-selected="false" aria-controls="country"><svg class="ic" aria-hidden="true"><use href="#i-globe-2"></use></svg>Country</button>
     <button class="tab" id="tab-grid" role="tab" aria-selected="false" aria-controls="grid"><svg class="ic" aria-hidden="true"><use href="#i-plug-zap"></use></svg>Grid</button>
     <button class="tab" id="tab-govern" role="tab" aria-selected="false" aria-controls="govern"><svg class="ic" aria-hidden="true"><use href="#i-gauge"></use></svg>Governance</button>
-    <button class="tab" id="tab-table" role="tab" aria-selected="false" aria-controls="tblwrap"><svg class="ic" aria-hidden="true"><use href="#i-table-2"></use></svg>Table</button>
-    <button class="tab" id="tab-rise" role="tab" aria-selected="false" aria-controls="rise"><svg class="ic" aria-hidden="true"><use href="#i-layers"></use></svg>RISE</button>
+    <button class="tab" id="tab-table" role="tab" aria-selected="false" aria-controls="tblwrap"><svg class="ic" aria-hidden="true"><use href="#i-table-2"></use></svg>Data table</button>
+    <button class="tab" id="tab-rise" role="tab" aria-selected="false" aria-controls="rise"><svg class="ic" aria-hidden="true"><use href="#i-layers"></use></svg>Indicators</button>
   </nav>
   <select class="tabsel" id="tabsel" aria-label="Choose a view">
     <option value="clauses">Access rules</option>
@@ -720,7 +719,7 @@ th.sortable.desc::after{content:" \2193";opacity:.8}
     <option value="grid">Grid</option>
     <option value="govern">Governance</option>
     <option value="table">Table</option>
-    <option value="rise">RISE</option>
+    <option value="rise">Indicators</option>
   </select>
   <button class="btn-dl" id="dl" title="Download the table as CSV" aria-label="Download the table as CSV"><svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg><span class="lbl">Download data</span></button>
 </div>
@@ -740,13 +739,12 @@ th.sortable.desc::after{content:" \2193";opacity:.8}
     </div>
     <div class="legend" id="legend"></div>
     <div class="maptip" id="maptip"></div>
-    <div class="mapnote" id="mapnote">A click opens the country profile. Ctrl and wheel zooms, double-click resets.</div>
   </section>
 
   <p class="disclaimer">The designations employed and the presentation of materials herein do not imply the expression of any opinion concerning the legal status of any region, country, territory, city or area or of its authorities, or concerning the delimitation of frontiers or boundaries.</p>
   </div>
 
-  <p class="claim" id="claim">Nine of 35 national instruments charge for a connection, and one sets a deadline for the operator to answer.</p>
+  <p class="claim" id="claim">Nine of 35 national rules charge for a connection and one fixes a deadline.</p>
 
   <section id="country" class="charts" role="tabpanel" aria-labelledby="tab-country" tabindex="0" hidden>
     <div class="ctrybar">
@@ -756,25 +754,25 @@ th.sortable.desc::after{content:" \2193";opacity:.8}
       <span class="sub" id="ctrymeta"></span>
     </div>
     <div class="chartgrid">
-      <div class="card wide"><h3>Renewable energy score, 2010 to 2023</h3><p class="unit">Score out of 100 · renewable energy pillar · 2010 to 2023</p><div class="cv" id="c-ctry-trend"></div><p class="src">Source: World Bank, Regulatory Indicators for Sustainable Energy, renewable energy pillar, out of 100.</p></div>
-      <div class="card"><h3>Regulatory frameworks</h3><div class="kv" id="k-frameworks"></div></div>
-      <div class="card"><h3>Grid and customers</h3><div class="kv" id="k-grid"></div></div>
-      <div class="card"><h3>Economy and governance</h3><div class="kv" id="k-econ"></div></div>
-      <div class="card wide"><h3>Score against regional and world medians</h3><p class="unit">Score out of 100 · renewable energy pillar · 2023</p><div class="cv" id="c-ctry-compare"></div><p class="src">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), median of the peer group.</p></div>
+      <div class="card wide"><h3>Renewable energy score, 2010 to 2023</h3><p class="unit">Score 0-100 · world · 2010 to 2023</p><div class="cv" id="c-ctry-trend"></div><p class="src">Source: World Bank, Regulatory Indicators for Sustainable Energy, renewable energy pillar, out of 100.</p></div>
+      <div class="card"><h3>Renewable energy frameworks, 2023</h3><div class="kv" id="k-frameworks"></div></div>
+      <div class="card"><h3>Grid and customers, 2023</h3><div class="kv" id="k-grid"></div></div>
+      <div class="card"><h3>Economy and governance, 2023</h3><div class="kv" id="k-econ"></div></div>
+      <div class="card wide"><h3>Score against regional and world medians</h3><p class="unit">Score 0-100 · 2023</p><div class="cv" id="c-ctry-compare"></div><p class="src">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), median of the peer group.</p></div>
     </div>
   </section>
 
   <section id="rise" class="charts" role="tabpanel" aria-labelledby="tab-rise" tabindex="0" hidden>
     <div class="chartgrid">
-      <div class="card wide"><h3>27 regulatory instruments by world median score</h3><p class="unit">Score out of 100 · world median · 2023</p><div class="cv tall2" id="c-instruments"></div><p class="src">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), median across the countries each instrument covers.</p></div>
-      <div class="card wide"><h3>Four pillars by world region</h3><p class="unit">Median score out of 100 · 2023</p><div class="cv" id="c-pillar-region"></div><p class="src">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), median score by region, out of 100.</p></div>
-      <div class="card"><h3>Distribution of renewable energy scores</h3><p class="unit">Countries · score out of 100 · 2023</p><div class="cv" id="c-dist"></div><p class="src">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023).</p></div>
-      <div class="card"><h3>Regulatory score against governance quality</h3><p class="unit">Score out of 100 against the regulatory quality index · bubble area is population</p><div class="cv" id="c-governance"></div><p class="src">Source: RISE (2023) and World Bank Worldwide Governance Indicators, regulatory quality, latest year. Bubble area is population.</p></div>
-      <div class="card wide"><h3>Twelve strongest and twelve weakest frameworks</h3><p class="unit">Score out of 100 · renewable energy pillar · 2023</p><div class="cv tall" id="c-topbottom"></div><p class="src">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), renewable energy pillar.</p></div>
+      <div class="card wide"><h3>Regulatory indicators by world median score, 2023</h3><p class="unit">Score 0-100 · world median · 2023</p><div class="cv tall2" id="c-instruments"></div><p class="src">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), median across the countries each instrument covers.</p></div>
+      <div class="card wide"><h3>Four pillars by world region</h3><p class="unit">Score 0-100 · countries · 2023</p><div class="cv" id="c-pillar-region"></div><p class="src">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), median score by region, out of 100.</p></div>
+      <div class="card"><h3>Distribution of renewable energy scores</h3><p class="unit">Score 0-100 · countries · 2023</p><div class="cv" id="c-dist"></div><p class="src">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023).</p></div>
+      <div class="card"><h3>Regulatory score against governance quality</h3><p class="unit">Score 0-100 · index -2.5 to 2.5 · bubble is population</p><div class="cv" id="c-governance"></div><p class="src">Source: RISE (2023) and World Bank Worldwide Governance Indicators, regulatory quality, latest year. Bubble area is population.</p></div>
+      <div class="card wide"><h3>Twelve strongest and twelve weakest frameworks</h3><p class="unit">Score 0-100 · 2023</p><div class="cv tall" id="c-topbottom"></div><p class="src">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), renewable energy pillar.</p></div>
     </div>
       <div class="card wide">
-        <h3>The instrument register</h3>
-        <p class="unit">Score out of 100 · economies scored, world median, regional spread · 2023</p>
+        <h3>Indicator score by world median and region, 2023</h3>
+        <p class="unit">Score 0-100 · world median and regional spread · 2023</p>
         <table class="regtable" id="rtbl">
           <thead><tr><th class="l">Instrument</th><th class="n">Economies</th><th class="n">World median</th><th class="n">Regional spread</th><th class="l">Region range</th><th class="l">Code</th></tr></thead>
           <tbody id="rtbody"></tbody>
@@ -786,18 +784,18 @@ th.sortable.desc::after{content:" \2193";opacity:.8}
 
   <section id="grid" class="charts" role="tabpanel" aria-labelledby="tab-grid" tabindex="0" hidden>
     <div class="chartgrid">
-      <div class="card"><h3>Highest transmission and distribution losses</h3><p class="unit">Losses as a share of output · per cent · latest year</p><div class="cv tall" id="c-loss-rank"></div><p class="src">Source: World Bank, World Development Indicators, electric power transmission and distribution losses as a share of output.</p></div>
-      <div class="card"><h3>Losses by world region</h3><p class="unit">Losses as a share of output · per cent · latest year</p><div class="cv tall" id="c-loss-region"></div><p class="src">Source: World Bank, World Development Indicators, median by region with the world median marked.</p></div>
-      <div class="card"><h3>Losses against electricity use per person</h3><p class="unit">Per cent against kWh per person · latest year · horizontal axis logarithmic</p><div class="cv" id="c-loss-use"></div><p class="src">Source: World Bank, World Development Indicators. The horizontal axis is logarithmic.</p></div>
-      <div class="card"><h3>Access rate by strength of framework</h3><p class="unit">Share of the population with access · per cent · 2023</p><div class="cv" id="c-access-bands"></div><p class="src">Source: World Bank, World Development Indicators and Regulatory Indicators for Sustainable Energy (2023).</p></div>
+      <div class="card"><h3>Transmission and distribution losses by country</h3><p class="unit">Per cent of output · 2024 to 2025</p><div class="cv tall" id="c-loss-rank"></div><p class="src">Source: World Bank, World Development Indicators, electric power transmission and distribution losses as a share of output.</p></div>
+      <div class="card"><h3>Losses by world region</h3><p class="unit">Per cent of output · 2024 to 2025</p><div class="cv tall" id="c-loss-region"></div><p class="src">Source: World Bank, World Development Indicators, median by region with the world median marked.</p></div>
+      <div class="card"><h3>Losses against electricity use per person</h3><p class="unit">Per cent against kWh per person · log scale · 2024 to 2025</p><div class="cv" id="c-loss-use"></div><p class="src">Source: World Bank, World Development Indicators. The horizontal axis is logarithmic.</p></div>
+      <div class="card"><h3>Access rate by strength of framework</h3><p class="unit">Per cent of population · 2024</p><div class="cv" id="c-access-bands"></div><p class="src">Source: World Bank, World Development Indicators and Regulatory Indicators for Sustainable Energy (2023).</p></div>
     </div>
   </section>
 
   <section id="govern" class="charts" role="tabpanel" aria-labelledby="tab-govern" tabindex="0" hidden>
     <div class="chartgrid">
-      <div class="card"><h3>Regulatory quality by world region</h3><p class="unit">Index from minus 2.5 to plus 2.5 · latest year</p><div class="cv" id="c-gov-region"></div><p class="src">Source: World Bank, Worldwide Governance Indicators, regulatory quality, median by region, scale of minus 2.5 to plus 2.5.</p></div>
-      <div class="card"><h3>Renewable share against network losses</h3><p class="unit">Per cent against per cent · latest year</p><div class="cv" id="c-re-loss"></div><p class="src">Source: World Bank, World Development Indicators, latest year per country.</p></div>
-      <div class="card wide"><h3>Regulatory score against gross capital formation</h3><p class="unit">Score out of 100 against per cent of GDP · latest year</p><div class="cv" id="c-invest"></div><p class="src">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023) and World Development Indicators, gross capital formation as a share of GDP.</p></div>
+      <div class="card"><h3>Regulatory quality by world region</h3><p class="unit">Index -2.5 to 2.5 · 2025</p><div class="cv" id="c-gov-region"></div><p class="src">Source: World Bank, Worldwide Governance Indicators, regulatory quality, median by region, scale of minus 2.5 to plus 2.5.</p></div>
+      <div class="card"><h3>Renewable share against network losses</h3><p class="unit">Per cent against per cent · 2024 to 2025</p><div class="cv" id="c-re-loss"></div><p class="src">Source: World Bank, World Development Indicators, latest year per country.</p></div>
+      <div class="card wide"><h3>Regulatory score against gross capital formation</h3><p class="unit">Score 0-100 against per cent of GDP · 2024</p><div class="cv" id="c-invest"></div><p class="src">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023) and World Development Indicators, gross capital formation as a share of GDP.</p></div>
     </div>
   </section>
 
@@ -807,7 +805,7 @@ th.sortable.desc::after{content:" \2193";opacity:.8}
     <div class="chartgrid">
       <div id="ui-root"></div>
       <div class="card wide">
-        <h3>Five mechanisms decide who connects</h3>
+        <h3>The five connection mechanisms</h3>
         <div class="prose">
           <p>A study step names the technical work that comes before a place in the queue, and it gives the operator a defined answer to produce. A deadline fixes how long that answer may take. A fee or a guarantee puts money on the request, which prices the wait and punishes a request that goes nowhere. A cap or a quota limits how much capacity may connect, at the site, in the band, or across the country. Status records whether the right applies today or waits on a commencement order.</p>
           <p>Nine of the 35 instruments charge for connection and one sets a deadline. Two name a study step. Ten cap capacity or impose a quota. Pakistan's open access rules wait on a moratorium.</p>
@@ -918,7 +916,7 @@ function buildKpis() {
     ["Regulatory instruments", fmtInt(META.instruments), "scored 0 to 100 in each country"],
     ["Median renewable score", fmt1(med(withRise.map(r => sc(r, RE_ALL)))), `out of 100, ${META.rise_year}`],
     ["Median grid losses", fmt1(med(losses)) + "%", "of electricity output"],
-    ["In weak frameworks", fmtMil(weakPop), `people, in the ${weak.length} countries below 40`],
+    ["Population in weak frameworks", fmtMil(weakPop), `people, in the ${weak.length} countries below 40`],
   ];
   $("#kpis").innerHTML = cards.map(([l, n, s]) =>
     `<div class="kpi"><div class="l">${l}</div><div class="n">${n}</div><div class="sub2">${s}</div></div>`).join("");
@@ -1511,12 +1509,12 @@ function downloadCSV() {
 }
 
 const TAB_CLAIM = {
-  table: "Every country with a regulatory score, a grid loss figure or a governance rating, sortable on any column. The map and the headline numbers sit here.",
-  country: "One country against its region and the world, with its renewable score traced back to 2010.",
-  rise: "Twenty seven regulatory instruments scored out of 100, and where each part of the world stands.",
-  grid: "Losses are the clearest measure of how a network performs before new capacity arrives.",
-  govern: "A country can write good rules and still fail to enforce them. These are the two measured side by side.",
-  clauses: "Thirty five national instruments, read against five mechanisms: study step, deadline, fee, cap, and whether the right is in force.",
+  clauses: "Nine of 35 national rules charge for a connection and one fixes a deadline.",
+  country: "Denmark reaches 89 of 100, the median country 33.",
+  grid: "41 countries lose more than 15% of their electricity before it reaches a customer.",
+  govern: "The best governed quarter of countries scores 45 points higher on renewables.",
+  table: "149 countries report grid losses, and 73 of them lose more than a tenth.",
+  rise: "The median renewable score sits at 33 of 100, the highest at 90.",
 };
 const PANELS = ["clauses", "country", "grid", "govern", "table", "rise"];
 let CURRENT = "clauses";
@@ -1531,7 +1529,8 @@ function showTab(id) {
   });
   const sel = document.getElementById("tabsel");
   if (sel) sel.value = id;
-  // claim band carries one page-level finding, set in the markup
+  const band = document.getElementById("claim");
+  if (band && TAB_CLAIM[id]) band.textContent = TAB_CLAIM[id];
 
   CURRENT = id;
   requestAnimationFrame(() => { paintPanel(id); resizeAll(); });

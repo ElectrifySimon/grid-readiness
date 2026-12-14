@@ -146,9 +146,9 @@ function Register() {
 
   return (
     <Card className={`border ${LINE} ${SURF} rounded-[3px] p-5`}>
-      <h3 className={`text-[13.5px] font-semibold ${INK}`}>Access rules against five indicators</h3>
+      <h3 className={`text-[13.5px] font-semibold ${INK}`}>National connection rules by mechanism, 2026</h3>
       <p className={`mt-1 mb-3 text-[11.5px] ${MUTED}`}>
-        35 national instruments · five connection mechanisms · read from the regulator or gazette that issued each
+        35 instruments · 5 mechanisms · 2026
       </p>
 
       <div className={`mb-3 flex flex-wrap gap-x-5 gap-y-1 text-[12.5px] ${MUTED}`}>
