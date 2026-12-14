@@ -594,6 +594,62 @@ tbody td{font-variant-numeric:tabular-nums}
 .chip.cap{border-color:#9ece6a;color:#9ece6a}
 .chip.clock{border-color:#bb9af7;color:#bb9af7}
 .chip.dormant{border-color:#f7768e;color:#f7768e}
+
+.cfilt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.cfilt button{font:inherit;font-size:12px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.cfilt button:hover{color:var(--ink);border-color:var(--ink)}
+.cfilt button.on{background:var(--accent);border-color:var(--accent);color:#0b0f14;font-weight:600}
+.regtable th.c,.regtable td.c{text-align:center}
+.tick{color:var(--accent);font-weight:700;font-size:15px;line-height:1}
+.dash{color:var(--muted);opacity:.45}
+.yes{color:var(--muted);font-size:12.5px}
+.no{color:#f7768e;font-weight:600;font-size:12.5px}
+th.sortable{cursor:pointer;user-select:none;white-space:nowrap}
+th.sortable:hover{color:var(--ink)}
+th.sortable.asc::after{content:" \2191";opacity:.8}
+th.sortable.desc::after{content:" \2193";opacity:.8}
+.instr{font-weight:600;color:var(--ink)}
+.s.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+#ctbl{table-layout:fixed;width:100%}
+#ctbl col.c1{width:11%}#ctbl col.c2{width:37%}#ctbl col.c3,#ctbl col.c4,#ctbl col.c5,#ctbl col.c6,#ctbl col.c7{width:6%}
+#ctbl col.c8{width:9%}#ctbl col.c9{width:13%}
+#ctbl td{vertical-align:top;overflow-wrap:anywhere}
+#ctbl td.l{padding-right:10px}
+#clauses .card.wide{overflow-x:auto}
+
+#ctbl th.sortable{white-space:normal}
+#ctbl a{overflow-wrap:anywhere;word-break:break-word}
+#ctbl td,#ctbl th{min-width:0}
+#ctbl .s.clamp{overflow-wrap:anywhere}
+
+#ctbl{width:100%!important;max-width:100%!important}
+#ctbl .s,#ctbl .s.clamp{display:block;white-space:normal;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+#ctbl td,#ctbl th{word-break:normal}
+
+#clauses .chartgrid{grid-template-columns:minmax(0,1fr)}
+#clauses .chartgrid > *{min-width:0}
+#ctbl{table-layout:fixed;width:100%;min-width:0}
+
+#ctbl th,#ctbl td{box-sizing:border-box}
+#ctbl th:nth-child(1){width:13%}
+#ctbl th:nth-child(2){width:39%}
+#ctbl th:nth-child(7){width:12%}
+#ctbl th:nth-child(8){width:14%}
+#ctbl th.c{font-size:11px;line-height:1.25;padding-left:4px;padding-right:4px}
+
+#ctbl a{display:block;overflow-wrap:anywhere;word-break:break-word;font-size:12px}
+
+#ctbl a.instr{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+#ctbl a.instr:hover{color:var(--accent);border-color:var(--accent)}
+#ctbl .src{display:block;margin-top:5px;font-size:11px;color:var(--muted);white-space:normal;overflow-wrap:anywhere}
+
+#ctbl thead th,#ctbl tbody td{overflow:hidden}
+#ctbl td.l{white-space:normal}
+
+#ctbl td{padding:8px 10px}
+#ctbl .s.clamp{line-height:1.42;max-height:2.84em;overflow:hidden}
+#ctbl .src{margin-top:4px}
 </style>
 </head>
 
@@ -605,7 +661,7 @@ tbody td{font-variant-numeric:tabular-nums}
     <div class="brand"><span class="mark" aria-hidden="true">GR</span>
       <div class="brand-text">
         <h1>Grid Readiness</h1>
-        <p class="subtitle">Twenty seven regulatory instruments, grid performance and governance, measured across 217 countries</p>
+        <p class="subtitle">Access rules in 35 countries, regulatory scores and grid performance across 217</p>
       </div>
     </div>
     <button class="themebtn" id="theme" aria-label="Switch theme">
@@ -615,22 +671,20 @@ tbody td{font-variant-numeric:tabular-nums}
 
   <div class="tabrow">
   <nav class="tabs" role="tablist" aria-label="Views">
-    <button class="tab on" id="tab-table" role="tab" aria-selected="true" aria-controls="tblwrap"><svg class="ic" aria-hidden="true"><use href="#i-table-2"></use></svg>Table</button>
+    <button class="tab on" id="tab-clauses" role="tab" aria-selected="true" aria-controls="clauses"><svg class="ic" aria-hidden="true"><use href="#i-calendar-check"></use></svg>Access rules</button>
     <button class="tab" id="tab-country" role="tab" aria-selected="false" aria-controls="country"><svg class="ic" aria-hidden="true"><use href="#i-globe-2"></use></svg>Country</button>
-    <button class="tab" id="tab-rules" role="tab" aria-selected="false" aria-controls="rules"><svg class="ic" aria-hidden="true"><use href="#i-calendar-check"></use></svg>Regulation</button>
     <button class="tab" id="tab-grid" role="tab" aria-selected="false" aria-controls="grid"><svg class="ic" aria-hidden="true"><use href="#i-plug-zap"></use></svg>Grid</button>
     <button class="tab" id="tab-govern" role="tab" aria-selected="false" aria-controls="govern"><svg class="ic" aria-hidden="true"><use href="#i-gauge"></use></svg>Governance</button>
-    <button class="tab" id="tab-register" role="tab" aria-selected="false" aria-controls="register"><svg class="ic" aria-hidden="true"><use href="#i-layers"></use></svg>Register</button>
-    <button class="tab" id="tab-clauses" role="tab" aria-selected="false" aria-controls="clauses"><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>Rules in force</button>
+    <button class="tab" id="tab-table" role="tab" aria-selected="false" aria-controls="tblwrap"><svg class="ic" aria-hidden="true"><use href="#i-table-2"></use></svg>Table</button>
+    <button class="tab" id="tab-rise" role="tab" aria-selected="false" aria-controls="rise"><svg class="ic" aria-hidden="true"><use href="#i-layers"></use></svg>RISE</button>
   </nav>
   <select class="tabsel" id="tabsel" aria-label="Choose a view">
-    <option value="table">Table</option>
+    <option value="clauses">Access rules</option>
     <option value="country">Country</option>
-    <option value="rules">Regulation</option>
     <option value="grid">Grid</option>
     <option value="govern">Governance</option>
-    <option value="register">Register</option>
-    <option value="clauses">Rules in force</option>
+    <option value="table">Table</option>
+    <option value="rise">RISE</option>
   </select>
   <button class="btn-dl" id="dl" title="Download the table as CSV" aria-label="Download the table as CSV"><svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg><span class="lbl">Download data</span></button>
 </div>
@@ -674,13 +728,22 @@ tbody td{font-variant-numeric:tabular-nums}
     </div>
   </section>
 
-  <section id="rules" class="charts" role="tabpanel" aria-labelledby="tab-rules" tabindex="0" hidden>
+  <section id="rise" class="charts" role="tabpanel" aria-labelledby="tab-rise" tabindex="0" hidden>
     <div class="chartgrid">
       <div class="card wide"><h3>The 27 instruments, ranked by world median</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), median across the countries each instrument covers.</p><div class="cv tall2" id="c-instruments"></div></div>
       <div class="card wide"><h3>Four pillars by region</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), median score by region, out of 100.</p><div class="cv" id="c-pillar-region"></div></div>
       <div class="card"><h3>How the renewable scores are distributed</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023).</p><div class="cv" id="c-dist"></div></div>
       <div class="card"><h3>Rules against enforcement capacity</h3><p class="note">Source: RISE (2023) and World Bank Worldwide Governance Indicators, regulatory quality, latest year. Bubble area is population.</p><div class="cv" id="c-governance"></div></div>
       <div class="card wide"><h3>Twelve strongest and twelve weakest frameworks</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), renewable energy pillar.</p><div class="cv tall" id="c-topbottom"></div></div>
+    </div>
+      <div class="card wide">
+        <h3>The instrument register</h3>
+        <p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023). Coverage is the number of economies scored, median is the world median score, spread is the gap between the highest and lowest regional median, both out of 100.</p>
+        <table class="regtable" id="rtbl">
+          <thead><tr><th class="l">Instrument</th><th class="n">Economies</th><th class="n">World median</th><th class="n">Regional spread</th><th class="l">Region range</th><th class="l">Code</th></tr></thead>
+          <tbody id="rtbody"></tbody>
+        </table>
+      </div>
     </div>
   </section>
 
@@ -701,27 +764,24 @@ tbody td{font-variant-numeric:tabular-nums}
     </div>
   </section>
 
-  <section id="register" class="charts" role="tabpanel" aria-labelledby="tab-register" tabindex="0" hidden>
-    <div class="chartgrid">
-      <div class="card wide">
-        <h3>The instrument register</h3>
-        <p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023). Coverage is the number of economies scored, median is the world median score, spread is the gap between the highest and lowest regional median, both out of 100.</p>
-        <table class="regtable" id="rtbl">
-          <thead><tr><th class="l">Instrument</th><th class="n">Economies</th><th class="n">World median</th><th class="n">Regional spread</th><th class="l">Region range</th><th class="l">Code</th></tr></thead>
-          <tbody id="rtbody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
+  
 
-    <section id="clauses" class="charts" role="tabpanel" aria-labelledby="tab-clauses" tabindex="0" hidden>
+    <section id="clauses" class="charts" role="tabpanel" aria-labelledby="tab-clauses" tabindex="0">
     <div class="chartgrid">
       <div class="card wide">
-        <h3>What thirty five regulators actually changed</h3>
-        <p class="note">Source: the instrument named in each row, taken from the regulator or the official gazette that issued it. Dates are the decision date or the date of entry into force, as stated in the source.</p>
+        <h3>Access rules against five indicators</h3>
+        <p class="note">Every row is a national instrument, read from the regulator or the official gazette that issued it. The five indicator columns are the mechanisms that decide who gets connected and how long it takes. Click a column heading to sort, or a filter to narrow the table.</p>
         <div id="csum" class="csum"></div>
+        <div class="cfilt" id="cfilt" role="group" aria-label="Filter rows">
+          <button data-k="all" class="on">All</button>
+          <button data-k="study">Study step</button>
+          <button data-k="clock">Deadline</button>
+          <button data-k="fee">Fee or guarantee</button>
+          <button data-k="cap">Cap or quota</button>
+          <button data-k="dormant">Not in force</button>
+        </div>
         <table class="regtable" id="ctbl">
-          <thead><tr><th class="l">Country</th><th class="l">Instrument</th><th class="l">What it changes</th><th class="l">Access model</th><th class="l">Status</th><th class="l">Date</th><th class="l">Source</th></tr></thead>
+          <thead><tr><th class="l sortable" data-s="country">Country</th><th class="l sortable" data-s="instrument">Instrument and what it changes</th><th class="c sortable" data-s="study">Study<br>step</th><th class="c sortable" data-s="clock">Dead<br>line</th><th class="c sortable" data-s="fee">Fee</th><th class="c sortable" data-s="cap">Cap</th><th class="c sortable" data-s="dormant">In<br>force</th><th class="l sortable" data-s="date">Date</th></tr></thead>
           <tbody id="ctbody"></tbody>
         </table>
       </div>
@@ -738,7 +798,7 @@ tbody td{font-variant-numeric:tabular-nums}
     </div>
   </section>
 
-<div class="tblwrap" id="tblwrap" role="tabpanel" aria-labelledby="tab-table" tabindex="0">
+<div class="tblwrap" id="tblwrap" role="tabpanel" aria-labelledby="tab-table" tabindex="0" hidden>
     <table id="tbl">
       <thead id="thead"></thead><tbody id="tbody"></tbody>
     </table>
@@ -1220,26 +1280,58 @@ function drawCountry(iso) {
 }
 
 
+const CK = ["study","clock","fee","cap","dormant"];
+const CLAB = {study:"study step", clock:"deadline", fee:"fee or guarantee", cap:"cap or quota", dormant:"not yet in force"};
+let CFILT = "all", CSORT = "country", CDIR = 1;
+function cSortRows(rows) {
+  const g = r => {
+    if (CSORT === "country") return r.country;
+    if (CSORT === "instrument") return r.instrument;
+    if (CSORT === "date") return r.date;
+    return (r.flags && r.flags[CSORT]) ? 0 : 1;
+  };
+  return rows.slice().sort((a, b) => {
+    const x = g(a), y = g(b);
+    if (typeof x === "number") return (x - y) * CDIR;
+    return String(x).localeCompare(String(y)) * CDIR;
+  });
+}
 function buildClauses() {
   const tb = document.getElementById("ctbody");
   if (!tb) return;
-  const rows = (window.GRIDRULES && window.GRIDRULES.rules) || [];
-  const LABS = {study:"study step", clock:"deadline", fee:"fee or guarantee", cap:"cap or quota", dormant:"not yet in force"};
-  const keys = Object.keys(LABS);
-  const counts = {}; keys.forEach(k => counts[k] = rows.filter(r => r.flags && r.flags[k]).length);
-  const host = document.getElementById("csum");
-  if (host) host.innerHTML = keys.filter(k => counts[k]).map(k => `<span class="cs"><b>${counts[k]}</b> of ${rows.length} ${LABS[k]}</span>`).join("");
+  const all = (window.GRIDRULES && window.GRIDRULES.rules) || [];
+  const head = document.getElementById("csum");
+  if (head) head.innerHTML = CK.filter(k => all.filter(r => r.flags && r.flags[k]).length)
+    .map(k => `<span class="cs"><b>${all.filter(r => r.flags && r.flags[k]).length}</b> of ${all.length} ${CLAB[k]}</span>`).join("");
+  const rows = cSortRows(CFILT === "all" ? all : all.filter(r => r.flags && r.flags[CFILT]));
+  const tick = v => v ? `<span class="tick" aria-label="yes">&#10003;</span>` : `<span class="dash" aria-hidden="true">&#183;</span>`;
   tb.innerHTML = rows.map(r => {
-    const chips = keys.filter(k => r.flags && r.flags[k]).map(k => `<span class="chip ${k}">${LABS[k]}</span>`).join("");
+    const f = r.flags || {};
     return `<tr>
     <td class="l"><b>${r.country}</b></td>
-    <td class="l">${r.instrument}<br><span class="s">${r.kind}</span></td>
-    <td class="l">${r.changes}</td>
-    <td class="l">${r.model}${chips ? `<div class="chips">${chips}</div>` : ""}</td>
-    <td class="l">${r.status}</td>
-    <td class="l">${r.date}</td>
-    <td class="l"><a href="${r.url}" target="_blank" rel="noopener">${r.source}</a></td></tr>`;
+    <td class="l"><a class="instr" href="${r.url}" target="_blank" rel="noopener">${r.instrument}</a><br><span class="s clamp">${r.changes}</span><br><span class="src">${r.source}</span></td>
+    <td class="c">${tick(f.study)}</td>
+    <td class="c">${tick(f.clock)}</td>
+    <td class="c">${tick(f.fee)}</td>
+    <td class="c">${tick(f.cap)}</td>
+    <td class="c">${f.dormant ? '<span class="no">no</span>' : '<span class="yes">yes</span>'}</td>
+    <td class="l">${r.date}</td></tr>`;
   }).join("");
+  const filt = document.getElementById("cfilt");
+  if (filt && !filt.dataset.wired) {
+    filt.dataset.wired = "1";
+    filt.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      filt.querySelectorAll("button").forEach(x => x.classList.remove("on"));
+      b.classList.add("on"); CFILT = b.dataset.k; buildClauses();
+    }));
+    document.querySelectorAll("#ctbl th.sortable").forEach(th => th.addEventListener("click", () => {
+      const k = th.dataset.s;
+      CSORT === k ? (CDIR *= -1) : (CSORT = k, CDIR = 1);
+      document.querySelectorAll("#ctbl th.sortable").forEach(x => x.classList.remove("asc", "desc"));
+      th.classList.add(CDIR === 1 ? "asc" : "desc");
+      buildClauses();
+    }));
+  }
 }
 
 function buildRegister() {
@@ -1320,16 +1412,15 @@ function downloadCSV() {
 }
 
 const TAB_CLAIM = {
-  table: "Every country with a regulatory score, a grid loss figure or a governance rating, sortable on any column.",
+  table: "Every country with a regulatory score, a grid loss figure or a governance rating, sortable on any column. The map and the headline numbers sit here.",
   country: "One country against its region and the world, with its renewable score traced back to 2010.",
-  rules: "Twenty seven regulatory instruments scored out of 100, and where each part of the world stands.",
+  rise: "Twenty seven regulatory instruments scored out of 100, and where each part of the world stands.",
   grid: "Losses are the clearest measure of how a network performs before new capacity arrives.",
   govern: "A country can write good rules and still fail to enforce them. These are the two measured side by side.",
-  register: "The instrument list itself: coverage, world median, and how far the regions diverge.",
-  clauses: "What thirty five regulators actually wrote: the instrument, what it changes, and the access model it creates.",
+  clauses: "Thirty five national instruments, read against five mechanisms: study step, deadline, fee, cap, and whether the right is in force.",
 };
-const PANELS = ["table", "country", "rules", "grid", "govern", "register", "clauses"];
-let CURRENT = "table";
+const PANELS = ["clauses", "country", "grid", "govern", "table", "rise"];
+let CURRENT = "clauses";
 function showTab(id) {
   PANELS.forEach(p => {
     const sec = document.getElementById(p), btn = document.getElementById("tab-" + p), on = p === id;
@@ -1348,12 +1439,11 @@ function showTab(id) {
 }
 const PANEL_DRAW = {
   country: () => { const s = document.getElementById("ctrysel"); if (s && s.value) drawCountry(s.value); },
-  rules: () => { drawInstruments(); drawPillarRegion(); drawDistribution(); drawGovernance(); drawTopBottom(); },
+  rise: () => { drawInstruments(); drawPillarRegion(); drawDistribution(); drawGovernance(); drawTopBottom(); buildRegister(); },
   grid: () => { drawLossRank(); drawLossRegion(); drawLossUse(); drawAccessBands(); },
   govern: () => { drawGovRegion(); drawReVsLosses(); drawInvestment(); },
-  register: () => buildRegister(),
   clauses: () => buildClauses(),
-  table: () => {},
+  table: () => { drawMap(); },
 };
 function paintPanel(id) { const f = PANEL_DRAW[id]; if (f) f(); }
 function paintAll() { buildKpis(); buildTable(); paintPanel(CURRENT); }
@@ -1388,7 +1478,7 @@ function boot() {
   drawMap();
   initCountryPicker();
   buildTable();
-  showTab("table");
+  showTab("clauses");
   window.addEventListener("resize", resizeAll);
   document.fonts.ready.then(() => { paintPanel(CURRENT); resizeAll(); });
 }
