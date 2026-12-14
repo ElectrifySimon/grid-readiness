@@ -5,6 +5,7 @@ import datetime, json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent
 data = json.loads((ROOT / "data" / "dashboard.json").read_text())
 geo = json.loads((ROOT / "data" / "countries.geo.json").read_text())
+data["rules"] = json.loads((ROOT / "data" / "clauses.json").read_text())
 
 compact = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
 body = ("window.GRIDRULES=" + compact(data) + ";\n"

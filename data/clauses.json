@@ -1,0 +1,57 @@
+[
+ {
+  "iso": "GBR", "country": "United Kingdom",
+  "instrument": "Connections Reform Package (TM04+), Ofgem decision",
+  "kind": "Regulator decision, code modifications CM095, CMP434 and CMP435",
+  "changes": "Connection requests are judged against ready and needed criteria before a capacity offer is made, replacing first-come-first-served queueing at transmission level. Gate 2 Criteria Methodology decides which projects proceed.",
+  "model": "Access allocation reform",
+  "status": "Decision taken",
+  "date": "15 April 2025",
+  "source": "Ofgem, Decision on Connections Reform Package (TM04+)",
+  "url": "https://www.ofgem.gov.uk/decision/decision-connections-reform-package-tm04"
+ },
+ {
+  "iso": "ESP", "country": "Spain",
+  "instrument": "Real Decreto 1183/2020 on access and connection to the transmission and distribution grids",
+  "kind": "Royal decree",
+  "changes": "Creates a single permit route for grid access and connection, with capacity allocated by public procedure. Brings Article 33 of the Electricity Sector Act into force, seven years after approval. Implementing detail left to a CNMC circular.",
+  "model": "Permit and capacity allocation",
+  "status": "In force",
+  "date": "31 December 2020",
+  "source": "Clifford Chance, Key elements of the Spanish Royal Decree on access and connection to the grids",
+  "url": "https://www.cliffordchance.com/briefings/2021/01/key-elements-of-the-spanish-royal-decree-on-access-and-connectio.html"
+ },
+ {
+  "iso": "AUS", "country": "Australia",
+  "instrument": "Flexible export limits, AER final response and proposed actions",
+  "kind": "Regulator position, under the ESB Consumer Energy Resources Implementation Plan",
+  "changes": "Sets the regulatory arrangements for flexible export limits, the dynamic operating envelope used for small-scale solar and storage in the National Electricity Market: connection agreements, capacity allocation, notification periods, the communication protocol and consumer protections.",
+  "model": "Dynamic operating envelope",
+  "status": "Policy settled, implementation ongoing",
+  "date": "July 2023",
+  "source": "Australian Energy Regulator, Flexible Export Limits, final response and proposed actions",
+  "url": "https://www.aer.gov.au/system/files/Flexible%20Export%20limits%20Final%20Response%20-%20July%202023_1.pdf"
+ },
+ {
+  "iso": "BRA", "country": "Brazil",
+  "instrument": "Resolucao Normativa ANEEL 1.059 of 7 February 2023",
+  "kind": "Regulator resolution",
+  "changes": "Aligns ANEEL rules with Law 14.300 of 7 January 2022 and consolidates the rules for micro and mini distributed generation and the shared generation compensation system into the general supply conditions, Resolucao Normativa 1.000/2021. Replaces the framework set by RN 687/2015 and RN 786/2017.",
+  "model": "Compensation with a right to connect",
+  "status": "In force",
+  "date": "7 February 2023",
+  "source": "ANEEL, Micro and mini distributed generation",
+  "url": "https://www.gov.br/aneel/pt-br/assuntos/geracao-distribuida"
+ },
+ {
+  "iso": "IND", "country": "India",
+  "instrument": "CERC Grant of Connectivity, Long-term Access and Medium-term Open Access in inter-State transmission, Regulations",
+  "kind": "Regulator regulations, subsequently amended",
+  "changes": "Sets the procedure for applying for inter-state transmission connectivity and for long-term and medium-term access, including how applications are processed and the conditions attached to a grant. Later amendments build the general network access regime on top.",
+  "model": "Connectivity and access rights",
+  "status": "In force, amended",
+  "date": "7 August 2009",
+  "source": "India Transmission Portal, CERC Grant of Connectivity Regulations",
+  "url": "https://indiatransmission.org/sub_modules/Regulatory/Grant%20of%20Connectivity%20Regulations"
+ }
+]

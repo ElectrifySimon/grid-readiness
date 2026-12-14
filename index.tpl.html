@@ -611,6 +611,7 @@ tbody td{font-variant-numeric:tabular-nums}
     <button class="tab" id="tab-grid" role="tab" aria-selected="false" aria-controls="grid"><svg class="ic" aria-hidden="true"><use href="#i-plug-zap"></use></svg>Grid</button>
     <button class="tab" id="tab-govern" role="tab" aria-selected="false" aria-controls="govern"><svg class="ic" aria-hidden="true"><use href="#i-gauge"></use></svg>Governance</button>
     <button class="tab" id="tab-register" role="tab" aria-selected="false" aria-controls="register"><svg class="ic" aria-hidden="true"><use href="#i-layers"></use></svg>Register</button>
+    <button class="tab" id="tab-clauses" role="tab" aria-selected="false" aria-controls="clauses"><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>Rules in force</button>
   </nav>
   <select class="tabsel" id="tabsel" aria-label="Choose a view">
     <option value="table">Table</option>
@@ -619,6 +620,7 @@ tbody td{font-variant-numeric:tabular-nums}
     <option value="grid">Grid</option>
     <option value="govern">Governance</option>
     <option value="register">Register</option>
+    <option value="clauses">Rules in force</option>
   </select>
   <button class="btn-dl" id="dl" title="Download the table as CSV" aria-label="Download the table as CSV"><svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg><span class="lbl">Download data</span></button>
 </div>
@@ -702,7 +704,30 @@ tbody td{font-variant-numeric:tabular-nums}
     </div>
   </section>
 
-  <div class="tblwrap" id="tblwrap" role="tabpanel" aria-labelledby="tab-table" tabindex="0">
+    <section id="clauses" class="charts" role="tabpanel" aria-labelledby="tab-clauses" tabindex="0" hidden>
+    <div class="chartgrid">
+      <div class="card wide">
+        <h3>What five regulators actually changed</h3>
+        <p class="note">Source: the instrument named in each row, as published by Ofgem, the Spanish government, the Australian Energy Regulator, ANEEL and CERC. Dates are the date of the decision or of entry into force, as stated in the source.</p>
+        <table class="regtable" id="ctbl">
+          <thead><tr><th class="l">Country</th><th class="l">Instrument</th><th class="l">What it changes</th><th class="l">Access model</th><th class="l">Status</th><th class="l">Date</th><th class="l">Source</th></tr></thead>
+          <tbody id="ctbody"></tbody>
+        </table>
+      </div>
+      <div class="card wide">
+        <h3>How to read the register</h3>
+        <div class="kv">
+          <div class="kvrow"><span class="k">Unit of record</span><span class="v">one instrument, one row</span></div>
+          <div class="kvrow"><span class="k">Access model</span><span class="v">firm, capacity-limited, time-limited, dynamic envelope, or permit-based</span></div>
+          <div class="kvrow"><span class="k">Status</span><span class="v">proposed, decision taken, in force, amended, repealed</span></div>
+          <div class="kvrow"><span class="k">Next batch</span><span class="v">Kenya, South Africa, Chile, Morocco, Ukraine</span></div>
+        </div>
+        <p class="note">Source: register design set for this page. Five of 217 countries are covered so far, from primary documents only.</p>
+      </div>
+    </div>
+  </section>
+
+<div class="tblwrap" id="tblwrap" role="tabpanel" aria-labelledby="tab-table" tabindex="0">
     <table id="tbl">
       <thead id="thead"></thead><tbody id="tbody"></tbody>
     </table>
@@ -1181,6 +1206,21 @@ function drawCountry(iso) {
   }));
 }
 
+
+function buildClauses() {
+  const tb = document.getElementById("ctbody");
+  if (!tb) return;
+  const rows = (window.GRIDRULES && window.GRIDRULES.rules) || [];
+  tb.innerHTML = rows.map(r => `<tr>
+    <td class="l"><b>${r.country}</b></td>
+    <td class="l">${r.instrument}<br><span class="s">${r.kind}</span></td>
+    <td class="l">${r.changes}</td>
+    <td class="l">${r.model}</td>
+    <td class="l">${r.status}</td>
+    <td class="l">${r.date}</td>
+    <td class="l"><a href="${r.url}" target="_blank" rel="noopener">${r.source}</a></td></tr>`).join("");
+}
+
 function buildRegister() {
   const tb = document.getElementById("rtbody");
   if (!tb) return;
@@ -1265,8 +1305,9 @@ const TAB_CLAIM = {
   grid: "Losses are the clearest measure of how a network performs before new capacity arrives.",
   govern: "A country can write good rules and still fail to enforce them. These are the two measured side by side.",
   register: "The instrument list itself: coverage, world median, and how far the regions diverge.",
+  clauses: "What five regulators actually wrote: the instrument, what it changes, and the access model it creates.",
 };
-const PANELS = ["table", "country", "rules", "grid", "govern", "register"];
+const PANELS = ["table", "country", "rules", "grid", "govern", "register", "clauses"];
 let CURRENT = "table";
 function showTab(id) {
   PANELS.forEach(p => {
@@ -1290,6 +1331,7 @@ const PANEL_DRAW = {
   grid: () => { drawLossRank(); drawLossRegion(); drawLossUse(); drawAccessBands(); },
   govern: () => { drawGovRegion(); drawReVsLosses(); drawInvestment(); },
   register: () => buildRegister(),
+  clauses: () => buildClauses(),
   table: () => {},
 };
 function paintPanel(id) { const f = PANEL_DRAW[id]; if (f) f(); }
