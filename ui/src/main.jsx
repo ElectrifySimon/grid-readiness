@@ -6,6 +6,9 @@ import {
 } from "@etherealui/react";
 import "./index.css";
 
+const FLAGS = () => (window.GRIDRULES && window.GRIDRULES.flags) || {};
+const flagOf = iso => FLAGS()[iso] || "";
+
 const MECH = [
   { k: "study", label: "Study step", phrase: "name a study step", yes: "a named study before the queue", no: "none set in this instrument" },
   { k: "clock", label: "Deadline", phrase: "fix a deadline", yes: "a fixed period for the operator answer", no: "none fixed" },
@@ -29,7 +32,13 @@ function Row({ r, onOpen }) {
       tabIndex={0}
       aria-label={`${r.country}, ${r.instrument}`}
     >
-      <td className={`py-2.5 pr-3 pl-3 align-top font-semibold ${INK}`}>{r.country}</td>
+      <td className={`py-2.5 pr-3 pl-3 align-top font-semibold ${INK}`}>
+        <span className="flex items-center gap-2">
+          {flagOf(r.iso) && <img src={flagOf(r.iso)} alt="" width="19" height="13" loading="lazy"
+            className="h-[13px] w-[19px] shrink-0 rounded-[2px] object-cover ring-1 ring-black/30" />}
+          {r.country}
+        </span>
+      </td>
       <td className={`py-2.5 pr-3 align-top ${INK}`}>{r.short || r.instrument}</td>
       {MECH.map(m => (
         <td key={m.k} className="py-2.5 text-center align-top">
@@ -52,7 +61,11 @@ function MobileRow({ r, onOpen }) {
       onClick={() => onOpen(r)}
     >
       <div className="flex items-baseline justify-between gap-2">
-        <span className={`text-[13.5px] font-semibold ${INK}`}>{r.country}</span>
+        <span className={`flex items-center gap-2 text-[13.5px] font-semibold ${INK}`}>
+          {flagOf(r.iso) && <img src={flagOf(r.iso)} alt="" width="19" height="13" loading="lazy"
+            className="h-[13px] w-[19px] shrink-0 rounded-[2px] object-cover ring-1 ring-black/30" />}
+          {r.country}
+        </span>
         <span className={`text-[11px] ${MUTED}`}>{r.year || ""}</span>
       </div>
       <div className={`mt-0.5 text-[12.5px] leading-snug ${INK}`}>{r.short || r.instrument}</div>
@@ -79,7 +92,10 @@ function Detail({ r, onClose }) {
       <DialogContent className={`max-h-[86vh] max-w-[720px] overflow-y-auto border ${LINE} ${SURF} ${INK} p-6`}>
         {r && (
           <div>
-            <p className="mb-1 text-[11px] uppercase tracking-[0.09em] text-[color:var(--accent)]">{r.country}</p>
+            <p className="mb-1 flex items-center gap-2 text-[11px] uppercase tracking-[0.09em] text-[color:var(--accent)]">
+              {flagOf(r.iso) && <img src={flagOf(r.iso)} alt="" width="19" height="13" className="h-[13px] w-[19px] rounded-[2px] object-cover ring-1 ring-black/30" />}
+              {r.country}
+            </p>
             <h2 className={`text-[19px] font-semibold leading-snug ${INK}`}>{r.instrument}</h2>
             <p className={`mt-1 mb-4 text-[12px] ${MUTED}`}>{r.kind}</p>
             <div className={`grid grid-cols-1 gap-4 border-y ${LINE} py-4 sm:grid-cols-2`}>
