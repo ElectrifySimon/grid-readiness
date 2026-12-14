@@ -1,0 +1,127 @@
+  <header class="masthead">
+    <div class="brand"><span class="mark" aria-hidden="true">GR</span>
+      <div class="brand-text">
+        <h1>Grid Readiness</h1>
+        <p class="subtitle">Twenty seven regulatory instruments, grid performance and governance, measured across 217 countries</p>
+      </div>
+    </div>
+    <button class="themebtn" id="theme" aria-label="Switch theme">
+      <span id="theme-i" aria-hidden="true"><svg class="ic"><use href="#i-moon"></use></svg></span><span id="theme-t">Dark</span>
+    </button>
+  </header>
+
+  <div class="tabrow">
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button class="tab on" id="tab-table" role="tab" aria-selected="true" aria-controls="tblwrap"><svg class="ic" aria-hidden="true"><use href="#i-table-2"></use></svg>Table</button>
+    <button class="tab" id="tab-country" role="tab" aria-selected="false" aria-controls="country"><svg class="ic" aria-hidden="true"><use href="#i-globe-2"></use></svg>Country</button>
+    <button class="tab" id="tab-rules" role="tab" aria-selected="false" aria-controls="rules"><svg class="ic" aria-hidden="true"><use href="#i-calendar-check"></use></svg>Regulation</button>
+    <button class="tab" id="tab-grid" role="tab" aria-selected="false" aria-controls="grid"><svg class="ic" aria-hidden="true"><use href="#i-plug-zap"></use></svg>Grid</button>
+    <button class="tab" id="tab-govern" role="tab" aria-selected="false" aria-controls="govern"><svg class="ic" aria-hidden="true"><use href="#i-gauge"></use></svg>Governance</button>
+    <button class="tab" id="tab-register" role="tab" aria-selected="false" aria-controls="register"><svg class="ic" aria-hidden="true"><use href="#i-layers"></use></svg>Register</button>
+  </nav>
+  <select class="tabsel" id="tabsel" aria-label="Choose a view">
+    <option value="table">Table</option>
+    <option value="country">Country</option>
+    <option value="rules">Regulation</option>
+    <option value="grid">Grid</option>
+    <option value="govern">Governance</option>
+    <option value="register">Register</option>
+  </select>
+  <button class="btn-dl" id="dl" title="Download the table as CSV" aria-label="Download the table as CSV"><svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg><span class="lbl">Download data</span></button>
+</div>
+
+  <div id="overview">
+  <section class="kpis" id="kpis" aria-label="Headline numbers"></section>
+
+  <section class="mapwrap" aria-label="World map of the renewable energy regulatory score">
+    <div id="c-map"></div>
+    <div class="mapbar" role="toolbar" aria-label="Map filters">
+      <div class="seg" role="group" aria-label="Renewable energy score">
+        <button data-f="all" class="on">All</button>
+        <button data-f="scored">Scored</button>
+        <button data-f="high">60 or above</button>
+        <button data-f="low">Below 60</button>
+      </div>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="maptip" id="maptip"></div>
+    <div class="mapnote" id="mapnote">Click a country to open its profile. Ctrl and wheel zooms; double-click restores the view.</div>
+  </section>
+
+  <p class="disclaimer">The designations employed and the presentation of materials herein do not imply the expression of any opinion concerning the legal status of any region, country, territory, city or area or of its authorities, or concerning the delimitation of frontiers or boundaries.</p>
+  </div>
+
+  <p class="claim" id="claim"></p>
+
+  <section id="country" class="charts" role="tabpanel" aria-labelledby="tab-country" tabindex="0" hidden>
+    <div class="ctrybar">
+      <label for="ctrysel">Country</label>
+      <select id="ctrysel"></select>
+      <span class="badge" id="ctrybadge"></span>
+      <span class="sub" id="ctrymeta"></span>
+    </div>
+    <div class="chartgrid">
+      <div class="card wide"><h3>Renewable energy score since 2010</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy, renewable energy pillar, out of 100.</p><div class="cv" id="c-ctry-trend"></div></div>
+      <div class="card"><h3>Regulatory frameworks</h3><div class="kv" id="k-frameworks"></div></div>
+      <div class="card"><h3>Grid and customers</h3><div class="kv" id="k-grid"></div></div>
+      <div class="card"><h3>Economy and governance</h3><div class="kv" id="k-econ"></div></div>
+      <div class="card wide"><h3>Country against region and world</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), median of the peer group.</p><div class="cv" id="c-ctry-compare"></div></div>
+    </div>
+  </section>
+
+  <section id="rules" class="charts" role="tabpanel" aria-labelledby="tab-rules" tabindex="0" hidden>
+    <div class="chartgrid">
+      <div class="card wide"><h3>The 27 instruments, ranked by world median</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), median across the countries each instrument covers.</p><div class="cv tall2" id="c-instruments"></div></div>
+      <div class="card wide"><h3>Four pillars by region</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), median score by region, out of 100.</p><div class="cv" id="c-pillar-region"></div></div>
+      <div class="card"><h3>How the renewable scores are distributed</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023).</p><div class="cv" id="c-dist"></div></div>
+      <div class="card"><h3>Rules against enforcement capacity</h3><p class="note">Source: RISE (2023) and World Bank Worldwide Governance Indicators, regulatory quality, latest year. Bubble area is population.</p><div class="cv" id="c-governance"></div></div>
+      <div class="card wide"><h3>Twelve strongest and twelve weakest frameworks</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), renewable energy pillar.</p><div class="cv tall" id="c-topbottom"></div></div>
+    </div>
+  </section>
+
+  <section id="grid" class="charts" role="tabpanel" aria-labelledby="tab-grid" tabindex="0" hidden>
+    <div class="chartgrid">
+      <div class="card"><h3>Highest losses in the network</h3><p class="note">Source: World Bank, World Development Indicators, electric power transmission and distribution losses as a share of output.</p><div class="cv tall" id="c-loss-rank"></div></div>
+      <div class="card"><h3>Losses by region</h3><p class="note">Source: World Bank, World Development Indicators, median by region with the world median marked.</p><div class="cv tall" id="c-loss-region"></div></div>
+      <div class="card"><h3>Losses against consumption</h3><p class="note">Source: World Bank, World Development Indicators. The horizontal axis is logarithmic.</p><div class="cv" id="c-loss-use"></div></div>
+      <div class="card"><h3>Access band by strength of framework</h3><p class="note">Source: World Bank, World Development Indicators and Regulatory Indicators for Sustainable Energy (2023).</p><div class="cv" id="c-access-bands"></div></div>
+    </div>
+  </section>
+
+  <section id="govern" class="charts" role="tabpanel" aria-labelledby="tab-govern" tabindex="0" hidden>
+    <div class="chartgrid">
+      <div class="card"><h3>Regulatory quality by region</h3><p class="note">Source: World Bank, Worldwide Governance Indicators, regulatory quality, median by region, scale of minus 2.5 to plus 2.5.</p><div class="cv" id="c-gov-region"></div></div>
+      <div class="card"><h3>Renewables in the grid against losses</h3><p class="note">Source: World Bank, World Development Indicators, latest year per country.</p><div class="cv" id="c-re-loss"></div></div>
+      <div class="card wide"><h3>Regulation against investment</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023) and World Development Indicators, gross capital formation as a share of GDP.</p><div class="cv" id="c-invest"></div></div>
+    </div>
+  </section>
+
+  <section id="register" class="charts" role="tabpanel" aria-labelledby="tab-register" tabindex="0" hidden>
+    <div class="chartgrid">
+      <div class="card wide">
+        <h3>The instrument register</h3>
+        <p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023). Coverage is the number of economies scored, median is the world median score, spread is the gap between the highest and lowest regional median, both out of 100.</p>
+        <table class="regtable" id="rtbl">
+          <thead><tr><th class="l">Instrument</th><th class="n">Economies</th><th class="n">World median</th><th class="n">Regional spread</th><th class="l">Region range</th><th class="l">Code</th></tr></thead>
+          <tbody id="rtbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <div class="tblwrap" id="tblwrap" role="tabpanel" aria-labelledby="tab-table" tabindex="0">
+    <table id="tbl">
+      <thead id="thead"></thead><tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <p class="scrollhint">Swipe the table sideways for the remaining columns.</p>
+
+  <footer class="foot" id="foot">
+    <p>Regulatory instruments: World Bank, Regulatory Indicators for Sustainable Energy, 2023, 27 indicators across 140 economies. Grid, customer and economy series: World Bank, World Development Indicators, latest year per country. Governance: World Bank, Worldwide Governance Indicators.</p>
+  </footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="vendor/echarts.min.js"></script>
+<script src="data.js"></script>
+<script>

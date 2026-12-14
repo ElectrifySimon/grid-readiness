@@ -26,14 +26,14 @@ def get(url, cache, tries=4):
     raise RuntimeError("fetch failed %s: %s" % (url, last))
 
 
-def rise(indicators):
+def rise(indicators, db="WB_RISE"):
     out = {}
     for ind in indicators:
         rows, skip = [], 0
         while True:
-            q = {"DATABASE_ID": "WB_RISE", "INDICATOR": ind, "top": 1000, "skip": skip}
+            q = {"DATABASE_ID": db, "INDICATOR": ind, "top": 1000, "skip": skip}
             d = get("https://data360api.worldbank.org/data360/data?" + urllib.parse.urlencode(q),
-                    "rise_%s_%d.json" % (ind, skip))
+                    "%s_%s_%d.json" % (db, ind, skip))
             v = d.get("value", [])
             rows += v
             skip += 1000
@@ -72,20 +72,26 @@ def wdi(codes, date="2015:2026"):
 
 
 RISE_IND = [
-    "WB_RISE_RE_ALL", "WB_RISE_RE_GOV", "WB_RISE_RE_TRNS", "WB_RISE_RE_ELEC",
+    "WB_RISE_RE_ALL", "WB_RISE_RE_GOV", "WB_RISE_RE_ELEC", "WB_RISE_RE_TRNS",
     "WB_RISE_RE_LVL_PLYNG_FLD", "WB_RISE_RE_HE_CO",
-    "WB_RISE_EA_ALL", "WB_RISE_CON_AFEL", "WB_RISE_ELTN_PL",
-    "WB_RISE_EE_ALL", "WB_RISE_CC_ALL", "WB_RISE_FR_GREL",
+    "WB_RISE_EE_ALL", "WB_RISE_EE_EES", "WB_RISE_EE_BEC", "WB_RISE_EE_MELS" if False else "WB_RISE_EE_ELS",
+    "WB_RISE_EE_MEEP", "WB_RISE_EE_IMUT", "WB_RISE_EE_IMPS", "WB_RISE_EE_IMIC",
+    "WB_RISE_EE_FMEE", "WB_RISE_EE_TRN",
+    "WB_RISE_EA_ALL", "WB_RISE_ELTN_PL", "WB_RISE_FR_GREL", "WB_RISE_CON_AFEL",
     "WB_RISE_FRM_MGRI", "WB_RISE_FRM_OGS",
+    "WB_RISE_CC_ALL", "WB_RISE_CC_CCP", "WB_RISE_CC_SCCP", "WB_RISE_CC_STLA", "WB_RISE_CC_FIAC",
 ]
 WDI_IND = [
-    "EG.ELC.ACCS.ZS", "EG.ELC.ACCS.UR.ZS", "EG.ELC.ACCS.RU.ZS",
-    "EG.ELC.LOSS.ZS", "EG.USE.ELEC.KH.PC", "SP.POP.TOTL",
-    "EG.ELC.PROD.KH", "NY.GDP.PCAP.CD",
+    "EG.ELC.ACCS.ZS", "EG.ELC.ACCS.UR.ZS", "EG.ELC.ACCS.RU.ZS", "EG.CFT.ACCS.ZS",
+    "EG.ELC.LOSS.ZS", "EG.USE.ELEC.KH.PC", "EG.ELC.RNEW.ZS", "EG.FEC.RNEW.ZS",
+    "SP.POP.TOTL", "EN.POP.DNST", "SP.URB.TOTL.IN.ZS",
+    "NY.GDP.PCAP.CD", "NE.GDI.TOTL.ZS", "BX.KLT.DINV.WD.GD.ZS",
+    "GE.EST", "RQ.EST", "CC.EST", "EG.IMP.CONS.ZS",
 ]
 
 if __name__ == "__main__":
     r = rise(RISE_IND)
     w = wdi(WDI_IND)
-    json.dump({"rise": r, "wdi": w}, open(os.path.join(RAW, "all.json"), "w"))
+    g = rise(["GOV_WGI_RQ", "GOV_WGI_GE", "GOV_WGI_CC"], db="WB_WGI")
+    json.dump({"rise": r, "wdi": w, "wgi": g}, open(os.path.join(RAW, "all.json"), "w"))
     print("\ncountries in RE_ALL:", len({x['iso'] for x in r['WB_RISE_RE_ALL']}))

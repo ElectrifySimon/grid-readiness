@@ -13,8 +13,8 @@
   } catch (e) { document.documentElement.setAttribute("data-theme", "dark"); }
 })();
 </script>
-<title>Grid Readiness - regulation and network capacity in 165 countries</title>
-<meta name="description" content="Regulatory framework scores, grid losses, electricity access and consumption for 165 countries, and the four ways regulators allow non-firm grid connections.">
+<title>Grid Readiness - 27 regulatory instruments across 217 countries</title>
+<meta name="description" content="Twenty seven regulatory instruments, grid losses, electricity access and governance for 217 countries, from the World Bank Regulatory Indicators for Sustainable Energy and World Development Indicators.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234a8cff'/%3E%3Ctext x='16' y='22' font-family='system-ui,sans-serif' font-size='14' font-weight='700' fill='%23070b13' text-anchor='middle'%3EDE%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DashElectrify">
@@ -576,15 +576,26 @@ tbody td{font-variant-numeric:tabular-nums}
 #legend .lg{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink);white-space:nowrap}
 #legend .lg i{width:12px;height:12px;border-radius:3px;display:inline-block}
 #c-map svg{width:100%;height:100%;display:block}
+
+.cv.tall2{height:640px}
+.regtable .n{text-align:right;font-variant-numeric:tabular-nums}
+#c-map svg{width:100%;height:100%;display:block}
+#legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:10px 14px 2px}
+#legend .lg-t{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+#legend .lg{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink);white-space:nowrap}
+#legend .lg i{width:12px;height:12px;border-radius:3px;display:inline-block}
 </style>
 </head>
+
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-table-2" viewBox="0 0 24 24"><path d="M3 9h18" /> <path d="M9 3v18" /> <rect x="3" y="3" width="18" height="18" rx="2" /></symbol><symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></symbol><symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1" /> <rect x="2" y="16" width="6" height="6" rx="1" /> <rect x="9" y="2" width="6" height="6" rx="1" /> <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /> <path d="M12 12V8" /></symbol><symbol id="i-calendar-check" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="m9 15 2 2 4-4" /></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><path d="M12 20v2" /> <path d="M12 2v2" /> <path d="M17 20v2" /> <path d="M17 2v2" /> <path d="M2 12h2" /> <path d="M2 17h2" /> <path d="M2 7h2" /> <path d="M20 12h2" /> <path d="M20 17h2" /> <path d="M20 7h2" /> <path d="M7 20v2" /> <path d="M7 2v2" /> <rect x="4" y="4" width="16" height="16" rx="2" /> <rect x="8" y="8" width="8" height="8" rx="1" /></symbol><symbol id="i-globe-2" viewBox="0 0 24 24"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54" /> <path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17" /> <path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05" /> <circle cx="12" cy="12" r="10" /></symbol><symbol id="i-plug-zap" viewBox="0 0 24 24"><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z" /> <path d="m2 22 3-3" /> <path d="M7.5 13.5 10 11" /> <path d="M10.5 16.5 13 14" /> <path d="m18 3-4 4h6l-4 4" /></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol><symbol id="i-trending-down" viewBox="0 0 24 24"><path d="M16 17h6v-6" /> <path d="m22 17-8.5-8.5-5 5L2 7" /></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol><symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></symbol></svg>
+  
+  <div class="wrap" id="app">
   <header class="masthead">
     <div class="brand"><span class="mark" aria-hidden="true">GR</span>
       <div class="brand-text">
         <h1>Grid Readiness</h1>
-        <p class="subtitle">How far each country's regulation and network can absorb new generation, measured across 165 countries</p>
+        <p class="subtitle">Twenty seven regulatory instruments, grid performance and governance, measured across 217 countries</p>
       </div>
     </div>
     <button class="themebtn" id="theme" aria-label="Switch theme">
@@ -598,14 +609,16 @@ tbody td{font-variant-numeric:tabular-nums}
     <button class="tab" id="tab-country" role="tab" aria-selected="false" aria-controls="country"><svg class="ic" aria-hidden="true"><use href="#i-globe-2"></use></svg>Country</button>
     <button class="tab" id="tab-rules" role="tab" aria-selected="false" aria-controls="rules"><svg class="ic" aria-hidden="true"><use href="#i-calendar-check"></use></svg>Regulation</button>
     <button class="tab" id="tab-grid" role="tab" aria-selected="false" aria-controls="grid"><svg class="ic" aria-hidden="true"><use href="#i-plug-zap"></use></svg>Grid</button>
-    <button class="tab" id="tab-models" role="tab" aria-selected="false" aria-controls="models"><svg class="ic" aria-hidden="true"><use href="#i-network"></use></svg>Connection models</button>
+    <button class="tab" id="tab-govern" role="tab" aria-selected="false" aria-controls="govern"><svg class="ic" aria-hidden="true"><use href="#i-gauge"></use></svg>Governance</button>
+    <button class="tab" id="tab-register" role="tab" aria-selected="false" aria-controls="register"><svg class="ic" aria-hidden="true"><use href="#i-layers"></use></svg>Register</button>
   </nav>
   <select class="tabsel" id="tabsel" aria-label="Choose a view">
     <option value="table">Table</option>
     <option value="country">Country</option>
     <option value="rules">Regulation</option>
     <option value="grid">Grid</option>
-    <option value="models">Connection models</option>
+    <option value="govern">Governance</option>
+    <option value="register">Register</option>
   </select>
   <button class="btn-dl" id="dl" title="Download the table as CSV" aria-label="Download the table as CSV"><svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg><span class="lbl">Download data</span></button>
 </div>
@@ -613,10 +626,10 @@ tbody td{font-variant-numeric:tabular-nums}
   <div id="overview">
   <section class="kpis" id="kpis" aria-label="Headline numbers"></section>
 
-  <section class="mapwrap" aria-label="World map of the renewable energy framework score">
+  <section class="mapwrap" aria-label="World map of the renewable energy regulatory score">
     <div id="c-map"></div>
     <div class="mapbar" role="toolbar" aria-label="Map filters">
-      <div class="seg" role="group" aria-label="Framework score">
+      <div class="seg" role="group" aria-label="Renewable energy score">
         <button data-f="all" class="on">All</button>
         <button data-f="scored">Scored</button>
         <button data-f="high">60 or above</button>
@@ -625,7 +638,7 @@ tbody td{font-variant-numeric:tabular-nums}
     </div>
     <div class="legend" id="legend"></div>
     <div class="maptip" id="maptip"></div>
-    <div class="mapnote" id="mapnote">Select a country to display its indicators. Ctrl and wheel zooms; double-click restores the view.</div>
+    <div class="mapnote" id="mapnote">Click a country to open its profile. Ctrl and wheel zooms; double-click restores the view.</div>
   </section>
 
   <p class="disclaimer">The designations employed and the presentation of materials herein do not imply the expression of any opinion concerning the legal status of any region, country, territory, city or area or of its authorities, or concerning the delimitation of frontiers or boundaries.</p>
@@ -641,48 +654,50 @@ tbody td{font-variant-numeric:tabular-nums}
       <span class="sub" id="ctrymeta"></span>
     </div>
     <div class="chartgrid">
-      <div class="card wide"><h3>Framework score since 2010</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy, renewable energy pillar, out of 100.</p><div class="cv" id="c-ctry-trend"></div></div>
-      <div class="card"><h3>Regulatory pillars</h3><div class="kv" id="k-rules"></div></div>
+      <div class="card wide"><h3>Renewable energy score since 2010</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy, renewable energy pillar, out of 100.</p><div class="cv" id="c-ctry-trend"></div></div>
+      <div class="card"><h3>Regulatory frameworks</h3><div class="kv" id="k-frameworks"></div></div>
       <div class="card"><h3>Grid and customers</h3><div class="kv" id="k-grid"></div></div>
+      <div class="card"><h3>Economy and governance</h3><div class="kv" id="k-econ"></div></div>
+      <div class="card wide"><h3>Country against region and world</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), median of the peer group.</p><div class="cv" id="c-ctry-compare"></div></div>
     </div>
   </section>
 
   <section id="rules" class="charts" role="tabpanel" aria-labelledby="tab-rules" tabindex="0" hidden>
     <div class="chartgrid">
-      <div class="card wide"><h3>Which pillar each region regulates best</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), median score by region, out of 100.</p><div class="cv" id="c-pillar-region"></div></div>
-      <div class="card"><h3>How the scores are distributed</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), renewable energy pillar.</p><div class="cv" id="c-score-dist"></div></div>
-      <div class="card"><h3>Score against grid losses</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023) and World Development Indicators (2025). Bubble area is population.</p><div class="cv" id="c-score-loss"></div></div>
+      <div class="card wide"><h3>The 27 instruments, ranked by world median</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), median across the countries each instrument covers.</p><div class="cv tall2" id="c-instruments"></div></div>
+      <div class="card wide"><h3>Four pillars by region</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), median score by region, out of 100.</p><div class="cv" id="c-pillar-region"></div></div>
+      <div class="card"><h3>How the renewable scores are distributed</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023).</p><div class="cv" id="c-dist"></div></div>
+      <div class="card"><h3>Rules against enforcement capacity</h3><p class="note">Source: RISE (2023) and World Bank Worldwide Governance Indicators, regulatory quality, latest year. Bubble area is population.</p><div class="cv" id="c-governance"></div></div>
       <div class="card wide"><h3>Twelve strongest and twelve weakest frameworks</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023), renewable energy pillar.</p><div class="cv tall" id="c-topbottom"></div></div>
     </div>
   </section>
 
   <section id="grid" class="charts" role="tabpanel" aria-labelledby="tab-grid" tabindex="0" hidden>
     <div class="chartgrid">
-      <div class="card"><h3>Highest losses in the network</h3><p class="note">Source: World Bank, World Development Indicators (2025), electric power transmission and distribution losses as a share of output.</p><div class="cv tall" id="c-loss-rank"></div></div>
-      <div class="card"><h3>Losses by region</h3><p class="note">Source: World Bank, World Development Indicators (2025), median by region with the world median marked.</p><div class="cv tall" id="c-loss-region"></div></div>
-      <div class="card"><h3>Losses against consumption</h3><p class="note">Source: World Bank, World Development Indicators (2025). The horizontal axis is logarithmic.</p><div class="cv" id="c-loss-use"></div></div>
-      <div class="card"><h3>Access band by strength of framework</h3><p class="note">Source: World Bank, World Development Indicators (2024) and Regulatory Indicators for Sustainable Energy (2023).</p><div class="cv" id="c-access-bands"></div></div>
+      <div class="card"><h3>Highest losses in the network</h3><p class="note">Source: World Bank, World Development Indicators, electric power transmission and distribution losses as a share of output.</p><div class="cv tall" id="c-loss-rank"></div></div>
+      <div class="card"><h3>Losses by region</h3><p class="note">Source: World Bank, World Development Indicators, median by region with the world median marked.</p><div class="cv tall" id="c-loss-region"></div></div>
+      <div class="card"><h3>Losses against consumption</h3><p class="note">Source: World Bank, World Development Indicators. The horizontal axis is logarithmic.</p><div class="cv" id="c-loss-use"></div></div>
+      <div class="card"><h3>Access band by strength of framework</h3><p class="note">Source: World Bank, World Development Indicators and Regulatory Indicators for Sustainable Energy (2023).</p><div class="cv" id="c-access-bands"></div></div>
     </div>
   </section>
 
-  <section id="models" class="charts" role="tabpanel" aria-labelledby="tab-models" tabindex="0" hidden>
+  <section id="govern" class="charts" role="tabpanel" aria-labelledby="tab-govern" tabindex="0" hidden>
+    <div class="chartgrid">
+      <div class="card"><h3>Regulatory quality by region</h3><p class="note">Source: World Bank, Worldwide Governance Indicators, regulatory quality, median by region, scale of minus 2.5 to plus 2.5.</p><div class="cv" id="c-gov-region"></div></div>
+      <div class="card"><h3>Renewables in the grid against losses</h3><p class="note">Source: World Bank, World Development Indicators, latest year per country.</p><div class="cv" id="c-re-loss"></div></div>
+      <div class="card wide"><h3>Regulation against investment</h3><p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023) and World Development Indicators, gross capital formation as a share of GDP.</p><div class="cv" id="c-invest"></div></div>
+    </div>
+  </section>
+
+  <section id="register" class="charts" role="tabpanel" aria-labelledby="tab-register" tabindex="0" hidden>
     <div class="chartgrid">
       <div class="card wide">
-        <h3>Four ways to connect without firm access</h3>
-        <p class="note">Source: Monterde, Alvarez and Valarezo (2025), Non-Firm Grid Connections: A Review of Access Types, Mechanisms and Regulatory Frameworks, Current Sustainable and Renewable Energy Reports.</p>
-        <table class="regtable" id="mtbl">
-          <thead><tr><th class="l">Model</th><th class="l">What it does</th><th class="l">Written into rules in</th></tr></thead>
-          <tbody id="mtbody"></tbody>
+        <h3>The instrument register</h3>
+        <p class="note">Source: World Bank, Regulatory Indicators for Sustainable Energy (2023). Coverage is the number of economies scored, median is the world median score, spread is the gap between the highest and lowest regional median, both out of 100.</p>
+        <table class="regtable" id="rtbl">
+          <thead><tr><th class="l">Instrument</th><th class="n">Economies</th><th class="n">World median</th><th class="n">Regional spread</th><th class="l">Region range</th><th class="l">Code</th></tr></thead>
+          <tbody id="rtbody"></tbody>
         </table>
-      </div>
-      <div class="card wide">
-        <h3>What the four models change</h3>
-        <div class="kv">
-          <div class="kvrow"><span class="k">Connection cost</span><span class="v">up to 80% lower</span><span class="s">reported range</span></div>
-          <div class="kvrow"><span class="k">Lead time</span><span class="v">roughly half</span><span class="s">reported range</span></div>
-          <div class="kvrow"><span class="k">Unresolved</span><span class="v">curtailment predictability</span><span class="s">compensation and market platform alignment</span></div>
-        </div>
-        <p class="note">Source: Monterde, Alvarez and Valarezo (2025), summary of review findings.</p>
       </div>
     </div>
   </section>
@@ -692,10 +707,10 @@ tbody td{font-variant-numeric:tabular-nums}
       <thead id="thead"></thead><tbody id="tbody"></tbody>
     </table>
   </div>
-  <p class="scrollhint">Swipe the table sideways for the remaining columns.</p>
+  <p class="scrollhint" id="scrollhint">Swipe the table sideways for the remaining columns.</p>
 
   <footer class="foot" id="foot">
-    <p>Regulatory scores: World Bank, Regulatory Indicators for Sustainable Energy, 2023. Grid and customer series: World Bank, World Development Indicators, latest year per country. Connection models: Monterde, Alvarez and Valarezo, 2025.</p>
+    <p>Regulatory instruments: World Bank, Regulatory Indicators for Sustainable Energy, 2023, 27 indicators across 140 economies. Grid, customer and economy series: World Bank, World Development Indicators, latest year per country. Governance: World Bank, Worldwide Governance Indicators.</p>
   </footer>
   <div id="toast" role="status" aria-live="polite"></div>
 </div>
@@ -703,435 +718,525 @@ tbody td{font-variant-numeric:tabular-nums}
 <script src="vendor/echarts.min.js"></script>
 <script src="data.js"></script>
 <script>
-const DATA = window.GRIDRULES || {meta:{}, countries:[], series:{}};
+const DATA = window.GRIDRULES || {countries: [], labels: {}, agg: {}, trends: {}, meta: {}};
 const ROWS = DATA.countries || [];
 const META = DATA.meta || {};
-const SER = DATA.series || {};
-const PILLARS = DATA.pillars || {};
+const LAB = DATA.labels || {};
+const AGG = DATA.agg || {};
+const TR = DATA.trends || {};
 const byIso = Object.fromEntries(ROWS.map(r => [r.iso, r]));
 const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const $ = s => document.querySelector(s);
 
 const fmtInt = n => n == null ? "-" : new Intl.NumberFormat("en-GB", {maximumFractionDigits: 0}).format(n);
-const fmt1 = n => n == null ? "-" : (Math.round(n * 10) / 10).toString();
+const fmt1 = n => n == null ? "-" : (Math.round(n * 10) / 10).toFixed(1);
+const fmt2 = n => n == null ? "-" : (Math.round(n * 100) / 100).toFixed(2);
 const fmtMil = n => { if (n == null) return "-"; const a = Math.abs(n);
-  if (a >= 1e9) return (n / 1e9).toFixed(1).replace(/\.0$/, "") + " billion";
-  if (a >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, "") + " million";
+  if (a >= 1e9) return (n / 1e9).toFixed(1) + "bn";
+  if (a >= 1e6) return (n / 1e6).toFixed(0) + "m";
   return fmtInt(n); };
-const median = a => { const v = a.filter(x => x != null && isFinite(x)); if (!v.length) return null;
-  const s = [...v].sort((x, y) => x - y), m = s.length >> 1;
-  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const med = a => { const v = a.filter(x => x != null && isFinite(x)).sort((x, y) => x - y);
+  if (!v.length) return null; const m = v.length >> 1;
+  return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
+const sc = (r, code) => r && r.rise ? (r.rise[code] == null ? null : r.rise[code]) : null;
+const RE_ALL = "WB_RISE_RE_ALL";
 
 const ACCENT = () => cssVar("--accent");
 const INK = () => cssVar("--ink");
 const MUTED = () => cssVar("--muted");
 const LINE = () => cssVar("--line");
+const DARK = () => document.documentElement.dataset.theme === "dark";
 const FONT = () => getComputedStyle(document.body).fontFamily.split(",")[0].replace(/["']/g, "").trim();
 
-/* ------------------------------------------------------------- score bands */
-const BANDS = [
-  {min: 80, label: "80 to 100", tone: 5},
-  {min: 60, label: "60 to 79", tone: 4},
-  {min: 40, label: "40 to 59", tone: 3},
-  {min: 20, label: "20 to 39", tone: 2},
-  {min: 0,  label: "Below 20", tone: 1},
+const rampHue = t => (DARK()
+  ? ["#18304d", "#1f4b74", "#2a6a9c", "#3a8cc4", "#63b0e6", "#9ad3f7"]
+  : ["#dfe8f4", "#b9d0e9", "#8db4dd", "#5f92cb", "#3a6eb5", "#24508f"])[Math.max(0, Math.min(5, t))];
+const bandTone = v => v == null ? null : v >= 80 ? 5 : v >= 60 ? 4 : v >= 40 ? 3 : v >= 20 ? 2 : 1;
+const PARTS = [
+  {name: "Renewable energy", all: "WB_RISE_RE_ALL"},
+  {name: "Energy efficiency", all: "WB_RISE_EE_ALL"},
+  {name: "Electricity access", all: "WB_RISE_EA_ALL"},
+  {name: "Clean cooking", all: "WB_RISE_CC_ALL"},
 ];
-const bandOf = v => v == null ? null : BANDS.find(b => v >= b.min);
-const rampHue = tone => {
-  const light = document.documentElement.dataset.theme === "light";
-  const stops = light
-    ? ["#dbe6f5", "#a9c6ec", "#6f9fdd", "#3f78c4", "#23529c"]
-    : ["#1d2b41", "#26456e", "#2f6398", "#3f8cc9", "#7fc0f2"];
-  return stops[tone - 1];
+const SHORT = {
+  "WB_RISE_RE_GOV": "Renewable energy governance",
+  "WB_RISE_RE_ELEC": "Renewables in the electricity sector",
+  "WB_RISE_RE_TRNS": "Renewables in transport",
+  "WB_RISE_RE_LVL_PLYNG_FLD": "Level playing field for renewables",
+  "WB_RISE_RE_HE_CO": "Renewable heating and cooling",
+  "WB_RISE_EE_EES": "Energy efficiency governance",
+  "WB_RISE_EE_BEC": "Building energy codes",
+  "WB_RISE_EE_ELS": "Energy labelling systems",
+  "WB_RISE_EE_MEEP": "Minimum performance standards",
+  "WB_RISE_EE_IMUT": "Utility efficiency programmes",
+  "WB_RISE_EE_IMPS": "Public sector efficiency",
+  "WB_RISE_EE_IMIC": "Industrial and commercial users",
+  "WB_RISE_EE_FMEE": "Financing mechanisms",
+  "WB_RISE_EE_TRN": "Efficiency in transport",
+  "WB_RISE_ELTN_PL": "Electrification planning",
+  "WB_RISE_FR_GREL": "Grid electrification framework",
+  "WB_RISE_CON_AFEL": "Consumer affordability",
+  "WB_RISE_FRM_MGRI": "Minigrid framework",
+  "WB_RISE_FRM_OGS": "Off-grid systems framework",
+  "WB_RISE_CC_CCP": "Clean cooking planning",
+  "WB_RISE_CC_SCCP": "Scope of cooking planning",
+  "WB_RISE_CC_STLA": "Cooking standards and labelling",
+  "WB_RISE_CC_FIAC": "Cooking incentives",
+  "WB_RISE_RE_ALL": "Renewable energy score",
+  "WB_RISE_EE_ALL": "Energy efficiency score",
+  "WB_RISE_EA_ALL": "Electricity access score",
+  "WB_RISE_CC_ALL": "Clean cooking score",
 };
+const nameOf = c => SHORT[c] || LAB[c] || c;
 
-/* ------------------------------------------------------------------ KPIs */
 function buildKpis() {
-  const withRise = ROWS.filter(r => r.rise_re_all != null);
-  const high = withRise.filter(r => r.rise_re_all >= 80).length;
-  const losses = ROWS.filter(r => r.losses_pct != null);
-  const medLoss = median(losses.map(r => r.losses_pct));
-  const weak = withRise.filter(r => r.rise_re_all < 40);
-  const weakPop = weak.reduce((s, r) => s + (r.pop || 0), 0);
+  const withRise = ROWS.filter(r => sc(r, RE_ALL) != null);
+  const losses = ROWS.map(r => r.w && r.w.losses).filter(x => x != null);
+  const weak = withRise.filter(r => sc(r, RE_ALL) < 40);
+  const weakPop = weak.reduce((s, r) => s + ((r.w && r.w.pop) || 0), 0);
   const cards = [
-    ["Countries", fmtInt(ROWS.length), `${withRise.length} scored on the renewable energy framework`],
-    ["Median framework score", fmt1(median(withRise.map(r => r.rise_re_all))), "out of 100, " + META.rise_year],
-    ["Scoring 80 or above", fmtInt(high), `of ${withRise.length} scored countries`],
-    ["Median grid losses", fmt1(medLoss) + "%", `transmission and distribution, ${META.losses_year}`],
-    ["People in weak frameworks", fmtMil(weakPop), `in the ${weak.length} countries scoring below 40`],
+    ["Countries", fmtInt(ROWS.length), `${withRise.length} with a regulatory score`],
+    ["Regulatory instruments", fmtInt(META.instruments), "scored 0 to 100 in each country"],
+    ["Median renewable score", fmt1(med(withRise.map(r => sc(r, RE_ALL)))), `out of 100, ${META.rise_year}`],
+    ["Median grid losses", fmt1(med(losses)) + "%", "of electricity output"],
+    ["In weak frameworks", fmtMil(weakPop), `people, in the ${weak.length} countries below 40`],
   ];
   $("#kpis").innerHTML = cards.map(([l, n, s]) =>
     `<div class="kpi"><div class="l">${l}</div><div class="n">${n}</div><div class="sub2">${s}</div></div>`).join("");
 }
 
-/* ------------------------------------------------------------------- map */
 let FILTER = "all";
 const MAPID = "c-map";
 const MW = 1000, MH = 500, LAT_TOP = 84, LAT_BOT = -58;
 const px = lon => (lon + 180) / 360 * MW;
 const py = lat => (LAT_TOP - Math.max(LAT_BOT, Math.min(LAT_TOP, lat))) / (LAT_TOP - LAT_BOT) * MH;
-
-function ringPath(ring) {
-  return ring.map((c, i) => (i ? "L" : "M") + px(c[0]).toFixed(1) + " " + py(c[1]).toFixed(1)).join(" ") + "Z";
-}
-function geoPath(geom) {
-  if (!geom) return "";
-  if (geom.type === "Polygon") return geom.coordinates.map(ringPath).join(" ");
-  if (geom.type === "MultiPolygon") return geom.coordinates.map(p => p.map(ringPath).join(" ")).join(" ");
+const ringPath = ring => ring.map((c, i) => (i ? "L" : "M") + px(c[0]).toFixed(1) + " " + py(c[1]).toFixed(1)).join(" ") + "Z";
+function geoPath(g) {
+  if (!g) return "";
+  if (g.type === "Polygon") return g.coordinates.map(ringPath).join(" ");
+  if (g.type === "MultiPolygon") return g.coordinates.map(p => p.map(ringPath).join(" ")).join(" ");
   return "";
 }
-
 function drawMap() {
   const host = document.getElementById(MAPID);
   if (!host) return;
   const parts = [];
   for (const f of window.__GEO__.features) {
     const iso = (f.properties.iso || "").toUpperCase();
-    const v = byIso[iso];
-    const score = v ? v.rise_re_all : null;
-    const band = bandOf(score);
-    const fill = band ? rampHue(band.tone) : "url(#landFill)";
+    const r = byIso[iso];
+    const v = sc(r, RE_ALL);
+    const tone = bandTone(v);
+    const fill = tone ? rampHue(tone) : "url(#landFill)";
     const dim = FILTER === "all" ? false
-      : FILTER === "scored" ? score == null
-      : FILTER === "high" ? !(score != null && score >= 60)
-      : !(score == null || score >= 60);
-    parts.push(`<path class="cty${dim ? " dim" : ""}${band ? " lit" : ""}" data-iso="${iso}"
-      data-v="${score == null ? "" : score.toFixed(1)}" d="${geoPath(f.geometry)}"
-      fill="${fill}" stroke="${document.documentElement.dataset.theme === "light" ? "#ffffff" : "#0a1220"}"
+      : FILTER === "scored" ? v == null
+      : FILTER === "high" ? !(v != null && v >= 60)
+      : !(v == null || v >= 60);
+    parts.push(`<path class="cty${dim ? " dim" : ""}${tone ? " lit" : ""}" data-iso="${iso}"
+      d="${geoPath(f.geometry)}" fill="${fill}" stroke="${DARK() ? "#0a1220" : "#ffffff"}"
       stroke-width=".55" stroke-linejoin="round"></path>`);
   }
-  const dots = ROWS.filter(v => v.dot && v.rise_re_all != null)
-    .map(v => `<circle class="dot" data-iso="${v.iso}" cx="${px(v.dot[0]).toFixed(1)}" cy="${py(v.dot[1]).toFixed(1)}"
-      r="2.6" fill="${ACCENT()}" stroke="#0a1220" stroke-width=".8"></circle>`).join("");
   const grat = [];
   for (let lon = -180; lon <= 180; lon += 30) grat.push(`<line x1="${px(lon).toFixed(1)}" y1="0" x2="${px(lon).toFixed(1)}" y2="${MH}"/>`);
   for (let lat = -60; lat <= 80; lat += 30) grat.push(`<line x1="0" y1="${py(lat).toFixed(1)}" x2="${MW}" y2="${py(lat).toFixed(1)}"/>`);
-  const light = document.documentElement.dataset.theme === "light";
   host.innerHTML = `<svg viewBox="0 0 ${MW} ${MH}" preserveAspectRatio="xMidYMid meet" role="img"
-      aria-label="World map of the renewable energy framework score">
+      aria-label="World map of the renewable energy regulatory score">
     <defs>
       <radialGradient id="seaGlow" cx="52%" cy="44%" r="64%">
-        <stop offset="0%" stop-color="${light ? "#eaf1f9" : "#17273e"}"/><stop offset="52%" stop-color="${light ? "#dfe9f4" : "#0f1c2e"}"/><stop offset="100%" stop-color="${light ? "#d3dfec" : "#0a1220"}"/>
+        <stop offset="0%" stop-color="${DARK() ? "#17273e" : "#eaf1f9"}"/><stop offset="52%" stop-color="${DARK() ? "#0f1c2e" : "#dfe9f4"}"/><stop offset="100%" stop-color="${DARK() ? "#0a1220" : "#d3dfec"}"/>
       </radialGradient>
       <linearGradient id="landFill" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="${light ? "#e7ebf1" : "#2a3d59"}"/><stop offset="100%" stop-color="${light ? "#dbe0e8" : "#1d2b41"}"/>
+        <stop offset="0%" stop-color="${DARK() ? "#2a3d59" : "#e7ebf1"}"/><stop offset="100%" stop-color="${DARK() ? "#1d2b41" : "#dbe0e8"}"/>
       </linearGradient>
       <radialGradient id="vig" cx="50%" cy="48%" r="58%">
-        <stop offset="62%" stop-color="rgba(0,0,0,0)"/><stop offset="100%" stop-color="${light ? "rgba(20,40,70,.12)" : "rgba(0,0,0,.55)"}"/>
+        <stop offset="62%" stop-color="rgba(0,0,0,0)"/><stop offset="100%" stop-color="${DARK() ? "rgba(0,0,0,.55)" : "rgba(20,40,70,.12)"}"/>
       </radialGradient>
     </defs>
     <rect width="${MW}" height="${MH}" fill="url(#seaGlow)"/>
-    <g stroke="${light ? "#9fb3cc" : "#4a6591"}" stroke-opacity=".16" stroke-width=".6">${grat.join("")}</g>
-    <g>${parts.join("")}${dots}</g>
+    <g stroke="${DARK() ? "#4a6591" : "#9fb3cc"}" stroke-opacity=".16" stroke-width=".6">${grat.join("")}</g>
+    <g>${parts.join("")}</g>
     <rect width="${MW}" height="${MH}" fill="url(#vig)" pointer-events="none"/>
   </svg>`;
-  host.querySelectorAll(".cty,.dot").forEach(el => {
+  host.querySelectorAll(".cty").forEach(el => {
     el.addEventListener("mousemove", ev => showTip(ev, el.dataset.iso));
     el.addEventListener("mouseleave", hideTip);
+    el.addEventListener("click", () => { const s = document.getElementById("ctrysel");
+      if (s && byIso[el.dataset.iso]) { s.value = el.dataset.iso; showTab("country"); } });
   });
   wireMapZoom(host.querySelector("svg"));
   updateLegend();
 }
-
 function updateLegend() {
   const el = document.getElementById("legend");
   if (!el) return;
-  el.innerHTML = `<span class="lg-t">Framework score</span>` +
-    BANDS.map(b => `<span class="lg"><i style="background:${rampHue(b.tone)}"></i>${b.label}</span>`).join("") +
-    `<span class="lg"><i style="background:${document.documentElement.dataset.theme === "light" ? "#e2e7ee" : "#243349"}"></i>No score</span>`;
+  const bands = [[80, "80 to 100"], [60, "60 to 79"], [40, "40 to 59"], [20, "20 to 39"], [0, "Below 20"]];
+  el.innerHTML = `<span class="lg-t">Renewable energy score</span>` +
+    bands.map(([min, label]) => `<span class="lg"><i style="background:${rampHue(bandTone(min + 1))}"></i>${label}</span>`).join("") +
+    `<span class="lg"><i style="background:${DARK() ? "#243349" : "#e2e7ee"}"></i>No score</span>`;
 }
-
 function showTip(ev, iso) {
   const tip = document.getElementById("maptip");
-  const v = byIso[iso];
+  const r = byIso[iso];
   if (!tip) return;
-  if (!v) { tip.style.display = "none"; return; }
-  tip.innerHTML = `<b>${v.name}</b><br>Framework ${fmt1(v.rise_re_all)}<br>Losses ${fmt1(v.losses_pct)}%<br>Access ${fmt1(v.access_pct)}%`;
+  if (!r) { tip.style.display = "none"; return; }
+  const w = r.w || {};
+  tip.innerHTML = `<b>${r.name}</b><br>Renewable score ${fmt1(sc(r, RE_ALL))}<br>Access ${fmt1(w.access)}% · Losses ${fmt1(w.losses)}%<br>Governance ${fmt2((r.g || {}).rq)}`;
   tip.style.display = "block";
-  const host = document.getElementById(MAPID).getBoundingClientRect();
-  tip.style.left = Math.min(ev.clientX - host.left + 14, host.width - 170) + "px";
-  tip.style.top = Math.max(8, ev.clientY - host.top - 10) + "px";
+  const b = document.getElementById(MAPID).getBoundingClientRect();
+  tip.style.left = Math.min(ev.clientX - b.left + 14, b.width - 190) + "px";
+  tip.style.top = Math.max(8, ev.clientY - b.top - 10) + "px";
 }
 const hideTip = () => { const t = document.getElementById("maptip"); if (t) t.style.display = "none"; };
 const toast = m => { const t = document.getElementById("toast"); if (!t) return; t.textContent = m; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 1600); };
 
-/* pan and zoom for the choropleth */
 function wireMapZoom(svg) {
   if (!svg) return;
-  const VB = {x: 0, y: 0, w: MW, h: MH};
-  const MIN = MW / 9;
+  const VB = {x: 0, y: 0, w: MW, h: MH}, MIN = MW / 9;
   let drag = null;
   const apply = () => svg.setAttribute("viewBox", `${VB.x} ${VB.y} ${VB.w} ${VB.h}`);
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const toLocal = ev => {
-    const r = svg.getBoundingClientRect();
-    return {x: VB.x + (ev.clientX - r.left) / r.width * VB.w,
-            y: VB.y + (ev.clientY - r.top) / r.height * VB.h};
-  };
+  const toLocal = ev => { const r = svg.getBoundingClientRect();
+    return {x: VB.x + (ev.clientX - r.left) / r.width * VB.w, y: VB.y + (ev.clientY - r.top) / r.height * VB.h}; };
   const zoomAt = (cx, cy, k) => {
-    const nw = clamp(VB.w * k, MIN, MW);
-    const nh = nw * (MH / MW);
+    const nw = clamp(VB.w * k, MIN, MW), nh = nw * (MH / MW);
     VB.x = clamp(cx - (cx - VB.x) * (nw / VB.w), 0, MW - nw);
     VB.y = clamp(cy - (cy - VB.y) * (nh / VB.h), 0, MH - nh);
     VB.w = nw; VB.h = nh; apply();
   };
-  svg.addEventListener("wheel", ev => {
-    if (!ev.ctrlKey && !ev.metaKey) return;
-    ev.preventDefault();
-    const p = toLocal(ev);
-    zoomAt(p.x, p.y, Math.exp(ev.deltaY * 0.0011));
-  }, {passive: false});
-  svg.addEventListener("pointerdown", ev => {
-    if (ev.button !== 0) return;
-    drag = {cx: ev.clientX, cy: ev.clientY, x: VB.x, y: VB.y};
-    svg.classList.add("drag"); svg.setPointerCapture(ev.pointerId);
-  });
-  svg.addEventListener("pointermove", ev => {
-    if (!drag) return;
-    const r = svg.getBoundingClientRect();
+  svg.addEventListener("wheel", ev => { if (!ev.ctrlKey && !ev.metaKey) return; ev.preventDefault();
+    const p = toLocal(ev); zoomAt(p.x, p.y, Math.exp(ev.deltaY * 0.0011)); }, {passive: false});
+  svg.addEventListener("pointerdown", ev => { if (ev.button !== 0) return;
+    drag = {cx: ev.clientX, cy: ev.clientY, x: VB.x, y: VB.y}; svg.classList.add("drag"); svg.setPointerCapture(ev.pointerId); });
+  svg.addEventListener("pointermove", ev => { if (!drag) return; const r = svg.getBoundingClientRect();
     VB.x = clamp(drag.x - (ev.clientX - drag.cx) / r.width * VB.w, 0, MW - VB.w);
-    VB.y = clamp(drag.y - (ev.clientY - drag.cy) / r.height * VB.h, 0, MH - VB.h);
-    apply();
-  });
+    VB.y = clamp(drag.y - (ev.clientY - drag.cy) / r.height * VB.h, 0, MH - VB.h); apply(); });
   const end = () => { drag = null; svg.classList.remove("drag"); };
   svg.addEventListener("pointerup", end); svg.addEventListener("pointercancel", end);
   svg.addEventListener("dblclick", () => { VB.x = 0; VB.y = 0; VB.w = MW; VB.h = MH; apply(); });
 }
 
-/* ----------------------------------------------------------------- charts */
 function baseOpt(extra) {
-  const o = {
-    animationDuration: 420,
+  return Object.assign({
+    animationDuration: 400,
     textStyle: {fontFamily: FONT(), color: INK()},
     grid: {left: 56, right: 20, top: 30, bottom: 44, containLabel: true},
-    tooltip: {backgroundColor: document.documentElement.dataset.theme === "light" ? "#ffffff" : "#101a2b",
-              borderColor: LINE(), textStyle: {color: INK(), fontFamily: FONT(), fontSize: 12}},
-    xAxis: {axisLine: {lineStyle: {color: LINE()}}, axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 11},
-            splitLine: {show: false}},
+    tooltip: {backgroundColor: DARK() ? "#101a2b" : "#ffffff", borderColor: LINE(),
+              textStyle: {color: INK(), fontFamily: FONT(), fontSize: 12}},
+    xAxis: {axisLine: {lineStyle: {color: LINE()}}, axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 11}, splitLine: {show: false}},
     yAxis: {axisLine: {show: false}, axisTick: {show: false}, axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 11},
             splitLine: {lineStyle: {color: LINE(), opacity: .55}}},
-  };
-  return Object.assign(o, extra || {});
+  }, extra || {});
 }
 const CH = {};
 function chart(id, opt) {
   const el = document.getElementById(id);
   if (!el) return;
-  let inst = echarts.getInstanceByDom(el);
-  if (!inst) inst = echarts.init(el, null, {renderer: "canvas"});
-  inst.setOption(opt, true);
-  CH[id] = inst;
+  let i = echarts.getInstanceByDom(el);
+  if (!i) i = echarts.init(el, null, {renderer: "canvas"});
+  i.setOption(opt, true);
+  CH[id] = i;
+}
+const REGIONS = (META.regions || []).filter(Boolean);
+const shortRegion = s => s.replace("Middle East, North Africa, Afghanistan & Pakistan", "MENA and Pakistan")
+  .replace("Latin America & Caribbean", "Latin America");
+
+function drawInstruments() {
+  const rows = Object.keys(LAB).map(code => ({
+    code, name: nameOf(code), v: AGG[code] ? AGG[code].World : null,
+  })).filter(r => r.v != null).sort((a, b) => a.v - b.v);
+  chart("c-instruments", baseOpt({
+    grid: {left: 8, right: 48, top: 14, bottom: 26, containLabel: true},
+    tooltip: {trigger: "axis", axisPointer: {type: "shadow"}, formatter: p => `${p[0].name}<br>World median ${fmt1(p[0].value)}`},
+    xAxis: {type: "value", max: 100, splitLine: {lineStyle: {color: LINE(), opacity: .5}}},
+    yAxis: {type: "category", data: rows.map(r => r.name), axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 10}},
+    series: [{type: "bar", barMaxWidth: 9,
+      data: rows.map(r => ({value: r.v, itemStyle: {color: bandTone(r.v) ? rampHue(bandTone(r.v)) : ACCENT(), borderRadius: [0, 3, 3, 0]}}))}],
+  }));
 }
 
-const REGIONS = [...new Set(ROWS.map(r => (r.region || "").trim()).filter(Boolean))].sort();
-
-/* --------------------------------------------------- regulation tab panels */
-function drawPillarByRegion() {
-  const cats = REGIONS;
-  const pick = {re_all: "Renewable energy", ee_all: "Energy efficiency", ea_all: "Energy access", cc_all: "Clean cooking"};
-  const series = Object.entries(pick).map(([k, name], i) => ({
-    name, type: "bar", barMaxWidth: 12,
-    itemStyle: {color: ["#4a8cff", "#7fb2ff", "#2f6bd0", "#9dc7ff"][i], borderRadius: [3, 3, 0, 0]},
-    data: cats.map(rg => {
-      const m = median(ROWS.filter(r => (r.region || "").trim() === rg).map(r => r["rise_" + k]));
-      return m == null ? null : Math.round(m * 10) / 10;
-    }),
+function drawPillarRegion() {
+  const cats = REGIONS.map(shortRegion);
+  const series = PARTS.map((p, i) => ({
+    name: p.name, type: "bar", barMaxWidth: 11,
+    itemStyle: {color: ["#24508f", "#3a8cc4", "#63b0e6", "#9ad3f7"][i], borderRadius: [3, 3, 0, 0]},
+    data: REGIONS.map(rg => (AGG[p.all] ? AGG[p.all][rg] : null)),
   }));
   chart("c-pillar-region", baseOpt({
     legend: {top: 0, textStyle: {color: MUTED(), fontFamily: FONT(), fontSize: 11}},
-    grid: {left: 8, right: 16, top: 40, bottom: 34, containLabel: true},
-    xAxis: {type: "category", data: cats.map(c => c.replace("Middle East, North Africa, Afghanistan & Pakistan", "MENA and Pakistan").replace("Latin America & Caribbean", "Latin America")),
-            axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 10, interval: 0, rotate: 0, overflow: "break", width: 78}},
+    grid: {left: 8, right: 16, top: 42, bottom: 34, containLabel: true},
+    xAxis: {type: "category", data: cats,
+            axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 10, interval: 0, overflow: "break", width: 76}},
     yAxis: {type: "value", max: 100, splitLine: {lineStyle: {color: LINE(), opacity: .5}}},
     series,
   }));
 }
 
-function drawScoreDist() {
+function drawDistribution() {
   const bins = Array.from({length: 10}, (_, i) => i * 10);
-  const d = bins.map(b => ROWS.filter(r => r.rise_re_all != null && r.rise_re_all >= b && r.rise_re_all < b + 10).length);
-  chart("c-score-dist", baseOpt({
-    grid: {left: 8, right: 18, top: 24, bottom: 30, containLabel: true},
+  const d = bins.map(b => ROWS.filter(r => { const v = sc(r, RE_ALL); return v != null && v >= b && v < b + 10; }).length);
+  chart("c-dist", baseOpt({
+    grid: {left: 8, right: 18, top: 26, bottom: 30, containLabel: true},
     xAxis: {type: "category", data: bins.map(b => b + " to " + (b + 9)),
             axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 10, interval: 0}},
     yAxis: {type: "value", name: "Countries", nameTextStyle: {color: MUTED(), fontSize: 11}},
-    series: [{type: "bar", barMaxWidth: 34, data: d,
-      itemStyle: {color: p => rampHue(bandOf(p.name.length ? 100 : 0)?.tone || 3), borderRadius: [3, 3, 0, 0]}}],
+    series: [{type: "bar", barMaxWidth: 32,
+      data: d.map((v, i) => ({value: v, itemStyle: {color: rampHue(bandTone(bins[i] + 5)), borderRadius: [3, 3, 0, 0]}}))}],
+  }));
+}
+
+function drawGovernance() {
+  const pts = ROWS.filter(r => r.g && r.g.rq != null && sc(r, RE_ALL) != null)
+    .map(r => [r.g.rq, sc(r, RE_ALL), r.name, (r.w || {}).pop || 0]);
+  chart("c-governance", baseOpt({
+    grid: {left: 8, right: 20, top: 26, bottom: 38, containLabel: true},
+    tooltip: {trigger: "item", formatter: p => `${p.data[2]}<br>Regulatory quality ${fmt2(p.data[0])}<br>Renewable score ${fmt1(p.data[1])}`},
+    xAxis: {type: "value", name: "Regulatory quality, minus 2.5 to plus 2.5", nameLocation: "middle", nameGap: 30,
+            nameTextStyle: {color: MUTED(), fontSize: 11}, splitLine: {lineStyle: {color: LINE(), opacity: .5}}},
+    yAxis: {type: "value", name: "Renewable score", min: 0, max: 100, nameTextStyle: {color: MUTED(), fontSize: 11}},
+    series: [{type: "scatter", data: pts, symbolSize: p => Math.max(5, Math.min(24, Math.sqrt(p[3] / 1e6) * 1.4)),
+      itemStyle: {color: ACCENT(), opacity: .5, borderColor: ACCENT(), borderWidth: .5}}],
   }));
 }
 
 function drawTopBottom() {
-  const scored = ROWS.filter(r => r.rise_re_all != null).sort((a, b) => b.rise_re_all - a.rise_re_all);
+  const scored = ROWS.filter(r => sc(r, RE_ALL) != null).sort((a, b) => sc(b, RE_ALL) - sc(a, RE_ALL));
   const pick = scored.slice(0, 12).concat(scored.slice(-12)).reverse();
   chart("c-topbottom", baseOpt({
-    grid: {left: 8, right: 40, top: 16, bottom: 22, containLabel: true},
+    grid: {left: 8, right: 44, top: 14, bottom: 24, containLabel: true},
     xAxis: {type: "value", max: 100, splitLine: {lineStyle: {color: LINE(), opacity: .5}}},
-    yAxis: {type: "category", data: pick.map(r => r.name),
-            axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 10}},
-    series: [{type: "bar", barMaxWidth: 11, data: pick.map(r => ({
-        value: Math.round(r.rise_re_all * 10) / 10,
-        itemStyle: {color: rampHue(bandOf(r.rise_re_all).tone), borderRadius: [0, 3, 3, 0]}}))}],
+    yAxis: {type: "category", data: pick.map(r => r.name), axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 10}},
+    series: [{type: "bar", barMaxWidth: 10,
+      data: pick.map(r => ({value: sc(r, RE_ALL), itemStyle: {color: rampHue(bandTone(sc(r, RE_ALL))), borderRadius: [0, 3, 3, 0]}}))}],
   }));
 }
 
-function drawScoreVsLoss() {
-  const pts = ROWS.filter(r => r.rise_re_all != null && r.losses_pct != null)
-    .map(r => [Math.round(r.rise_re_all * 10) / 10, Math.round(r.losses_pct * 100) / 100, r.name, r.pop || 0]);
-  chart("c-score-loss", baseOpt({
-    grid: {left: 8, right: 20, top: 24, bottom: 30, containLabel: true},
-    tooltip: {trigger: "item", formatter: p => `${p.data[2]}<br>Framework ${p.data[0]}<br>Losses ${p.data[1]}%`},
-    xAxis: {type: "value", name: "Framework score", nameLocation: "middle", nameGap: 26,
-            nameTextStyle: {color: MUTED(), fontSize: 11}, min: 0, max: 100,
-            splitLine: {lineStyle: {color: LINE(), opacity: .5}}},
-    yAxis: {type: "value", name: "Losses (%)", nameTextStyle: {color: MUTED(), fontSize: 11}},
-    series: [{type: "scatter", data: pts, symbolSize: p => Math.max(5, Math.min(26, Math.sqrt(p[3] / 1e6) * 1.5)),
-      itemStyle: {color: ACCENT(), opacity: .55, borderColor: ACCENT(), borderWidth: .6}}],
-  }));
-}
-
-/* -------------------------------------------------------- grid tab panels */
 function drawLossRank() {
-  const top = ROWS.filter(r => r.losses_pct != null).sort((a, b) => b.losses_pct - a.losses_pct).slice(0, 20).reverse();
+  const top = ROWS.filter(r => r.w && r.w.losses != null).sort((a, b) => b.w.losses - a.w.losses).slice(0, 20).reverse();
   chart("c-loss-rank", baseOpt({
-    grid: {left: 8, right: 46, top: 16, bottom: 22, containLabel: true},
+    grid: {left: 8, right: 46, top: 14, bottom: 24, containLabel: true},
     xAxis: {type: "value", splitLine: {lineStyle: {color: LINE(), opacity: .5}},
             axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 10, formatter: "{value}%"}},
-    yAxis: {type: "category", data: top.map(r => r.name),
-            axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 10}},
-    series: [{type: "bar", barMaxWidth: 11, data: top.map(r => ({
-        value: Math.round(r.losses_pct * 100) / 100,
-        itemStyle: {color: r.losses_pct > 15 ? "#d9534f" : ACCENT(), borderRadius: [0, 3, 3, 0]}}))}],
+    yAxis: {type: "category", data: top.map(r => r.name), axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 10}},
+    series: [{type: "bar", barMaxWidth: 10, data: top.map(r => ({
+      value: r.w.losses, itemStyle: {color: r.w.losses > 15 ? "#d9534f" : ACCENT(), borderRadius: [0, 3, 3, 0]}}))}],
   }));
 }
 
 function drawLossRegion() {
-  const cats = REGIONS;
-  const med = cats.map(rg => median(ROWS.filter(r => (r.region || "").trim() === rg).map(r => r.losses_pct)));
-  const p25 = cats.map(rg => {
-    const v = ROWS.filter(r => (r.region || "").trim() === rg).map(r => r.losses_pct).filter(x => x != null).sort((a, b) => a - b);
-    return v.length ? v[Math.floor(v.length * .25)] : null;
-  });
-  const p75 = cats.map(rg => {
-    const v = ROWS.filter(r => (r.region || "").trim() === rg).map(r => r.losses_pct).filter(x => x != null).sort((a, b) => a - b);
-    return v.length ? v[Math.floor(v.length * .75)] : null;
-  });
+  const meds = REGIONS.map(rg => med(ROWS.filter(r => r.region === rg).map(r => (r.w || {}).losses)));
+  const world = med(ROWS.map(r => (r.w || {}).losses));
   chart("c-loss-region", baseOpt({
-    grid: {left: 8, right: 18, top: 24, bottom: 40, containLabel: true},
+    grid: {left: 8, right: 18, top: 26, bottom: 38, containLabel: true},
     tooltip: {trigger: "axis", formatter: p => `${p[0].name}<br>Median ${fmt1(p[0].value)}%`},
-    xAxis: {type: "category", data: cats.map(c => c.replace("Middle East, North Africa, Afghanistan & Pakistan", "MENA and Pakistan").replace("Latin America & Caribbean", "Latin America")),
+    xAxis: {type: "category", data: REGIONS.map(shortRegion),
             axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 10, interval: 0, overflow: "break", width: 78}},
     yAxis: {type: "value", name: "Losses (%)", nameTextStyle: {color: MUTED(), fontSize: 11},
             splitLine: {lineStyle: {color: LINE(), opacity: .5}}},
-    series: [{type: "bar", barMaxWidth: 26, data: med.map(v => v == null ? null : Math.round(v * 100) / 100),
+    series: [{type: "bar", barMaxWidth: 24, data: meds.map(v => v == null ? null : Math.round(v * 100) / 100),
       itemStyle: {color: ACCENT(), borderRadius: [3, 3, 0, 0]},
       markLine: {silent: true, symbol: "none", lineStyle: {color: MUTED(), type: "dashed", width: 1},
-        data: [{yAxis: median(ROWS.map(r => r.losses_pct)), label: {formatter: "median", color: MUTED(), fontSize: 10}}]}}],
+        data: [{yAxis: world == null ? 0 : world, label: {formatter: "world median", color: MUTED(), fontSize: 10}}]}}],
   }));
 }
 
-function drawLossVsUse() {
-  const pts = ROWS.filter(r => r.losses_pct != null && r.kwh_pc != null && r.kwh_pc > 0)
-    .map(r => [Math.round(r.kwh_pc), Math.round(r.losses_pct * 100) / 100, r.name]);
+function drawLossUse() {
+  const pts = ROWS.filter(r => r.w && r.w.losses != null && r.w.kwh_pc != null && r.w.kwh_pc > 0)
+    .map(r => [r.w.kwh_pc, r.w.losses, r.name]);
   chart("c-loss-use", baseOpt({
-    grid: {left: 8, right: 20, top: 24, bottom: 30, containLabel: true},
-    tooltip: {trigger: "item", formatter: p => `${p.data[2]}<br>${fmtInt(p.data[0])} kWh per person<br>Losses ${p.data[1]}%`},
-    xAxis: {type: "log", name: "Consumption (kWh per person)", nameLocation: "middle", nameGap: 26,
-            nameTextStyle: {color: MUTED(), fontSize: 11},
-            axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 10},
-            splitLine: {lineStyle: {color: LINE(), opacity: .4}}},
+    grid: {left: 8, right: 20, top: 26, bottom: 38, containLabel: true},
+    tooltip: {trigger: "item", formatter: p => `${p.data[2]}<br>${fmtInt(p.data[0])} kWh per person<br>Losses ${fmt1(p.data[1])}%`},
+    xAxis: {type: "log", name: "Consumption, kWh per person, log scale", nameLocation: "middle", nameGap: 30,
+            nameTextStyle: {color: MUTED(), fontSize: 11}, axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 10},
+            splitLine: {lineStyle: {color: LINE(), opacity: .35}}},
     yAxis: {type: "value", name: "Losses (%)", nameTextStyle: {color: MUTED(), fontSize: 11}},
-    series: [{type: "scatter", data: pts, symbolSize: 7,
-      itemStyle: {color: ACCENT(), opacity: .5, borderColor: ACCENT(), borderWidth: .5}}],
+    series: [{type: "scatter", data: pts, symbolSize: 6, itemStyle: {color: ACCENT(), opacity: .5}}],
   }));
 }
 
 function drawAccessBands() {
   const bands = [[0, 25], [25, 50], [50, 75], [75, 95], [95, 101]];
   const cat = bands.map(b => b[0] + " to " + (b[1] - 1) + "%");
-  const high = bands.map(b => ROWS.filter(r => r.access_pct != null && r.rise_re_all != null && r.access_pct >= b[0] && r.access_pct < b[1] && r.rise_re_all >= 60).length);
-  const low = bands.map(b => ROWS.filter(r => r.access_pct != null && r.rise_re_all != null && r.access_pct >= b[0] && r.access_pct < b[1] && r.rise_re_all < 60).length);
+  const hi = bands.map(b => ROWS.filter(r => r.w && r.w.access != null && sc(r, RE_ALL) != null && r.w.access >= b[0] && r.w.access < b[1] && sc(r, RE_ALL) >= 60).length);
+  const lo = bands.map(b => ROWS.filter(r => r.w && r.w.access != null && sc(r, RE_ALL) != null && r.w.access >= b[0] && r.w.access < b[1] && sc(r, RE_ALL) < 60).length);
   chart("c-access-bands", baseOpt({
     legend: {top: 0, textStyle: {color: MUTED(), fontFamily: FONT(), fontSize: 11}},
-    grid: {left: 8, right: 18, top: 40, bottom: 30, containLabel: true},
+    grid: {left: 8, right: 18, top: 42, bottom: 30, containLabel: true},
     xAxis: {type: "category", data: cat, axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 10, interval: 0}},
     yAxis: {type: "value", name: "Countries", nameTextStyle: {color: MUTED(), fontSize: 11}},
     series: [
-      {name: "Framework 60 or above", type: "bar", stack: "a", barMaxWidth: 40, data: high, itemStyle: {color: ACCENT()}},
-      {name: "Framework below 60", type: "bar", stack: "a", barMaxWidth: 40, data: low, itemStyle: {color: document.documentElement.dataset.theme === "light" ? "#c3d3ea" : "#2b4266"}},
+      {name: "Framework 60 or above", type: "bar", stack: "a", barMaxWidth: 38, data: hi, itemStyle: {color: ACCENT()}},
+      {name: "Framework below 60", type: "bar", stack: "a", barMaxWidth: 38, data: lo, itemStyle: {color: DARK() ? "#2b4266" : "#c3d3ea"}},
     ],
   }));
 }
 
-/* ------------------------------------------------------------- country tab */
+function drawGovRegion() {
+  const meds = REGIONS.map(rg => med(ROWS.filter(r => r.region === rg).map(r => (r.g || {}).rq)));
+  chart("c-gov-region", baseOpt({
+    grid: {left: 8, right: 18, top: 26, bottom: 38, containLabel: true},
+    xAxis: {type: "category", data: REGIONS.map(shortRegion),
+            axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 10, interval: 0, overflow: "break", width: 78}},
+    yAxis: {type: "value", name: "Regulatory quality", nameTextStyle: {color: MUTED(), fontSize: 11},
+            splitLine: {lineStyle: {color: LINE(), opacity: .5}}},
+    series: [{type: "bar", barMaxWidth: 24, data: meds.map(v => v == null ? null : Math.round(v * 100) / 100),
+      itemStyle: {color: ACCENT(), borderRadius: [3, 3, 0, 0]}}],
+  }));
+}
+
+function drawReVsLosses() {
+  const pts = ROWS.filter(r => r.w && r.w.losses != null && r.w.re_elec != null)
+    .map(r => [r.w.re_elec, r.w.losses, r.name]);
+  chart("c-re-loss", baseOpt({
+    grid: {left: 8, right: 20, top: 26, bottom: 38, containLabel: true},
+    tooltip: {trigger: "item", formatter: p => `${p.data[2]}<br>Renewables ${fmt1(p.data[0])}% of electricity<br>Losses ${fmt1(p.data[1])}%`},
+    xAxis: {type: "value", name: "Renewables, share of electricity (%)", nameLocation: "middle", nameGap: 30,
+            nameTextStyle: {color: MUTED(), fontSize: 11}, splitLine: {lineStyle: {color: LINE(), opacity: .5}}},
+    yAxis: {type: "value", name: "Losses (%)", nameTextStyle: {color: MUTED(), fontSize: 11}},
+    series: [{type: "scatter", data: pts, symbolSize: 6, itemStyle: {color: ACCENT(), opacity: .5}}],
+  }));
+}
+
+function drawInvestment() {
+  const pts = ROWS.filter(r => r.w && r.w.investment != null && sc(r, RE_ALL) != null)
+    .map(r => [sc(r, RE_ALL), r.w.investment, r.name]);
+  chart("c-invest", baseOpt({
+    grid: {left: 8, right: 20, top: 26, bottom: 38, containLabel: true},
+    tooltip: {trigger: "item", formatter: p => `${p.data[2]}<br>Score ${fmt1(p.data[0])}<br>Investment ${fmt1(p.data[1])}% of GDP`},
+    xAxis: {type: "value", name: "Renewable score", min: 0, max: 100, nameLocation: "middle", nameGap: 30,
+            nameTextStyle: {color: MUTED(), fontSize: 11}, splitLine: {lineStyle: {color: LINE(), opacity: .5}}},
+    yAxis: {type: "value", name: "Gross capital formation, % of GDP", nameTextStyle: {color: MUTED(), fontSize: 11}},
+    series: [{type: "scatter", data: pts, symbolSize: 6, itemStyle: {color: ACCENT(), opacity: .5}}],
+  }));
+}
+
 function initCountryPicker() {
   const sel = document.getElementById("ctrysel");
-  sel.innerHTML = ROWS.filter(r => r.rise_re_all != null).sort((a, b) => a.name.localeCompare(b.name))
-    .map(r => `<option value="${r.iso}">${r.name}</option>`).join("");
+  const opts = ROWS.filter(r => Object.keys(r.rise || {}).length).sort((a, b) => a.name.localeCompare(b.name));
+  sel.innerHTML = opts.map(r => `<option value="${r.iso}">${r.name}</option>`).join("");
   sel.addEventListener("change", () => drawCountry(sel.value));
   drawCountry(sel.value);
 }
 function kv(host, rows) {
-  document.getElementById(host).innerHTML = rows.map(([k, v, s]) =>
-    `<div class="kvrow"><span class="k">${k}</span><span class="v">${v}</span>${s ? `<span class="s">${s}</span>` : ""}</div>`).join("");
+  const el = document.getElementById(host);
+  if (!el) return;
+  el.innerHTML = rows.map(([k, v]) => `<div class="kvrow"><span class="k">${k}</span><span class="v">${v}</span></div>`).join("");
 }
 function drawCountry(iso) {
-  const v = byIso[iso];
-  if (!v) return;
-  document.getElementById("ctrymeta").textContent = [v.region, v.income].filter(Boolean).join(" · ");
-  const band = bandOf(v.rise_re_all);
-  document.getElementById("ctrybadge").textContent = band ? band.label : "No score";
-  document.getElementById("ctrybadge").style.background = band ? rampHue(band.tone) : "transparent";
-  kv("k-rules", [
-    ["Renewable energy", fmt1(v.rise_re_all)],
-    ["Energy efficiency", fmt1(v.rise_ee_all)],
-    ["Energy access", fmt1(v.rise_ea_all)],
-    ["Clean cooking", fmt1(v.rise_cc_all)],
+  const r = byIso[iso];
+  if (!r) return;
+  const w = r.w || {}, g = r.g || {};
+  $("#ctrymeta").textContent = [r.region, r.income].filter(Boolean).join(" · ");
+  const badge = $("#ctrybadge");
+  const tone = bandTone(sc(r, RE_ALL));
+  badge.textContent = sc(r, RE_ALL) == null ? "No score" : fmt1(sc(r, RE_ALL)) + " / 100";
+  badge.style.background = tone ? rampHue(tone) : "transparent";
+  kv("k-frameworks", [
+    ["Renewable energy", fmt1(sc(r, "WB_RISE_RE_ALL"))],
+    ["Electricity access", fmt1(sc(r, "WB_RISE_EA_ALL"))],
+    ["Energy efficiency", fmt1(sc(r, "WB_RISE_EE_ALL"))],
+    ["Clean cooking", fmt1(sc(r, "WB_RISE_CC_ALL"))],
+    ["Off-grid framework", fmt1(sc(r, "WB_RISE_FRM_OGS"))],
+    ["Minigrid framework", fmt1(sc(r, "WB_RISE_FRM_MGRI"))],
   ]);
   kv("k-grid", [
-    ["Losses", fmt1(v.losses_pct) + (v.losses_pct == null ? "" : "%")],
-    ["Access", fmt1(v.access_pct) + (v.access_pct == null ? "" : "%")],
-    ["Consumption", v.kwh_pc == null ? "-" : fmtInt(v.kwh_pc) + " kWh"],
-    ["Population", fmtMil(v.pop)],
+    ["Losses", w.losses == null ? "-" : fmt1(w.losses) + "%"],
+    ["Access", w.access == null ? "-" : fmt1(w.access) + "%"],
+    ["Rural access", w.access_rural == null ? "-" : fmt1(w.access_rural) + "%"],
+    ["Consumption", w.kwh_pc == null ? "-" : fmtInt(w.kwh_pc) + " kWh"],
+    ["Renewables in electricity", w.re_elec == null ? "-" : fmt1(w.re_elec) + "%"],
+    ["Energy imports", w.energy_imports == null ? "-" : fmt1(w.energy_imports) + "%"],
   ]);
-  const hist = (SER["WB_RISE_RE_ALL"] || {})[iso] || {};
+  kv("k-econ", [
+    ["Population", fmtMil(w.pop)],
+    ["GDP per head", w.gdppc == null ? "-" : "$" + fmtInt(w.gdppc)],
+    ["Investment", w.investment == null ? "-" : fmt1(w.investment) + "% of GDP"],
+    ["Urban", w.urban == null ? "-" : fmt1(w.urban) + "%"],
+    ["Regulatory quality", fmt2(g.rq)],
+    ["Government effectiveness", fmt2(g.ge)],
+  ]);
+  const hist = TR[iso] || {};
   const yrs = Object.keys(hist).map(Number).sort((a, b) => a - b);
   chart("c-ctry-trend", baseOpt({
-    grid: {left: 8, right: 18, top: 24, bottom: 28, containLabel: true},
-    xAxis: {type: "category", data: yrs.map(String),
-            axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 10}},
+    grid: {left: 8, right: 20, top: 26, bottom: 28, containLabel: true},
+    xAxis: {type: "category", data: yrs.map(String), axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 10}},
     yAxis: {type: "value", min: 0, max: 100, splitLine: {lineStyle: {color: LINE(), opacity: .5}}},
-    series: [{type: "line", smooth: true, data: yrs.map(y => hist[y]),
-      lineStyle: {color: ACCENT(), width: 2.4}, itemStyle: {color: ACCENT()},
+    series: yrs.length ? [{type: "line", smooth: true, data: yrs.map(y => hist[y]),
+      lineStyle: {color: ACCENT(), width: 2.4}, itemStyle: {color: ACCENT()}, symbolSize: 5,
       areaStyle: {color: {type: "linear", x: 0, y: 0, x2: 0, y2: 1,
-        colorStops: [{offset: 0, color: ACCENT() + "55"}, {offset: 1, color: ACCENT() + "00"}]}}}],
+        colorStops: [{offset: 0, color: ACCENT() + "55"}, {offset: 1, color: ACCENT() + "00"}]}}}] : [],
+  }));
+  const codes = ["WB_RISE_RE_ALL", "WB_RISE_EA_ALL", "WB_RISE_EE_ALL", "WB_RISE_CC_ALL", "WB_RISE_FR_GREL", "WB_RISE_ELTN_PL"];
+  chart("c-ctry-compare", baseOpt({
+    legend: {top: 0, data: ["Country", "Region median", "World median"], textStyle: {color: MUTED(), fontFamily: FONT(), fontSize: 11}},
+    grid: {left: 8, right: 18, top: 42, bottom: 54, containLabel: true},
+    xAxis: {type: "category", data: codes.map(nameOf),
+            axisLabel: {color: MUTED(), fontFamily: FONT(), fontSize: 9.5, interval: 0, overflow: "break", width: 82}},
+    yAxis: {type: "value", max: 100, splitLine: {lineStyle: {color: LINE(), opacity: .5}}},
+    series: [
+      {name: "Country", type: "bar", barMaxWidth: 15, data: codes.map(c => sc(r, c)), itemStyle: {color: ACCENT(), borderRadius: [3, 3, 0, 0]}},
+      {name: "Region median", type: "bar", barMaxWidth: 15, data: codes.map(c => AGG[c] ? AGG[c][r.region] : null),
+        itemStyle: {color: DARK() ? "#2b4266" : "#b9d0e9", borderRadius: [3, 3, 0, 0]}},
+      {name: "World median", type: "bar", barMaxWidth: 15, data: codes.map(c => AGG[c] ? AGG[c].World : null),
+        itemStyle: {color: DARK() ? "#1d3149" : "#dfe8f4", borderRadius: [3, 3, 0, 0]}},
+    ],
   }));
 }
 
-/* -------------------------------------------------------------- table tab */
-let SORT = {k: "rise_re_all", dir: -1};
-let CURRENT = "table";
+function buildRegister() {
+  const tb = document.getElementById("rtbody");
+  if (!tb) return;
+  const rows = Object.keys(LAB).map(code => {
+    const n = (DATA.instruments.find(i => i.code === code) || {}).countries || 0;
+    const world = AGG[code] ? AGG[code].World : null;
+    const vals = REGIONS.map(rg => (AGG[code] ? AGG[code][rg] : null)).filter(v => v != null);
+    const lo = vals.length ? Math.min(...vals) : null, hi = vals.length ? Math.max(...vals) : null;
+    return {code, name: nameOf(code), n, world, spread: lo == null ? null : hi - lo, lo, hi};
+  }).sort((a, b) => b.n - a.n);
+  tb.innerHTML = rows.map(r => `<tr>
+    <td class="l">${r.name}</td><td class="n">${r.n}</td><td class="n">${fmt1(r.world)}</td>
+    <td class="n">${r.spread == null ? "-" : fmt1(r.spread)}</td>
+    <td class="l">${r.lo == null ? "-" : fmt1(r.lo) + " to " + fmt1(r.hi)}</td>
+    <td class="l">${r.code}</td></tr>`).join("");
+}
+
+let SORT = {k: "re", dir: -1};
 const COLS = [
   ["name", "Country", "l"], ["region", "Region", "l"], ["income", "Income group", "l"],
-  ["rise_re_all", "Renewable framework", "n"], ["rise_ee_all", "Energy efficiency", "n"],
-  ["rise_ea_all", "Energy access", "n"], ["rise_cc_all", "Clean cooking", "n"],
-  ["losses_pct", "Losses (%)", "n"], ["access_pct", "Access (%)", "n"],
-  ["kwh_pc", "kWh per person", "n"], ["pop", "Population", "n"],
+  ["re", "Renewable score", "n"], ["ea", "Access score", "n"], ["ee", "Efficiency score", "n"],
+  ["cc", "Cooking score", "n"], ["grid", "Grid framework", "n"],
+  ["losses", "Losses (%)", "n"], ["access", "Access (%)", "n"],
+  ["re_elec", "RE electricity (%)", "n"], ["kwh", "kWh per person", "n"],
+  ["rq", "Regulatory quality", "n"], ["pop", "Population", "n"],
 ];
+function rowVal(r, k) {
+  switch (k) {
+    case "re": return sc(r, RE_ALL);
+    case "ea": return sc(r, "WB_RISE_EA_ALL");
+    case "ee": return sc(r, "WB_RISE_EE_ALL");
+    case "cc": return sc(r, "WB_RISE_CC_ALL");
+    case "grid": return sc(r, "WB_RISE_FR_GREL");
+    case "losses": return (r.w || {}).losses;
+    case "access": return (r.w || {}).access;
+    case "re_elec": return (r.w || {}).re_elec;
+    case "kwh": return (r.w || {}).kwh_pc;
+    case "rq": return (r.g || {}).rq;
+    case "pop": return (r.w || {}).pop;
+    default: return r[k];
+  }
+}
 function buildTable() {
   document.getElementById("thead").innerHTML = "<tr>" + COLS.map(([k, label, kind]) =>
     `<th class="${kind}" data-k="${k}">${label}${SORT.k === k ? (SORT.dir < 0 ? " ▾" : " ▴") : ""}</th>`).join("") + "</tr>";
   const rows = [...ROWS].sort((a, b) => {
-    const x = a[SORT.k], y = b[SORT.k];
+    const x = rowVal(a, SORT.k), y = rowVal(b, SORT.k);
     if (x == null && y == null) return 0;
     if (x == null) return 1;
     if (y == null) return -1;
-    return (typeof x === "string" ? String(x).localeCompare(String(y)) : x - y) * SORT.dir;
+    return (typeof x === "string" ? x.localeCompare(y) : x - y) * SORT.dir;
   });
   document.getElementById("tbody").innerHTML = rows.map(r => "<tr>" + COLS.map(([k, , kind]) => {
-    let val = r[k];
-    if (k === "pop") val = fmtInt(val);
-    else if (kind === "n") val = val == null ? "-" : fmt1(val);
-    return `<td class="${kind}">${val == null ? "-" : val}</td>`;
+    const v = rowVal(r, k);
+    const txt = v == null ? "-" : (k === "pop" ? fmtInt(v) : kind === "n" ? fmt1(v) : v);
+    return `<td class="${kind}">${txt}</td>`;
   }).join("") + "</tr>").join("");
   document.querySelectorAll("#thead th").forEach(th => th.addEventListener("click", () => {
     const k = th.dataset.k;
@@ -1140,24 +1245,11 @@ function buildTable() {
   }));
 }
 
-/* --------------------------------------------------------- model register */
-const MODELS = [
-  ["Capacity-limited", "The connection is firm up to an agreed capacity and constrained above it.", "United Kingdom, Australia, Spain"],
-  ["Time-limited", "Full access for part of the day or year, constrained outside those hours.", "United Kingdom, European Union"],
-  ["Dynamic operating envelope", "The export or import limit moves with real-time network conditions.", "Australia, United Kingdom"],
-  ["Fully flexible", "Access is curtailed whenever the network needs it, with no firm floor.", "United Kingdom, Spain"],
-];
-function buildModels() {
-  const el = document.getElementById("mtbody");
-  if (!el) return;
-  el.innerHTML = MODELS.map(([m, d, w]) => `<tr><td class="l">${m}</td><td class="l">${d}</td><td class="l">${w}</td></tr>`).join("");
-}
-
-/* ------------------------------------------------------------------- csv */
 function downloadCSV() {
   const head = COLS.map(c => c[1]);
-  const body = [...ROWS].sort((a, b) => (b.rise_re_all || 0) - (a.rise_re_all || 0))
-    .map(r => COLS.map(([k]) => r[k] == null ? "" : String(r[k]).replace(/"/g, '""')).map(v => `"${v}"`).join(","));
+  const body = [...ROWS].sort((a, b) => (rowVal(b, "re") || 0) - (rowVal(a, "re") || 0))
+    .map(r => COLS.map(([k]) => { const v = rowVal(r, k); return v == null ? "" : String(v).replace(/"/g, '""'); })
+      .map(v => `"${v}"`).join(","));
   const csv = "\ufeff" + head.join(",") + "\n" + body.join("\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv;charset=utf-8"}));
@@ -1166,23 +1258,24 @@ function downloadCSV() {
   toast("Downloaded");
 }
 
-/* ---------------------------------------------------------------- tabs */
 const TAB_CLAIM = {
-  table: "Every country with a regulatory score or grid loss figure, sortable by any column.",
-  country: "One country against the rest, with its framework score traced back to 2010.",
-  rules: "Four regulatory pillars scored out of 100, and how the regions compare.",
+  table: "Every country with a regulatory score, a grid loss figure or a governance rating, sortable on any column.",
+  country: "One country against its region and the world, with its renewable score traced back to 2010.",
+  rules: "Twenty seven regulatory instruments scored out of 100, and where each part of the world stands.",
   grid: "Losses are the clearest measure of how a network performs before new capacity arrives.",
-  models: "Four ways to connect a generator without firm access, and where each is written into rules.",
+  govern: "A country can write good rules and still fail to enforce them. These are the two measured side by side.",
+  register: "The instrument list itself: coverage, world median, and how far the regions diverge.",
 };
-const PANELS = ["table", "country", "rules", "grid", "models"];
+const PANELS = ["table", "country", "rules", "grid", "govern", "register"];
+let CURRENT = "table";
 function showTab(id) {
   PANELS.forEach(p => {
-    const sec = document.getElementById(p);
-    const btn = document.getElementById("tab-" + p);
-    const on = p === id;
+    const sec = document.getElementById(p), btn = document.getElementById("tab-" + p), on = p === id;
     if (sec) sec.hidden = !on;
     if (btn) { btn.classList.toggle("on", on); btn.setAttribute("aria-selected", on ? "true" : "false"); }
     if (p === "table") { const w = document.getElementById("tblwrap"); if (w) w.hidden = !on; }
+    const ov = document.getElementById("overview");
+    if (ov) ov.hidden = id !== "table";
   });
   const sel = document.getElementById("tabsel");
   if (sel) sel.value = id;
@@ -1191,11 +1284,20 @@ function showTab(id) {
   CURRENT = id;
   requestAnimationFrame(() => { paintPanel(id); resizeAll(); });
 }
+const PANEL_DRAW = {
+  country: () => { const s = document.getElementById("ctrysel"); if (s && s.value) drawCountry(s.value); },
+  rules: () => { drawInstruments(); drawPillarRegion(); drawDistribution(); drawGovernance(); drawTopBottom(); },
+  grid: () => { drawLossRank(); drawLossRegion(); drawLossUse(); drawAccessBands(); },
+  govern: () => { drawGovRegion(); drawReVsLosses(); drawInvestment(); },
+  register: () => buildRegister(),
+  table: () => {},
+};
+function paintPanel(id) { const f = PANEL_DRAW[id]; if (f) f(); }
+function paintAll() { buildKpis(); buildTable(); paintPanel(CURRENT); }
 function resizeAll() { Object.values(CH).forEach(i => { try { i.resize(); } catch (e) {} }); }
 
-/* --------------------------------------------------------------- shell */
 function syncThemeButton() {
-  const dark = document.documentElement.dataset.theme === "dark";
+  const dark = DARK();
   const i = document.getElementById("theme-i"), t = document.getElementById("theme-t");
   if (i) i.innerHTML = `<svg class="ic"><use href="#i-${dark ? "sun" : "moon"}"></use></svg>`;
   if (t) t.textContent = dark ? "Light" : "Dark";
@@ -1207,22 +1309,10 @@ function applyTheme(mode) {
   drawMap();
   paintAll();
 }
-
-const PANEL_DRAW = {
-  country: () => { const s = document.getElementById("ctrysel"); if (s && s.value) drawCountry(s.value); },
-  rules:   () => { drawPillarByRegion(); drawScoreDist(); drawScoreVsLoss(); drawTopBottom(); },
-  grid:    () => { drawLossRank(); drawLossRegion(); drawLossVsUse(); drawAccessBands(); },
-  models:  () => {},
-  table:   () => {},
-};
-function paintPanel(id) { const f = PANEL_DRAW[id]; if (f) f(); }
-function paintAll() { buildKpis(); buildTable(); paintPanel(CURRENT); }
-
 function boot() {
-  document.documentElement.dataset.theme = localStorage.getItem("gr-theme") || "light";
+  document.documentElement.dataset.theme = localStorage.getItem("gr-theme") || "dark";
   syncThemeButton();
-  document.getElementById("theme").addEventListener("click", () =>
-    applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+  document.getElementById("theme").addEventListener("click", () => applyTheme(DARK() ? "light" : "dark"));
   document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => showTab(b.id.replace("tab-", ""))));
   const sel = document.getElementById("tabsel");
   if (sel) sel.addEventListener("change", () => showTab(sel.value));
@@ -1234,13 +1324,11 @@ function boot() {
   buildKpis();
   drawMap();
   initCountryPicker();
-  buildModels();
   buildTable();
   showTab("table");
   window.addEventListener("resize", resizeAll);
   document.fonts.ready.then(() => { paintPanel(CURRENT); resizeAll(); });
 }
-
 document.addEventListener("DOMContentLoaded", boot);
 
 </script>
