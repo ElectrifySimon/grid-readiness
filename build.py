@@ -19,6 +19,15 @@ for needle in ("__BUILD_DATE__", "ELECTRIFY_DATA"):
         raise SystemExit("build failed, leftover: " + needle)
 build = ROOT / "build"
 build.mkdir(exist_ok=True)
+
+# copy the React bundle for the register component
+import shutil
+(build / "assets").mkdir(exist_ok=True)
+for f in ("ui.js", "ui.css"):
+    src = ROOT / "assets" / f
+    if src.exists():
+        shutil.copy2(src, build / "assets" / f)
+
 (build / "index.html").write_text(html)
 print("build/index.html %s bytes, %d countries, %d geometries"
       % (f"{len(html):,}", len(data["countries"]), len(geo["features"])))

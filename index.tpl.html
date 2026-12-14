@@ -686,6 +686,7 @@ th.sortable.desc::after{content:" \2193";opacity:.8}
 .modal-flags .m-on{color:var(--accent)}
 .modal-flags .m-off{color:var(--muted)}
 </style>
+<link rel="stylesheet" href="assets/ui.css">
 </head>
 
 <body>
@@ -804,23 +805,7 @@ th.sortable.desc::after{content:" \2193";opacity:.8}
 
     <section id="clauses" class="charts" role="tabpanel" aria-labelledby="tab-clauses" tabindex="0">
     <div class="chartgrid">
-      <div class="card wide">
-        <h3>Access rules against five indicators</h3>
-        <p class="unit">35 national instruments · five connection mechanisms · read from the regulator or gazette that issued each</p>
-        <div id="csum" class="csum"></div>
-        <div class="cfilt" id="cfilt" role="group" aria-label="Filter rows">
-          <button data-k="all" class="on">All</button>
-          <button data-k="study">Study step</button>
-          <button data-k="clock">Deadline</button>
-          <button data-k="fee">Fee or guarantee</button>
-          <button data-k="cap">Cap or quota</button>
-          <button data-k="dormant">Not in force</button>
-        </div>
-        <table class="regtable" id="ctbl">
-          <thead><tr><th class="l sortable" data-s="country">Country</th><th class="l sortable" data-s="instrument">Instrument</th><th class="c sortable" data-s="study">Study<br>step</th><th class="c sortable" data-s="clock">Dead<br>line</th><th class="c sortable" data-s="fee">Fee</th><th class="c sortable" data-s="cap">Cap</th><th class="c sortable" data-s="dormant">In<br>force</th><th class="c sortable" data-s="date">Year</th></tr></thead>
-          <tbody id="ctbody"></tbody>
-        </table>
-      </div>
+      <div id="ui-root"></div>
       <div class="card wide">
         <h3>Five mechanisms decide who connects</h3>
         <div class="prose">
@@ -841,28 +826,11 @@ th.sortable.desc::after{content:" \2193";opacity:.8}
   <footer class="foot" id="foot">
     <p>Regulatory instruments: World Bank, Regulatory Indicators for Sustainable Energy, 2023, 27 indicators across 140 economies. Grid, customer and economy series: World Bank, World Development Indicators, latest year per country. Governance: World Bank, Worldwide Governance Indicators.</p>
   </footer>
-  <div class="modal" id="cmodal" role="dialog" aria-modal="true" aria-labelledby="cm-title" hidden>
-    <div class="modal-card" role="document">
-      <button class="modal-x" id="cm-x" aria-label="Close">
-        <svg class="ic" aria-hidden="true"><use href="#i-x"></use></svg>
-      </button>
-      <p class="modal-country" id="cm-country"></p>
-      <h2 id="cm-title"></h2>
-      <p class="modal-kind" id="cm-kind"></p>
-      <dl class="modal-grid">
-        <div><dt>What it changes</dt><dd id="cm-changes"></dd></div>
-        <div><dt>Access model</dt><dd id="cm-model"></dd></div>
-        <div><dt>Status</dt><dd id="cm-status"></dd></div>
-        <div><dt>Date</dt><dd id="cm-date"></dd></div>
-      </dl>
-      <h3>Five mechanisms</h3>
-      <ul class="modal-flags" id="cm-flags"></ul>
-      <p class="modal-src" id="cm-src"></p>
-    </div>
-  </div>
+  
   <div id="toast" role="status" aria-live="polite"></div>
 </div>
 
+<script src="assets/ui.js" defer></script>
 <script src="vendor/echarts.min.js"></script>
 <script src="data.js"></script>
 <script>
@@ -1094,6 +1062,12 @@ function chart(id, opt) {
     al.overflow = "break"; al.lineHeight = 11;
     a.axisLabel = al;
   });
+  // narrow plots: fewer ticks so the labels clear each other
+  const narrow = (el.clientWidth || 0) < 520;
+  if (narrow) {
+    both.filter(a => a.type === "value").forEach(a => { a.splitNumber = 4; a.axisLabel = Object.assign({}, a.axisLabel, { fontSize: 10 }); });
+    both.filter(a => a.type === "category").forEach(a => { a.axisLabel = Object.assign({}, a.axisLabel, { interval: "auto", fontSize: 10 }); });
+  }
   const g = Object.assign({}, opt.grid || {});
   opt.grid = Object.assign(g, {
     top: Math.max(g.top || 0, 40), right: Math.max(g.right || 0, 28), bottom: Math.max(g.bottom || 0, 36),
@@ -1564,7 +1538,7 @@ const PANEL_DRAW = {
   rise: () => { drawInstruments(); drawPillarRegion(); drawDistribution(); drawGovernance(); drawTopBottom(); buildRegister(); },
   grid: () => { drawLossRank(); drawLossRegion(); drawLossUse(); drawAccessBands(); },
   govern: () => { drawGovRegion(); drawReVsLosses(); drawInvestment(); },
-  clauses: () => buildClauses(),
+  clauses: () => {},
   table: () => { drawMap(); },
 };
 function paintPanel(id) { const f = PANEL_DRAW[id]; if (f) f(); }

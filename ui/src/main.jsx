@@ -1,0 +1,219 @@
+import React, { useEffect, useMemo, useState } from "react";
+import { createRoot } from "react-dom/client";
+import {
+  Card, Badge, Button, Dialog, DialogContent,
+  Table, TableHeader, TableBody
+} from "@etherealui/react";
+import "./index.css";
+
+const MECH = [
+  { k: "study", label: "Study step", yes: "a named study before the queue", no: "none set in this instrument" },
+  { k: "clock", label: "Deadline", yes: "a fixed period for the operator answer", no: "none fixed" },
+  { k: "fee", label: "Fee or guarantee", yes: "money charged or held at connection", no: "none charged" },
+  { k: "cap", label: "Cap or quota", yes: "capacity is capped or allocated", no: "none set" },
+  { k: "dormant", label: "In force", yes: "no, waits on commencement", no: "yes, in force today" }
+];
+
+const SURF = "bg-[color:var(--surface)] border-[color:var(--line)]";
+const INK = "text-[color:var(--ink)]";
+const MUTED = "text-[color:var(--muted)]";
+const LINE = "border-[color:var(--line)]";
+
+function Row({ r, onOpen }) {
+  const f = r.flags || {};
+  return (
+    <tr
+      className={`cursor-pointer border-b ${LINE} hover:bg-[color:var(--surface2)]`}
+      onClick={() => onOpen(r)}
+      onKeyDown={e => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onOpen(r))}
+      tabIndex={0}
+      aria-label={`${r.country}, ${r.instrument}`}
+    >
+      <td className={`py-2.5 pr-3 pl-3 align-top font-semibold ${INK}`}>{r.country}</td>
+      <td className={`py-2.5 pr-3 align-top ${INK}`}>{r.short || r.instrument}</td>
+      {MECH.map(m => (
+        <td key={m.k} className="py-2.5 text-center align-top">
+          {f[m.k]
+            ? <span className="text-[color:var(--accent)] font-bold">&#10003;</span>
+            : <span className="sr-only">no</span>}
+        </td>
+      ))}
+      <td className={`py-2.5 pr-3 text-center align-top ${MUTED}`}>{r.year || ""}</td>
+    </tr>
+  );
+}
+
+function MobileRow({ r, onOpen }) {
+  const f = r.flags || {};
+  const on = MECH.filter(m => m.k !== "dormant" && f[m.k]);
+  return (
+    <button
+      className={`w-full border-b ${LINE} px-1 py-3 text-left`}
+      onClick={() => onOpen(r)}
+    >
+      <div className="flex items-baseline justify-between gap-2">
+        <span className={`text-[13.5px] font-semibold ${INK}`}>{r.country}</span>
+        <span className={`text-[11px] ${MUTED}`}>{r.year || ""}</span>
+      </div>
+      <div className={`mt-0.5 text-[12.5px] leading-snug ${INK}`}>{r.short || r.instrument}</div>
+      <div className="mt-1.5 flex flex-wrap gap-1.5">
+        {on.map(m => (
+          <span key={m.k} className="rounded-full border border-[color:var(--accent)] px-2 py-[1px] text-[10px] uppercase tracking-wide text-[color:var(--accent)]">
+            {m.label}
+          </span>
+        ))}
+        {f.dormant && (
+          <span className="rounded-full border border-rose-400 px-2 py-[1px] text-[10px] uppercase tracking-wide text-rose-400">
+            not in force
+          </span>
+        )}
+      </div>
+    </button>
+  );
+}
+
+function Detail({ r, onClose }) {
+  const f = (r && r.flags) || {};
+  return (
+    <Dialog open={!!r} onOpenChange={o => !o && onClose()}>
+      <DialogContent className={`max-h-[86vh] max-w-[720px] overflow-y-auto border ${LINE} ${SURF} ${INK} p-6`}>
+        {r && (
+          <div>
+            <p className="mb-1 text-[11px] uppercase tracking-[0.09em] text-[color:var(--accent)]">{r.country}</p>
+            <h2 className={`text-[19px] font-semibold leading-snug ${INK}`}>{r.instrument}</h2>
+            <p className={`mt-1 mb-4 text-[12px] ${MUTED}`}>{r.kind}</p>
+            <div className={`grid grid-cols-1 gap-4 border-y ${LINE} py-4 sm:grid-cols-2`}>
+              <div><p className={`mb-1 text-[10.5px] uppercase tracking-[0.07em] ${MUTED}`}>What it changes</p>
+                <p className={`text-[13px] leading-relaxed ${INK}`}>{r.changes}</p></div>
+              <div className="space-y-3">
+                <div><p className={`mb-1 text-[10.5px] uppercase tracking-[0.07em] ${MUTED}`}>Access model</p>
+                  <p className={`text-[13px] ${INK}`}>{r.model}</p></div>
+                <div><p className={`mb-1 text-[10.5px] uppercase tracking-[0.07em] ${MUTED}`}>Status</p>
+                  <p className={`text-[13px] ${INK}`}>{r.status}</p></div>
+                <div><p className={`mb-1 text-[10.5px] uppercase tracking-[0.07em] ${MUTED}`}>Date</p>
+                  <p className={`text-[13px] ${INK}`}>{r.date}</p></div>
+              </div>
+            </div>
+            <p className={`mt-4 mb-2 text-[11px] uppercase tracking-[0.08em] ${MUTED}`}>Five mechanisms</p>
+            <ul className="space-y-1.5">
+              {MECH.map(m => (
+                <li key={m.k} className="flex gap-3 text-[12.5px]">
+                  <b className={`min-w-[104px] font-semibold ${INK}`}>{m.label}</b>
+                  <span className={f[m.k] ? "text-[color:var(--accent)]" : MUTED}>{f[m.k] ? m.yes : m.no}</span>
+                </li>
+              ))}
+            </ul>
+            <p className={`mt-4 text-[11.5px] ${MUTED}`}>
+              Source: <a className="text-[color:var(--accent)] underline" href={r.url} target="_blank" rel="noopener">{r.source}</a>
+            </p>
+          </div>
+        )}
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function Register() {
+  const rows = (window.GRIDRULES && window.GRIDRULES.rules) || [];
+  const [filter, setFilter] = useState("all");
+  const [sort, setSort] = useState({ k: "country", dir: 1 });
+  const [open, setOpen] = useState(null);
+
+  const counts = useMemo(
+    () => Object.fromEntries(MECH.map(m => [m.k, rows.filter(r => r.flags && r.flags[m.k]).length])),
+    [rows]
+  );
+
+  const shown = useMemo(() => {
+    const base = filter === "all" ? rows : rows.filter(r => r.flags && r.flags[filter]);
+    const val = r => (sort.k === "country" ? r.country : sort.k === "instrument" ? (r.short || r.instrument)
+      : sort.k === "year" ? (r.year || "") : (r.flags && r.flags[sort.k] ? 0 : 1));
+    return base.slice().sort((a, b) => {
+      const x = val(a), y = val(b);
+      if (typeof x === "number") return (x - y) * sort.dir;
+      return String(x).localeCompare(String(y)) * sort.dir;
+    });
+  }, [rows, filter, sort]);
+
+  const th = (label, k, cls = "") => (
+    <th
+      className={`cursor-pointer select-none whitespace-normal px-3 py-2 text-left align-bottom text-[10.5px] font-semibold uppercase tracking-[0.05em] ${MUTED} ${cls}`}
+      onClick={() => setSort(s => ({ k, dir: s.k === k ? -s.dir : 1 }))}
+    >
+      {label}{sort.k === k ? (sort.dir === 1 ? " \u2191" : " \u2193") : ""}
+    </th>
+  );
+
+  return (
+    <Card className={`border ${LINE} ${SURF} rounded-[3px] p-5`}>
+      <h3 className={`text-[13.5px] font-semibold ${INK}`}>Access rules against five indicators</h3>
+      <p className={`mt-1 mb-3 text-[11.5px] ${MUTED}`}>
+        35 national instruments · five connection mechanisms · read from the regulator or gazette that issued each
+      </p>
+
+      <div className={`mb-3 flex flex-wrap gap-x-5 gap-y-1 text-[12.5px] ${MUTED}`}>
+        {MECH.filter(m => counts[m.k]).map(m => (
+          <span key={m.k}><b className={`font-semibold ${INK}`}>{counts[m.k]}</b> of {rows.length} {m.label.toLowerCase()}</span>
+        ))}
+      </div>
+
+      <div className="mb-3 flex flex-wrap gap-2">
+        {[{ k: "all", label: "All" }, ...MECH].map(m => (
+          <Button
+            key={m.k}
+            variant="outline"
+            size="sm"
+            onClick={() => setFilter(m.k)}
+            className={`rounded-full border px-3 py-1 text-[11.5px] ${filter === m.k
+              ? "border-[color:var(--accent)] bg-[color:var(--accent)] text-[#0b0f14] hover:bg-[color:var(--accent)]"
+              : `${LINE} bg-transparent text-[color:var(--muted)] hover:text-[color:var(--ink)]`}`}
+          >
+            {m.label}
+          </Button>
+        ))}
+      </div>
+
+      <div className="mt-1 hidden md:block">
+        <div className="ui-table-flat">
+        <Table className={`w-full text-[12.5px] ${INK}`}>
+          <TableHeader>
+            <tr className={`border-b ${LINE}`}>
+              {th("Country", "country")}
+              {th("Instrument", "instrument")}
+              {MECH.map(m => (
+                <th key={m.k}
+                  className={`cursor-pointer whitespace-normal px-1 py-2 text-center align-bottom text-[10.5px] font-semibold uppercase tracking-[0.05em] ${MUTED}`}
+                  onClick={() => setSort(s => ({ k: m.k, dir: s.k === m.k ? -s.dir : 1 }))}>
+                  {m.k === "dormant" ? "In force" : m.label}
+                </th>
+              ))}
+              {th("Year", "year", "text-center")}
+            </tr>
+          </TableHeader>
+          <TableBody>
+            {shown.map(r => <Row key={r.iso} r={r} onOpen={setOpen} />)}
+          </TableBody>
+        </Table>
+        </div>
+      </div>
+
+      <div className="md:hidden">
+        {shown.map(r => <MobileRow key={r.iso} r={r} onOpen={setOpen} />)}
+      </div>
+
+      <Detail r={open} onClose={() => setOpen(null)} />
+    </Card>
+  );
+}
+
+function syncDark() {
+  const dark = document.documentElement.dataset.theme !== "light";
+  document.documentElement.classList.toggle("dark", dark);
+}
+
+const host = document.getElementById("ui-root");
+if (host) {
+  syncDark();
+  new MutationObserver(syncDark).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  createRoot(host).render(<Register />);
+}

@@ -1,0 +1,404 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@source "../node_modules/@etherealui/react/src/**/*.{ts,tsx}";
+@source "./src/**/*.{js,jsx}";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-serif: var(--font-serif);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-xs: calc(var(--radius) * 0.35);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.35);
+  --radius-2xl: calc(var(--radius) * 1.75);
+  --radius-3xl: calc(var(--radius) * 2.25);
+
+  --shadow-2xs: var(--shadow-2xs);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow: var(--shadow);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-2xl: var(--shadow-2xl);
+
+  --tracking-tighter: calc(var(--tracking-normal, 0em) - 0.05em);
+  --tracking-tight: calc(var(--tracking-normal, 0em) - 0.025em);
+  --tracking-normal: var(--tracking-normal, 0em);
+  --tracking-wide: calc(var(--tracking-normal, 0em) + 0.025em);
+  --tracking-wider: calc(var(--tracking-normal, 0em) + 0.05em);
+  --tracking-widest: calc(var(--tracking-normal, 0em) + 0.1em);
+}
+
+:root:where([data-color-theme="default"], :not([data-color-theme])) {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+
+  --bg-canvas: #ffffff;
+  --bg-subtle: #fafafa;
+  --bg-muted: #f4f4f5;
+  --bg-elevated: #ffffff;
+  --fg-primary: #18181b;
+  --fg-secondary: #52525b;
+  --fg-muted: #71717a;
+  --border-default: #e4e4e7;
+  --border-subtle: #f4f4f5;
+  --accent-primary: #2563eb;
+  --accent-soft: #dbeafe;
+
+  --background: #ffffff;
+  --foreground: #09090b;
+  --card: #ffffff;
+  --card-foreground: #09090b;
+  --popover: #ffffff;
+  --popover-foreground: #09090b;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #e4e4e7;
+  --input: #18181b;
+  --ring: #2563eb;
+  --chart-1: #2563eb;
+  --chart-2: #8b5cf6;
+  --chart-3: #10b981;
+  --chart-4: #f59e0b;
+  --chart-5: #f43f5e;
+  --sidebar: #fafafa;
+  --sidebar-foreground: #18181b;
+  --sidebar-primary: #2563eb;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f4f4f5;
+  --sidebar-accent-foreground: #18181b;
+  --sidebar-border: #e4e4e7;
+  --sidebar-ring: #2563eb;
+  --radius: 0.625rem;
+  --shadow-2xs: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px -1px rgba(0, 0, 0, 0.08);
+  --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --tracking-normal: 0em;
+  color-scheme: light;
+}
+
+.dark:where([data-color-theme="default"], :not([data-color-theme])) {
+  --bg-canvas: #09090b;
+  --bg-subtle: #121215;
+  --bg-muted: #18181b;
+  --bg-elevated: #18181b;
+  --fg-primary: #fafafa;
+  --fg-secondary: #a1a1aa;
+  --fg-muted: #71717a;
+  --border-default: #27272a;
+  --border-subtle: #18181b;
+  --accent-primary: #3b82f6;
+  --accent-soft: rgba(59, 130, 246, 0.15);
+
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #121215;
+  --card-foreground: #fafafa;
+  --popover: #18181b;
+  --popover-foreground: #fafafa;
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+  --secondary: #27272a;
+  --secondary-foreground: #fafafa;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --accent: #27272a;
+  --accent-foreground: #fafafa;
+  --destructive: #f43f5e;
+  --destructive-foreground: #ffffff;
+  --border: #27272a;
+  --input: #3f3f46;
+  --ring: #3b82f6;
+  --chart-1: #3b82f6;
+  --chart-2: #8b5cf6;
+  --chart-3: #10b981;
+  --chart-4: #f59e0b;
+  --chart-5: #f43f5e;
+  --sidebar: #121215;
+  --sidebar-foreground: #fafafa;
+  --sidebar-primary: #3b82f6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #18181b;
+  --sidebar-accent-foreground: #fafafa;
+  --sidebar-border: #27272a;
+  --sidebar-ring: #3b82f6;
+  color-scheme: dark;
+}
+
+/* ============================================================================
+ * ETHEREAL UI FULL DYNAMIC THEME ENGINE
+ * Maps active theme CSS variables (colors, shadows, radius, fonts, sidebar, charts)
+ * to Tailwind v4 tokens & DOM elements so 100% of the UI transforms live!
+ * ============================================================================ */
+html[data-color-theme]:not([data-color-theme="default"]) {
+  --bg-canvas: var(--background);
+  --bg-subtle: var(--card);
+  --bg-muted: var(--muted);
+  --bg-elevated: var(--card);
+  --fg-primary: var(--foreground);
+  --fg-secondary: var(--muted-foreground);
+  --fg-muted: var(--muted-foreground);
+  --border-default: var(--border);
+  --border-subtle: var(--border);
+  --accent-primary: var(--primary);
+
+  /* Dynamic Border Radius Scale */
+  --radius-xs: calc(var(--radius) * 0.35);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.35);
+  --radius-2xl: calc(var(--radius) * 1.75);
+  --radius-3xl: calc(var(--radius) * 2.25);
+
+  /* Primary Brand & Accent Mapping */
+  --color-blue-50: color-mix(in oklab, var(--primary) 10%, var(--background));
+  --color-blue-100: color-mix(in oklab, var(--primary) 18%, var(--background));
+  --color-blue-200: color-mix(in oklab, var(--primary) 30%, var(--background));
+  --color-blue-300: color-mix(in oklab, var(--primary) 55%, var(--foreground));
+  --color-blue-400: color-mix(in oklab, var(--primary) 78%, var(--foreground));
+  --color-blue-500: var(--primary);
+  --color-blue-600: var(--primary);
+  --color-blue-700: color-mix(in oklab, var(--primary) 85%, var(--foreground));
+  --color-blue-800: color-mix(in oklab, var(--primary) 70%, var(--background));
+  --color-blue-900: color-mix(in oklab, var(--primary) 45%, var(--background));
+  --color-blue-950: color-mix(in oklab, var(--primary) 22%, var(--background));
+
+  --color-indigo-400: color-mix(in oklab, var(--primary) 78%, var(--foreground));
+  --color-indigo-500: var(--primary);
+  --color-indigo-600: var(--primary);
+
+  /* Chart & Secondary Accent Mapping */
+  --color-violet-400: color-mix(in oklab, var(--chart-2, var(--primary)) 78%, var(--foreground));
+  --color-violet-500: var(--chart-2, var(--primary));
+  --color-violet-600: var(--chart-2, var(--primary));
+  --color-violet-700: color-mix(in oklab, var(--chart-2, var(--primary)) 85%, var(--foreground));
+
+  /* Destructive Mapping */
+  --color-rose-500: var(--destructive);
+  --color-rose-600: var(--destructive);
+}
+
+html[data-color-theme]:not([data-color-theme="default"]):not(.dark) {
+  --input: #18181b;
+  --color-zinc-50: color-mix(in oklab, var(--foreground) 3%, var(--background));
+  --color-zinc-100: color-mix(in oklab, var(--foreground) 6%, var(--background));
+  --color-zinc-200: color-mix(in oklab, var(--foreground) 12%, var(--background));
+  --color-zinc-300: color-mix(in oklab, var(--foreground) 20%, var(--background));
+  --color-zinc-400: color-mix(in oklab, var(--foreground) 40%, var(--background));
+  --color-zinc-500: var(--muted-foreground);
+  --color-zinc-600: color-mix(in oklab, var(--foreground) 70%, var(--background));
+  --color-zinc-700: color-mix(in oklab, var(--foreground) 82%, var(--background));
+  --color-zinc-800: color-mix(in oklab, var(--foreground) 90%, var(--background));
+  --color-zinc-900: var(--foreground);
+  --color-zinc-950: var(--foreground);
+}
+
+html[data-color-theme]:not([data-color-theme="default"]):not(.dark) .bg-white {
+  background-color: var(--card);
+}
+
+html[data-color-theme]:not([data-color-theme="default"]):not(.dark) .bg-white\/85,
+html[data-color-theme]:not([data-color-theme="default"]):not(.dark) .bg-white\/90 {
+  background-color: color-mix(in oklab, var(--card) 88%, transparent);
+}
+
+html.dark[data-color-theme]:not([data-color-theme="default"]) {
+  --input: #3f3f46;
+  --color-zinc-950: var(--background);
+  --color-zinc-900: var(--card);
+  --color-zinc-800: color-mix(in oklab, var(--foreground) 12%, var(--background));
+  --color-zinc-700: color-mix(in oklab, var(--foreground) 20%, var(--background));
+  --color-zinc-600: color-mix(in oklab, var(--foreground) 40%, var(--background));
+  --color-zinc-500: var(--muted-foreground);
+  --color-zinc-400: color-mix(in oklab, var(--foreground) 65%, var(--background));
+  --color-zinc-300: color-mix(in oklab, var(--foreground) 80%, var(--background));
+  --color-zinc-200: color-mix(in oklab, var(--foreground) 90%, var(--background));
+  --color-zinc-100: var(--foreground);
+  --color-zinc-50: var(--foreground);
+}
+
+html[data-color-theme]:not([data-color-theme="default"]) body {
+  background-color: var(--background) !important;
+  color: var(--foreground) !important;
+  font-family: var(--font-sans) !important;
+  letter-spacing: var(--tracking-normal, 0em);
+}
+
+html[data-color-theme]:not([data-color-theme="default"]) code,
+html[data-color-theme]:not([data-color-theme="default"]) pre,
+html[data-color-theme]:not([data-color-theme="default"]) kbd,
+html[data-color-theme]:not([data-color-theme="default"]) .font-mono {
+  font-family: var(--font-mono) !important;
+}
+
+/* Dynamic Shadow Enforcement across all utility levels & bordered cards/buttons */
+html[data-color-theme]:not([data-color-theme="default"]) .shadow-2xs {
+  box-shadow: var(--shadow-2xs) !important;
+}
+html[data-color-theme]:not([data-color-theme="default"]) .shadow-xs {
+  box-shadow: var(--shadow-xs) !important;
+}
+html[data-color-theme]:not([data-color-theme="default"]) .shadow-sm {
+  box-shadow: var(--shadow-sm) !important;
+}
+html[data-color-theme]:not([data-color-theme="default"]) .shadow {
+  box-shadow: var(--shadow) !important;
+}
+html[data-color-theme]:not([data-color-theme="default"]) .shadow-md {
+  box-shadow: var(--shadow-md) !important;
+}
+html[data-color-theme]:not([data-color-theme="default"]) .shadow-lg {
+  box-shadow: var(--shadow-lg) !important;
+}
+html[data-color-theme]:not([data-color-theme="default"]) .shadow-xl {
+  box-shadow: var(--shadow-xl) !important;
+}
+html[data-color-theme]:not([data-color-theme="default"]) .shadow-2xl {
+  box-shadow: var(--shadow-2xl) !important;
+}
+
+/* Apply theme elevation shadow to all bordered cards, blocks, and interactive controls */
+html[data-color-theme]:not([data-color-theme="default"]) :where(.rounded-xl, .rounded-2xl, .rounded-3xl):where(.border) {
+  box-shadow: var(--shadow-sm, var(--shadow-xs));
+}
+
+html[data-color-theme]:not([data-color-theme="default"]) :where(button, input, select, [role="combobox"]):where(.border) {
+  box-shadow: var(--shadow-2xs);
+}
+
+/* Sidebar Surface & Border Mapping */
+html[data-color-theme]:not([data-color-theme="default"]) #docs-sidebar-drawer {
+  background-color: var(--sidebar, var(--card)) !important;
+  color: var(--sidebar-foreground, var(--foreground)) !important;
+  border-color: var(--sidebar-border, var(--border)) !important;
+}
+
+html[data-color-theme]:not([data-color-theme="default"]) #docs-sidebar-drawer a {
+  color: var(--sidebar-foreground, var(--foreground));
+}
+
+html[data-color-theme]:not([data-color-theme="default"]) #docs-sidebar-drawer a:hover {
+  background-color: var(--sidebar-accent, var(--accent)) !important;
+  color: var(--sidebar-accent-foreground, var(--sidebar-foreground)) !important;
+}
+
+html[data-color-theme]:not([data-color-theme="default"]) #docs-sidebar-drawer a[data-active="true"] {
+  background-color: var(--sidebar-accent, var(--accent)) !important;
+  color: var(--sidebar-accent-foreground, var(--sidebar-foreground)) !important;
+  font-weight: 600 !important;
+}
+
+html[data-color-theme]:not([data-color-theme="default"]) #docs-sidebar-drawer ul[class*="border-l"],
+html[data-color-theme]:not([data-color-theme="default"]) #docs-sidebar-drawer span[class*="border-t"] {
+  border-color: var(--sidebar-border, var(--border)) !important;
+}
+
+/* Popover, Dropdown, Dialog & Modal Surface Mapping */
+html[data-color-theme]:not([data-color-theme="default"]) [data-radix-popper-content-wrapper] > *,
+html[data-color-theme]:not([data-color-theme="default"]) [role="dialog"] {
+  background-color: var(--popover, var(--card)) !important;
+  color: var(--popover-foreground, var(--card-foreground)) !important;
+  border-color: var(--border) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* Contrast-safe foreground on primary buttons & checked controls */
+html[data-color-theme]:not([data-color-theme="default"]) .bg-blue-600,
+html[data-color-theme]:not([data-color-theme="default"]) .bg-blue-500,
+html[data-color-theme]:not([data-color-theme="default"]) [data-state="checked"].data-\[state\=checked\]\:bg-blue-600 {
+  color: var(--primary-foreground) !important;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    letter-spacing: var(--tracking-normal, 0em);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+/* Site palette: the page tokens win over the library defaults */
+:root, .dark {
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--accent);
+  --primary-foreground: #0b0f14;
+  --secondary: var(--surface2);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface2);
+  --muted-foreground: var(--muted);
+  --accent: var(--surface2);
+  --accent-foreground: var(--ink);
+  --destructive: #f7768e;
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--accent);
+  --font-sans: "Figtree", system-ui, sans-serif;
+}
+
+/* the library Table ships its own rounded, bordered wrapper; inside our Card it reads as a nested card */
+.ui-table-flat > div{border:0 !important;border-radius:0 !important;background:transparent !important}
+.ui-table-flat table{background:transparent}
