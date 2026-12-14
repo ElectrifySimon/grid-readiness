@@ -9,7 +9,14 @@
   "status": "Decision taken",
   "date": "15 April 2025",
   "source": "Ofgem, Decision on Connections Reform Package (TM04+)",
-  "url": "https://www.ofgem.gov.uk/decision/decision-connections-reform-package-tm04"
+  "url": "https://www.ofgem.gov.uk/decision/decision-connections-reform-package-tm04",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": false,
+   "cap": false,
+   "dormant": false
+  }
  },
  {
   "iso": "ESP",
@@ -21,7 +28,14 @@
   "status": "In force",
   "date": "31 December 2020",
   "source": "Clifford Chance, Key elements of the Spanish Royal Decree on access and connection to the grids",
-  "url": "https://www.cliffordchance.com/briefings/2021/01/key-elements-of-the-spanish-royal-decree-on-access-and-connectio.html"
+  "url": "https://www.cliffordchance.com/briefings/2021/01/key-elements-of-the-spanish-royal-decree-on-access-and-connectio.html",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": false,
+   "cap": true,
+   "dormant": false
+  }
  },
  {
   "iso": "AUS",
@@ -33,7 +47,14 @@
   "status": "Policy settled, implementation ongoing",
   "date": "July 2023",
   "source": "Australian Energy Regulator, Flexible Export Limits, final response and proposed actions",
-  "url": "https://www.aer.gov.au/system/files/Flexible%20Export%20limits%20Final%20Response%20-%20July%202023_1.pdf"
+  "url": "https://www.aer.gov.au/system/files/Flexible%20Export%20limits%20Final%20Response%20-%20July%202023_1.pdf",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": false,
+   "cap": false,
+   "dormant": false
+  }
  },
  {
   "iso": "BRA",
@@ -45,7 +66,14 @@
   "status": "In force",
   "date": "7 February 2023",
   "source": "ANEEL, Micro and mini distributed generation",
-  "url": "https://www.gov.br/aneel/pt-br/assuntos/geracao-distribuida"
+  "url": "https://www.gov.br/aneel/pt-br/assuntos/geracao-distribuida",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": false,
+   "cap": false,
+   "dormant": false
+  }
  },
  {
   "iso": "IND",
@@ -57,7 +85,14 @@
   "status": "In force, amended",
   "date": "7 August 2009",
   "source": "India Transmission Portal, CERC Grant of Connectivity Regulations",
-  "url": "https://indiatransmission.org/sub_modules/Regulatory/Grant%20of%20Connectivity%20Regulations"
+  "url": "https://indiatransmission.org/sub_modules/Regulatory/Grant%20of%20Connectivity%20Regulations",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": false,
+   "cap": false,
+   "dormant": false
+  }
  },
  {
   "iso": "KEN",
@@ -69,7 +104,14 @@
   "status": "In force",
   "date": "8 May 2026",
   "source": "Kenya Law, Legal Notice 79 of 2026",
-  "url": "https://kenyalaw.org/akn/ke/act/ln/2026/79/eng@2026-05-08"
+  "url": "https://kenyalaw.org/akn/ke/act/ln/2026/79/eng@2026-05-08",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": false,
+   "cap": false,
+   "dormant": false
+  }
  },
  {
   "iso": "ZAF",
@@ -81,7 +123,14 @@
   "status": "In force",
   "date": "January 2022",
   "source": "NERSA, Grid Connection Code for RPPs, Version 3.1",
-  "url": "https://www.nersa.org.za/files/files/2022/01/SAGC-Requirements-for-Renewable-Power-Plants-Rev-3.1.pdf"
+  "url": "https://www.nersa.org.za/files/files/2022/01/SAGC-Requirements-for-Renewable-Power-Plants-Rev-3.1.pdf",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": false,
+   "cap": false,
+   "dormant": false
+  }
  },
  {
   "iso": "CHL",
@@ -93,7 +142,14 @@
   "status": "In force",
   "date": "24 August 2024",
   "source": "Biblioteca del Congreso Nacional de Chile, Decreto 5",
-  "url": "https://www.bcn.cl/leychile/navegar?idNorma=1206109"
+  "url": "https://www.bcn.cl/leychile/navegar?idNorma=1206109",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": true,
+   "cap": false,
+   "dormant": false
+  }
  },
  {
   "iso": "UKR",
@@ -105,7 +161,14 @@
   "status": "In force, some provisions tied to martial law",
   "date": "14 January 2025",
   "source": "Asters, Law No. 4213-IX, CEE Legal Matters",
-  "url": "https://ceelegalmatters.com/ukraine/28862-law-no-4213-ix-revolutionary-changes-in-grid-connection"
+  "url": "https://ceelegalmatters.com/ukraine/28862-law-no-4213-ix-revolutionary-changes-in-grid-connection",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": true,
+   "cap": true,
+   "dormant": false
+  }
  },
  {
   "iso": "NGA",
@@ -117,7 +180,14 @@
   "status": "In force",
   "date": "2 April 2024",
   "source": "NERC, Eligible Customer Regulations 2024",
-  "url": "https://nerc.gov.ng/wp-content/uploads/2024/04/2024-NERC-ELEIGIBLE-CUSTOMER-REGULATIONS.pdf"
+  "url": "https://nerc.gov.ng/wp-content/uploads/2024/04/2024-NERC-ELEIGIBLE-CUSTOMER-REGULATIONS.pdf",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": false,
+   "cap": false,
+   "dormant": false
+  }
  },
  {
   "iso": "VNM",
@@ -129,7 +199,14 @@
   "status": "In force",
   "date": "2024",
   "source": "VDB Loi, New Direct Power Purchase Decree issued in Vietnam",
-  "url": "https://www.vdb-loi.com/vn_publications/new-direct-power-purchase-decree-issued-in-vietnam/"
+  "url": "https://www.vdb-loi.com/vn_publications/new-direct-power-purchase-decree-issued-in-vietnam/",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": false,
+   "cap": false,
+   "dormant": false
+  }
  },
  {
   "iso": "IDN",
@@ -141,7 +218,14 @@
   "status": "In force",
   "date": "2024",
   "source": "Ministry of Energy and Mineral Resources, Permen ESDM 2/2024",
-  "url": "https://jdih.esdm.go.id/common/dokumen-external/Permen%20ESDM%20Nomor%202%20Tahun%202024.pdf"
+  "url": "https://jdih.esdm.go.id/common/dokumen-external/Permen%20ESDM%20Nomor%202%20Tahun%202024.pdf",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": false,
+   "cap": true,
+   "dormant": false
+  }
  },
  {
   "iso": "TUR",
@@ -153,7 +237,14 @@
   "status": "In force",
   "date": "28 January 2014",
   "source": "Resmi Gazete No. 28896, 28 January 2014",
-  "url": "https://resmigazete.gov.tr/eskiler/2014/01/20140128-30.htm"
+  "url": "https://resmigazete.gov.tr/eskiler/2014/01/20140128-30.htm",
+  "flags": {
+   "study": false,
+   "clock": true,
+   "fee": true,
+   "cap": false,
+   "dormant": false
+  }
  },
  {
   "iso": "MAR",
@@ -165,7 +256,14 @@
   "status": "In force",
   "date": "2010, amended 2015 to 2016",
   "source": "Korte Law, Renewable energy and independent power production in Morocco",
-  "url": "https://korte-law.com/renewable-energy-independent-power-morocco"
+  "url": "https://korte-law.com/renewable-energy-independent-power-morocco",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": false,
+   "cap": true,
+   "dormant": false
+  }
  },
  {
   "iso": "EGY",
@@ -177,7 +275,14 @@
   "status": "In force",
   "date": "Circulars issued 2021 to 2023",
   "source": "EgyptERA, documents for investors",
-  "url": "https://egyptera.org/en/download/Egyptera_website_important_docs_digitalization.pdf"
+  "url": "https://egyptera.org/en/download/Egyptera_website_important_docs_digitalization.pdf",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": true,
+   "cap": false,
+   "dormant": false
+  }
  },
  {
   "iso": "COL",
@@ -189,7 +294,14 @@
   "status": "In force",
   "date": "16 June 2021",
   "source": "CREG, Resolucion 75 de 2021",
-  "url": "https://gestornormativo.creg.gov.co/gestor/entorno/docs/resolucion_creg_0075_2021.htm"
+  "url": "https://gestornormativo.creg.gov.co/gestor/entorno/docs/resolucion_creg_0075_2021.htm",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": false,
+   "cap": true,
+   "dormant": false
+  }
  },
  {
   "iso": "MEX",
@@ -201,7 +313,14 @@
   "status": "In force",
   "date": "CENACE criteria under the Electricity Industry Law",
   "source": "Diario Oficial de la Federacion, CENACE interconnection criteria",
-  "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5394833"
+  "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5394833",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": false,
+   "cap": false,
+   "dormant": false
+  }
  },
  {
   "iso": "POL",
@@ -213,7 +332,14 @@
   "status": "Guidance in force",
   "date": "25 March 2024",
   "source": "Urzad Regulacji Energetyki, position of the President",
-  "url": "https://ure.gov.pl/pl/urzad/informacje-ogolne/aktualnosci/11817,Przylaczanie-OZE-do-sieci-i-cable-pooling-stanowisko-Prezesa-Urzedu-Regulacji-Energe.html"
+  "url": "https://ure.gov.pl/pl/urzad/informacje-ogolne/aktualnosci/11817,Przylaczanie-OZE-do-sieci-i-cable-pooling-stanowisko-Prezesa-Urzedu-Regulacji-Energe.html",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": false,
+   "cap": false,
+   "dormant": false
+  }
  },
  {
   "iso": "PAK",
@@ -225,7 +351,14 @@
   "status": "Made, commencement deferred",
   "date": "2022",
   "source": "NEPRA, S.R.O. 1994 dated 2 November 2022",
-  "url": "https://www.fesco.com.pk/documents/templatesForms/FESCO_1767607655_S.R.O%201994%20dated%2002-11-2022.pdf"
+  "url": "https://www.fesco.com.pk/documents/templatesForms/FESCO_1767607655_S.R.O%201994%20dated%2002-11-2022.pdf",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": false,
+   "cap": false,
+   "dormant": true
+  }
  },
  {
   "iso": "ROU",
@@ -237,7 +370,14 @@
   "status": "In force",
   "date": "29 May 2025",
   "source": "Portal Legislativ, Ordinul ANRE nr. 20/2025",
-  "url": "https://legislatie.just.ro/Public/DetaliiDocumentAfis/298436"
+  "url": "https://legislatie.just.ro/Public/DetaliiDocumentAfis/298436",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": false,
+   "cap": true,
+   "dormant": false
+  }
  },
  {
   "iso": "PHL",
@@ -249,7 +389,14 @@
   "status": "In force",
   "date": "18 January 2006",
   "source": "Energy Regulatory Commission, DSOAR",
-  "url": "https://web.alecoinc.com.ph/docs/references/Distribution%20Services%20and%20Open%20Access%20Rules%20(DSOAR).pdf"
+  "url": "https://web.alecoinc.com.ph/docs/references/Distribution%20Services%20and%20Open%20Access%20Rules%20(DSOAR).pdf",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": false,
+   "cap": false,
+   "dormant": false
+  }
  },
  {
   "iso": "GRC",
@@ -261,7 +408,14 @@
   "status": "In force",
   "date": "Guarantee tranches applied from 31 October 2024",
   "source": "Ariadne Labs guide to Greek connection guarantees",
-  "url": "https://ariadnelabs.eu/guides/letters-of-guarantee-renewables-greece.html"
+  "url": "https://ariadnelabs.eu/guides/letters-of-guarantee-renewables-greece.html",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": true,
+   "cap": false,
+   "dormant": false
+  }
  },
  {
   "iso": "ITA",
@@ -273,7 +427,14 @@
   "status": "In force, amended",
   "date": "23 July 2008",
   "source": "ARERA, deliberazione ARG/elt 99/08",
-  "url": "https://www.arera.it/atti-e-provvedimenti/dettaglio/08/099-08arg"
+  "url": "https://www.arera.it/atti-e-provvedimenti/dettaglio/08/099-08arg",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": true,
+   "cap": false,
+   "dormant": false
+  }
  },
  {
   "iso": "PER",
@@ -285,7 +446,14 @@
   "status": "In force",
   "date": "6 June 2003",
   "source": "Osinergmin, Resolucion 091-2003-OS/CD",
-  "url": "https://cdn.www.gob.pe/uploads/document/file/886078/OSINERGMIN-091-2003-OS-CD.pdf"
+  "url": "https://cdn.www.gob.pe/uploads/document/file/886078/OSINERGMIN-091-2003-OS-CD.pdf",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": false,
+   "cap": false,
+   "dormant": false
+  }
  },
  {
   "iso": "JOR",
@@ -297,7 +465,14 @@
   "status": "In force",
   "date": "September 2024",
   "source": "EcoMENA, Jordan's solar surge, 14 May 2025",
-  "url": "https://ecomena.org/jordans-solar-surge-policy-shifts-and-tech-innovations-fuel-distributed-pv-growth"
+  "url": "https://ecomena.org/jordans-solar-surge-policy-shifts-and-tech-innovations-fuel-distributed-pv-growth",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": true,
+   "cap": true,
+   "dormant": false
+  }
  },
  {
   "iso": "ARG",
@@ -309,7 +484,14 @@
   "status": "In force",
   "date": "15 January 1997",
   "source": "Argentina.gob.ar, Resolucion 21/1997",
-  "url": "https://www.argentina.gob.ar/normativa/nacional/norma-41624/actualizacion"
+  "url": "https://www.argentina.gob.ar/normativa/nacional/norma-41624/actualizacion",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": false,
+   "cap": false,
+   "dormant": false
+  }
  },
  {
   "iso": "TUN",
@@ -321,7 +503,14 @@
   "status": "In force",
   "date": "11 December 2023",
   "source": "Journal Officiel de la Republique Tunisienne No. 143",
-  "url": "https://www.energiemines.gov.tn/fileadmin/docs-u1/Arr%C3%AAt%C3%A92023_4414.pdf"
+  "url": "https://www.energiemines.gov.tn/fileadmin/docs-u1/Arr%C3%AAt%C3%A92023_4414.pdf",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": false,
+   "cap": false,
+   "dormant": false
+  }
  },
  {
   "iso": "SAU",
@@ -333,7 +522,14 @@
   "status": "In force",
   "date": "November 2026",
   "source": "pv magazine, Saudi Arabia expands self-consumption rules to 50 MW, 23 November 2026",
-  "url": "https://pv-magazine.com/2026/11/23/saudi-arabia-expands-self-consumption-rules-to-50-mw"
+  "url": "https://pv-magazine.com/2026/11/23/saudi-arabia-expands-self-consumption-rules-to-50-mw",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": true,
+   "cap": true,
+   "dormant": false
+  }
  },
  {
   "iso": "GHA",
@@ -345,7 +541,14 @@
   "status": "In force",
   "date": "2023",
   "source": "Energy Commission of Ghana, Net Metering Code",
-  "url": "https://www.energycom.gov.gh/index.php/regulation/renewable-energy-if?download=216%3Aenergy-commission-net-metering-"
+  "url": "https://www.energycom.gov.gh/index.php/regulation/renewable-energy-if?download=216%3Aenergy-commission-net-metering-",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": false,
+   "cap": true,
+   "dormant": false
+  }
  },
  {
   "iso": "KAZ",
@@ -357,7 +560,14 @@
   "status": "In force, amended 2024",
   "date": "23 September 2020",
   "source": "Adilet, legal information system, unofficial English translation",
-  "url": "https://old.adilet.zan.kz/eng/docs/V2000021269"
+  "url": "https://old.adilet.zan.kz/eng/docs/V2000021269",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": false,
+   "cap": false,
+   "dormant": false
+  }
  },
  {
   "iso": "ARE",
@@ -369,7 +579,14 @@
   "status": "In force",
   "date": "28 October 2022",
   "source": "UAE Legislations, Federal Decree by Law No. 17 of 2022",
-  "url": "https://uaelegislation.gov.ae/en/legislations/1567"
+  "url": "https://uaelegislation.gov.ae/en/legislations/1567",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": false,
+   "cap": false,
+   "dormant": false
+  }
  },
  {
   "iso": "PRT",
@@ -381,7 +598,14 @@
   "status": "In force",
   "date": "14 January 2022",
   "source": "Diario da Republica, Decreto-Lei 15/2022",
-  "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/15-2022-177634016"
+  "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/15-2022-177634016",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": false,
+   "cap": false,
+   "dormant": false
+  }
  },
  {
   "iso": "SRB",
@@ -393,7 +617,14 @@
   "status": "In force",
   "date": "Grid Code 2020, cost methodology 2015",
   "source": "Elektromreza Srbije, connection to the transmission grid",
-  "url": "https://ems.rs/en/connection-to-the-transmission-grid/"
+  "url": "https://ems.rs/en/connection-to-the-transmission-grid/",
+  "flags": {
+   "study": true,
+   "clock": false,
+   "fee": true,
+   "cap": false,
+   "dormant": false
+  }
  },
  {
   "iso": "BGD",
@@ -405,7 +636,14 @@
   "status": "In force",
   "date": "2025",
   "source": "SREDA, Net Metering Guideline 2025",
-  "url": "https://nshd.sreda.gov.bd/uploads/p/1767673466.pdf"
+  "url": "https://nshd.sreda.gov.bd/uploads/p/1767673466.pdf",
+  "flags": {
+   "study": false,
+   "clock": false,
+   "fee": false,
+   "cap": true,
+   "dormant": false
+  }
  },
  {
   "iso": "HRV",
@@ -417,6 +655,13 @@
   "status": "In force",
   "date": "Energy Act, connection rules in force",
   "source": "Clean energy for EU islands, Croatia grid connection permit process",
-  "url": "https://clean-energy-islands.ec.europa.eu/countries/croatia/legal/res-permits-and-authorisation-processes/grid-connection-permit-process"
+  "url": "https://clean-energy-islands.ec.europa.eu/countries/croatia/legal/res-permits-and-authorisation-processes/grid-connection-permit-process",
+  "flags": {
+   "study": true,
+   "clock": false,
+   "fee": false,
+   "cap": false,
+   "dormant": false
+  }
  }
 ]

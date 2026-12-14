@@ -584,6 +584,16 @@ tbody td{font-variant-numeric:tabular-nums}
 #legend .lg-t{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:4px}
 #legend .lg{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink);white-space:nowrap}
 #legend .lg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+
+.csum{display:flex;flex-wrap:wrap;gap:8px 22px;margin:2px 0 14px;font-size:12.5px;color:var(--muted)}
+.csum b{color:var(--ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.chip{font-size:10.5px;letter-spacing:.02em;text-transform:uppercase;padding:2px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.chip.study{border-color:#7aa2f7;color:#7aa2f7}
+.chip.fee{border-color:#e0af68;color:#e0af68}
+.chip.cap{border-color:#9ece6a;color:#9ece6a}
+.chip.clock{border-color:#bb9af7;color:#bb9af7}
+.chip.dormant{border-color:#f7768e;color:#f7768e}
 </style>
 </head>
 
@@ -709,6 +719,7 @@ tbody td{font-variant-numeric:tabular-nums}
       <div class="card wide">
         <h3>What thirty five regulators actually changed</h3>
         <p class="note">Source: the instrument named in each row, taken from the regulator or the official gazette that issued it. Dates are the decision date or the date of entry into force, as stated in the source.</p>
+        <div id="csum" class="csum"></div>
         <table class="regtable" id="ctbl">
           <thead><tr><th class="l">Country</th><th class="l">Instrument</th><th class="l">What it changes</th><th class="l">Access model</th><th class="l">Status</th><th class="l">Date</th><th class="l">Source</th></tr></thead>
           <tbody id="ctbody"></tbody>
@@ -1210,14 +1221,22 @@ function buildClauses() {
   const tb = document.getElementById("ctbody");
   if (!tb) return;
   const rows = (window.GRIDRULES && window.GRIDRULES.rules) || [];
-  tb.innerHTML = rows.map(r => `<tr>
+  const LABS = {study:"study step", clock:"deadline", fee:"fee or guarantee", cap:"cap or quota", dormant:"not yet in force"};
+  const keys = Object.keys(LABS);
+  const counts = {}; keys.forEach(k => counts[k] = rows.filter(r => r.flags && r.flags[k]).length);
+  const host = document.getElementById("csum");
+  if (host) host.innerHTML = keys.filter(k => counts[k]).map(k => `<span class="cs"><b>${counts[k]}</b> of ${rows.length} ${LABS[k]}</span>`).join("");
+  tb.innerHTML = rows.map(r => {
+    const chips = keys.filter(k => r.flags && r.flags[k]).map(k => `<span class="chip ${k}">${LABS[k]}</span>`).join("");
+    return `<tr>
     <td class="l"><b>${r.country}</b></td>
     <td class="l">${r.instrument}<br><span class="s">${r.kind}</span></td>
     <td class="l">${r.changes}</td>
-    <td class="l">${r.model}</td>
+    <td class="l">${r.model}${chips ? `<div class="chips">${chips}</div>` : ""}</td>
     <td class="l">${r.status}</td>
     <td class="l">${r.date}</td>
-    <td class="l"><a href="${r.url}" target="_blank" rel="noopener">${r.source}</a></td></tr>`).join("");
+    <td class="l"><a href="${r.url}" target="_blank" rel="noopener">${r.source}</a></td></tr>`;
+  }).join("");
 }
 
 function buildRegister() {
