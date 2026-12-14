@@ -262,5 +262,41 @@
   "date": "Guarantee tranches applied from 31 October 2024",
   "source": "Ariadne Labs guide to Greek connection guarantees",
   "url": "https://ariadnelabs.eu/guides/letters-of-guarantee-renewables-greece.html"
+ },
+ {
+  "iso": "ITA",
+  "country": "Italy",
+  "instrument": "ARERA ARG/elt 99/08, Testo integrato delle connessioni attive (TICA)",
+  "kind": "Regulator resolution setting an integrated text",
+  "changes": "Sets the technical and economic conditions for connecting a generating plant to any network carrying a third party connection obligation. It standardises the connection offer, the works and the charges a generator faces, and is kept current by amendment, with amendments running through 2023. TICA is the document a developer in Italy negotiates against, not the network operator's own terms.",
+  "model": "Standardised regulated connection",
+  "status": "In force, amended",
+  "date": "23 July 2008",
+  "source": "ARERA, deliberazione ARG/elt 99/08",
+  "url": "https://www.arera.it/atti-e-provvedimenti/dettaglio/08/099-08arg"
+ },
+ {
+  "iso": "PER",
+  "country": "Peru",
+  "instrument": "Osinergmin Resolution 091-2003-OS/CD, conditions of use and free access to transmission and distribution systems",
+  "kind": "Regulator resolution",
+  "changes": "Fixes the conditions of use and free access to transmission and distribution networks. It rests on Articles 33 and 34(d) of the Electricity Concessions Law, which give third parties free use of the networks and require the regulator to prevent discriminatory access and use. The procedure exists precisely because those networks are monopolies.",
+  "model": "Free third party access",
+  "status": "In force",
+  "date": "6 June 2003",
+  "source": "Osinergmin, Resolucion 091-2003-OS/CD",
+  "url": "https://cdn.www.gob.pe/uploads/document/file/886078/OSINERGMIN-091-2003-OS-CD.pdf"
+ },
+ {
+  "iso": "JOR",
+  "country": "Jordan",
+  "instrument": "Renewable Energy and Energy Efficiency Law No. 12 of 2024, with Bylaw 58 of 2024",
+  "kind": "Law and bylaw",
+  "changes": "From September 2024 a prosumer chooses among four on-grid mechanisms: wheeling of an off-site system, net billing, zero to grid, and buy-all sell-all. A grid fee applies to all but buy-all sell-all. The bylaw fixes annual specific production at 1,800 kWh per kWp, a DC to AC ratio of 1.5 for residential and 1.2 elsewhere, and caps residential systems at 5.4 kWp single phase and 15 kWp three phase.",
+  "model": "Net billing with a grid fee",
+  "status": "In force",
+  "date": "September 2024",
+  "source": "EcoMENA, Jordan's solar surge, 14 May 2025",
+  "url": "https://ecomena.org/jordans-solar-surge-policy-shifts-and-tech-innovations-fuel-distributed-pv-growth"
  }
 ]
