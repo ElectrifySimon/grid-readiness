@@ -10,11 +10,11 @@ const FLAGS = () => (window.GRIDRULES && window.GRIDRULES.flags) || {};
 const flagOf = iso => FLAGS()[iso] || "";
 
 const MECH = [
-  { k: "study", label: "Study step", phrase: "name a study step", yes: "a named study before the queue", no: "none set in this instrument" },
-  { k: "clock", label: "Deadline", phrase: "fix a deadline", yes: "a fixed period for the operator answer", no: "none fixed" },
-  { k: "fee", label: "Fee or guarantee", phrase: "charge a fee or hold a guarantee", yes: "money charged or held at connection", no: "none charged" },
-  { k: "cap", label: "Cap or quota", phrase: "cap or allocate capacity", yes: "capacity is capped or allocated", no: "none set" },
-  { k: "dormant", label: "In force", phrase: "not yet in force", yes: "no, waits on commencement", no: "yes, in force today" }
+  { k: "study", label: "Study step", short: "Study", phrase: "name a study step", yes: "a named study before the queue", no: "none set in this instrument" },
+  { k: "clock", label: "Deadline", short: "Deadline", phrase: "fix a deadline", yes: "a fixed period for the operator answer", no: "none fixed" },
+  { k: "fee", label: "Fee or guarantee", short: "Fee", phrase: "charge a fee or hold a guarantee", yes: "money charged or held at connection", no: "none charged" },
+  { k: "cap", label: "Cap or quota", short: "Cap", phrase: "cap or allocate capacity", yes: "capacity is capped or allocated", no: "none set" },
+  { k: "dormant", label: "In force", short: "Not in force", phrase: "not yet in force", yes: "no, waits on commencement", no: "yes, in force today" }
 ];
 
 const SURF = "bg-[color:var(--surface)] border-[color:var(--line)]";
@@ -47,7 +47,7 @@ function Row({ r, onOpen }) {
             : <span className="sr-only">no</span>}
         </td>
       ))}
-      <td className={`py-2.5 pr-3 text-center align-top ${MUTED}`}>{r.year || ""}</td>
+      <td className={`py-2.5 pr-3 text-center align-top ${MUTED}`}>{r.year || "\u00b7"}</td>
     </tr>
   );
 }
@@ -57,7 +57,7 @@ function MobileRow({ r, onOpen }) {
   const on = MECH.filter(m => m.k !== "dormant" && f[m.k]);
   return (
     <button
-      className={`w-full border-b ${LINE} px-1 py-3 text-left`}
+      className={`w-full border-0 border-b ${LINE} bg-transparent px-1 py-3 text-left`}
       onClick={() => onOpen(r)}
     >
       <div className="flex items-baseline justify-between gap-2">
@@ -66,18 +66,18 @@ function MobileRow({ r, onOpen }) {
             className="h-[13px] w-[19px] shrink-0 rounded-[2px] object-cover ring-1 ring-black/30" />}
           {r.country}
         </span>
-        <span className={`text-[11px] ${MUTED}`}>{r.year || ""}</span>
+        <span className={`text-[11px] ${MUTED}`}>{r.year || "\u00b7"}</span>
       </div>
       <div className={`mt-0.5 text-[12.5px] leading-snug ${INK}`}>{r.short || r.instrument}</div>
       <div className="mt-1.5 flex flex-wrap gap-1.5">
         {on.map(m => (
-          <span key={m.k} className="rounded-full border border-[color:var(--accent)] px-2 py-[1px] text-[10px] uppercase tracking-wide text-[color:var(--accent)]">
+          <span key={m.k} className="rounded-full border border-[color:var(--accent)] px-2 py-[1.5px] text-[11px] text-[color:var(--accent)]">
             {m.label}
           </span>
         ))}
         {f.dormant && (
-          <span className="rounded-full border border-rose-400 px-2 py-[1px] text-[10px] uppercase tracking-wide text-rose-400">
-            not in force
+          <span className="rounded-full border border-rose-400/70 px-2 py-[1.5px] text-[11px] text-rose-300">
+            not yet in force
           </span>
         )}
       </div>
@@ -161,31 +161,27 @@ function Register() {
   );
 
   return (
-    <Card className={`border ${LINE} ${SURF} rounded-[3px] p-5`}>
+    <Card className={`border ${LINE} ${SURF} rounded-[3px] p-4 md:p-5`}>
       <h3 className={`text-[13.5px] font-semibold ${INK}`}>National connection rules by mechanism, 2026</h3>
       <p className={`mt-1 mb-3 text-[11.5px] ${MUTED}`}>
-        35 instruments · 5 mechanisms · 2026
+        35 instruments · 35 countries
       </p>
 
-      <div className={`mb-3 flex flex-wrap gap-x-5 gap-y-1 text-[12.5px] ${MUTED}`}>
-        {MECH.filter(m => counts[m.k]).map(m => (
-          <span key={m.k}><b className={`font-semibold ${INK}`}>{counts[m.k]}</b> of {rows.length} {m.phrase || m.label.toLowerCase()}</span>
-        ))}
-      </div>
-
-      <div className="mb-3 flex flex-wrap gap-2">
-        {[{ k: "all", label: "All" }, ...MECH].map(m => (
-          <Button
+      <div className="mb-3 flex flex-wrap gap-1.5 pb-1">
+        {[{ k: "all", label: "All", short: "All", n: rows.length },
+          ...MECH.map(m => ({ k: m.k, label: m.label, short: m.short, n: counts[m.k] }))].map(m => (
+          <button
             key={m.k}
-            variant="outline"
-            size="sm"
+            type="button"
             onClick={() => setFilter(m.k)}
-            className={`rounded-full border px-3 py-1 text-[11.5px] ${filter === m.k
-              ? "border-[color:var(--accent)] bg-[color:var(--accent)] text-[#0b0f14] hover:bg-[color:var(--accent)]"
-              : `${LINE} bg-transparent text-[color:var(--muted)] hover:text-[color:var(--ink)]`}`}
+            aria-pressed={filter === m.k}
+            className={`shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-[12px] ${filter === m.k
+              ? "border-[color:var(--accent)] bg-[color:var(--accent)] text-[#0b0f14]"
+              : "border-[color:var(--line)] bg-[color:var(--surface2)] text-[color:var(--ink)]"}`}
           >
-            {m.label}
-          </Button>
+            <span className="md:hidden">{m.short}</span><span className="hidden md:inline">{m.label}</span>
+            <span className={`ml-1.5 text-[11px] ${filter === m.k ? "opacity-80" : "opacity-70"}`}>{m.n}</span>
+          </button>
         ))}
       </div>
 
