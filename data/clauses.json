@@ -358,5 +358,41 @@
   "date": "23 September 2020",
   "source": "Adilet, legal information system, unofficial English translation",
   "url": "https://old.adilet.zan.kz/eng/docs/V2000021269"
+ },
+ {
+  "iso": "ARE",
+  "country": "United Arab Emirates",
+  "instrument": "Federal Decree by Law No. 17 of 2022 Regulating the Connection of Renewable Energy Production Units Distributed on the Electrical Grid",
+  "kind": "Federal law",
+  "changes": "A federal law devoted entirely to connecting distributed renewable production units to the grid, rather than a clause inside a wider electricity law. Issued 26 September 2022, published in Official Gazette No. 736 supplement on 28 September 2022, effective 28 October 2022. Emirate level connection conditions, such as the DEWA standards for distributed renewable resource generators, sit underneath it.",
+  "model": "Federal distributed connection framework",
+  "status": "In force",
+  "date": "28 October 2022",
+  "source": "UAE Legislations, Federal Decree by Law No. 17 of 2022",
+  "url": "https://uaelegislation.gov.ae/en/legislations/1567"
+ },
+ {
+  "iso": "PRT",
+  "country": "Portugal",
+  "instrument": "Decreto-Lei 15/2022 of 14 January 2022, organisation and operation of the National Electricity System",
+  "kind": "Decree law transposing EU Directives 2019/944 and 2018/2001",
+  "changes": "Rebuilds the national electricity system around the EU internal market directives and the renewable directive, which is where the self-consumption and renewable connection rights enter Portuguese law. Published in Diario da Republica No. 10/2022, Series I, with a rectification declaration 11-A/2022.",
+  "model": "EU framework self-consumption and access",
+  "status": "In force",
+  "date": "14 January 2022",
+  "source": "Diario da Republica, Decreto-Lei 15/2022",
+  "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/15-2022-177634016"
+ },
+ {
+  "iso": "SRB",
+  "country": "Serbia",
+  "instrument": "Transmission connection procedure of Elektromreza Srbije, under the Transmission Grid Code (Official Gazette 60/2020) and the connection cost methodology (109/15)",
+  "kind": "Operator procedure under a grid code and a cost methodology",
+  "changes": "Five steps, in order: the facility connection study, then planning and technical documentation and construction permits for the connection, then monitoring of construction, then approval for connection, then verification that the facility meets the approval, the signed agreements and the grid code. The connection study defines the options and carries the operator opinion, technical requirements and project tasks.",
+  "model": "Study first, then permit, then approval",
+  "status": "In force",
+  "date": "Grid Code 2020, cost methodology 2015",
+  "source": "Elektromreza Srbije, connection to the transmission grid",
+  "url": "https://ems.rs/en/connection-to-the-transmission-grid/"
  }
 ]
