@@ -7,11 +7,11 @@ import {
 import "./index.css";
 
 const MECH = [
-  { k: "study", label: "Study step", yes: "a named study before the queue", no: "none set in this instrument" },
-  { k: "clock", label: "Deadline", yes: "a fixed period for the operator answer", no: "none fixed" },
-  { k: "fee", label: "Fee or guarantee", yes: "money charged or held at connection", no: "none charged" },
-  { k: "cap", label: "Cap or quota", yes: "capacity is capped or allocated", no: "none set" },
-  { k: "dormant", label: "In force", yes: "no, waits on commencement", no: "yes, in force today" }
+  { k: "study", label: "Study step", phrase: "name a study step", yes: "a named study before the queue", no: "none set in this instrument" },
+  { k: "clock", label: "Deadline", phrase: "fix a deadline", yes: "a fixed period for the operator answer", no: "none fixed" },
+  { k: "fee", label: "Fee or guarantee", phrase: "charge a fee or hold a guarantee", yes: "money charged or held at connection", no: "none charged" },
+  { k: "cap", label: "Cap or quota", phrase: "cap or allocate capacity", yes: "capacity is capped or allocated", no: "none set" },
+  { k: "dormant", label: "In force", phrase: "not yet in force", yes: "no, waits on commencement", no: "yes, in force today" }
 ];
 
 const SURF = "bg-[color:var(--surface)] border-[color:var(--line)]";
@@ -153,7 +153,7 @@ function Register() {
 
       <div className={`mb-3 flex flex-wrap gap-x-5 gap-y-1 text-[12.5px] ${MUTED}`}>
         {MECH.filter(m => counts[m.k]).map(m => (
-          <span key={m.k}><b className={`font-semibold ${INK}`}>{counts[m.k]}</b> of {rows.length} {m.label.toLowerCase()}</span>
+          <span key={m.k}><b className={`font-semibold ${INK}`}>{counts[m.k]}</b> of {rows.length} {m.phrase || m.label.toLowerCase()}</span>
         ))}
       </div>
 
